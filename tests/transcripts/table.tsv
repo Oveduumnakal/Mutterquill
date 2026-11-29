@@ -1,0 +1,15 @@
+# sentence<TAB>comma separated card ids that must match (empty means no match)
+I cast fireball at the back row	spell:fireball
+The owlbear charges you	monster:owlbear,rule:charges
+I want to grapple him	condition:grappled,rule:grappling
+You are grappled	condition:grappled,rule:grappling
+That provokes an opportunity attack	rule:opportunity-attacks
+I use my smite on this one	feature:divine-smite,spell:branding-smite
+She casts hideous laughter on the ogre	spell:hideous-laughter,monster:ogre
+Roll initiative, four goblins appear	rule:initiative,monster:goblin
+He casts magic missle	spell:magic-missile
+An owl bear bursts out of the trees	monster:owlbear
+I drink a potion of healing	magic_item:potion-of-healing
+okay so what do you guys want to do next	
+hang on let me grab another drink	
+I think we should go back to town and talk about it	

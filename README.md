@@ -5,7 +5,8 @@
 A local app that listens to your D&D table and pops up SRD 5.1 reference cards when it hears matching terms,
 so the DM can stop looking things up mid-game.
 
-> **Status:** early planning. There is nothing to download or run yet.
+> **Status:** early development. There is no app window and no download yet. The card matching works from the
+> command line. Listening to live audio is written but not yet tested.
 
 ## Planned features
 
@@ -15,6 +16,30 @@ so the DM can stop looking things up mid-game.
 - **Player and DM modes,** so players are not shown DM-only details.
 - **Custom cards** for house rules, NPCs and homebrew, shareable as packs.
 - **Portable:** unzip and run on Windows or the Steam Deck (Desktop Mode), with no installer.
+
+## What works so far
+
+- Reference cards built from SRD 5.1, with player and DM views
+- Matching, confidence scoring, popups and the suggestion tray
+- Custom cards and shareable packs (no editor screen yet)
+- Speech-to-text with faster-whisper: untested on live audio, and not tried on Windows
+
+## Try it from source
+
+Tested with Python 3.13 on a Steam Deck.
+
+```bash
+python3 tools/try_matcher.py "I cast fire ball at the owlbear"
+python3 tools/replay.py            # plays a typed session; add --player for the player view
+python3 -m unittest -q
+```
+
+For speech (Linux). The first run downloads a speech model into `models/`:
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python tools/listen.py --download
+```
 
 ## Privacy
 
@@ -26,6 +51,11 @@ be saved or uploaded.
 After setup, everything is meant to run without an internet connection, including any optional add-ons you download.
 The network is planned for downloads only: the speech model, app updates (the check can be switched off) and those
 add-ons.
+
+## Game content
+
+Reference cards are built from the System Reference Document 5.1 by Wizards of the Coast LLC, licensed CC-BY 4.0.
+See [data/srd/ATTRIBUTION.md](data/srd/ATTRIBUTION.md).
 
 ## License
 

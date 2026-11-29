@@ -1,0 +1,22 @@
+# Names and aliases that are everyday words. Phase 3 requires a cue word before these pop up on their own.
+aid alarm awaken bane bless blight blink blur clone command commune compulsion confusion contagion creation
+darkness daylight divination dream earthquake fear fly foresight gate grease guidance harm haste heal heroism
+identify imprisonment jump knock light maze mending message mislead resistance resurrection sanctuary seeming
+sending sequester shatter shield silence sleep slow suggestion symbol teleport tongues web weird wish
+ape acolyte assassin baboon badger bandit bat berserker boar camel cat commoner crab crocodile cultist deer
+druid eagle elephant elk frog ghost gladiator goat guard hawk hyena imp jackal knight lion lizard mage mammoth
+mastiff mimic mule mummy nightmare noble octopus owl panther pony priest rat raven rhinoceros roper salamander
+scorpion scout shadow skeleton solar spider sprite spy thug tiger troll unicorn veteran vulture warhorse weasel
+wolf zombie
+amulet arrow backpack barrel basket bedroll bell blanket book bucket candle carriage cart chest club crystal
+dagger dart donkey drum emblem flute hammer horn hourglass lamp lance lock mace net orb pike pouch robes rod
+sack shovel sled sling soap spear staff torch vial viol wagon wand whip rope chain oil ink paper tent ladder
+mirror flask jug pole ram bit saddle
+blinded charmed deafened exhaustion frightened incapacitated invisible paralyzed petrified poisoned
+prone restrained stunned unconscious blind charm deafen frighten poison restrain stun exhausted
+attack dash dodge help hide ready search reactions initiative range healing falling jumping climbing cover
+charisma constitution dexterity intelligence strength wisdom
+rage expertise ki evasion frenzy elusive vanish survivor retaliation multiattack
+bear giant
+# Phrases are written without spaces.
+hitpoints

@@ -1,0 +1,3 @@
+# Table-talk words that are dropped, not put in the tray, unless a cue word or the party profile backs them.
+# Words that are only equipment (cart, rope, silver) are treated the same way without being listed.
+attack search help hide ready dash dodge reactions charges falling range jumping climbing

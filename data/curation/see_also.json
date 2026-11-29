@@ -1,0 +1,11 @@
+[
+  ["rule:grappling", "condition:grappled"],
+  ["condition:grappled", "condition:restrained"],
+  ["rule:shoving-a-creature", "condition:prone"],
+  ["condition:prone", "rule:being-prone"],
+  ["condition:unconscious", "rule:dropping-to-0-hit-points"],
+  ["condition:unconscious", "rule:knocking-a-creature-out"],
+  ["condition:invisible", "rule:unseen-attackers-and-targets"],
+  ["rule:opportunity-attacks", "rule:disengage"],
+  ["feature:divine-smite", "spell:branding-smite"]
+]

@@ -1,0 +1,4 @@
+faster-whisper==1.2.1
+SoundCard==0.4.6
+numpy>=2.1
+av<19

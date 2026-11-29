@@ -1,0 +1,26 @@
+# Card names too generic to ever trigger a popup. The cards stay searchable.
+Actions
+Ability Score
+Ability Scores and Modifiers
+Age
+Alignment
+Challenge
+Consumables
+Conflict
+Contents
+Equipment
+Languages
+Proficiencies
+Range
+Senses
+Size
+Skills
+Speed
+Tags
+Targets
+Training
+Type
+Your Turn
+Class Features
+Prerequisites
+Class Feature

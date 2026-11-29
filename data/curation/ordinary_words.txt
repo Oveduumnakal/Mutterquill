@@ -1,0 +1,2 @@
+# Everyday words that sit close to a card name. They are never fuzzy-matched.
+handle

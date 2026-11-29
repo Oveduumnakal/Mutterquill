@@ -1,0 +1,93 @@
+{
+  "grapple": [
+    "rule:grappling",
+    "condition:grappled"
+  ],
+  "grappler check": [
+    "rule:grappling"
+  ],
+  "shove": [
+    "rule:shoving-a-creature"
+  ],
+  "opportunity attack": [
+    "rule:opportunity-attacks"
+  ],
+  "attack of opportunity": [
+    "rule:opportunity-attacks"
+  ],
+  "aoo": [
+    "rule:opportunity-attacks"
+  ],
+  "smite": [
+    "feature:divine-smite",
+    "spell:branding-smite"
+  ],
+  "death save": [
+    "rule:dropping-to-0-hit-points"
+  ],
+  "death saving throw": [
+    "rule:dropping-to-0-hit-points"
+  ],
+  "temp hp": [
+    "rule:temporary-hit-points"
+  ],
+  "temp hit points": [
+    "rule:temporary-hit-points"
+  ],
+  "prone": [
+    "condition:prone",
+    "rule:being-prone"
+  ],
+  "blind": [
+    "condition:blinded"
+  ],
+  "charm": [
+    "condition:charmed"
+  ],
+  "deafen": [
+    "condition:deafened"
+  ],
+  "frighten": [
+    "condition:frightened"
+  ],
+  "paralyze": [
+    "condition:paralyzed"
+  ],
+  "paralysis": [
+    "condition:paralyzed"
+  ],
+  "petrify": [
+    "condition:petrified"
+  ],
+  "poison": [
+    "condition:poisoned"
+  ],
+  "restrain": [
+    "condition:restrained"
+  ],
+  "stun": [
+    "condition:stunned"
+  ],
+  "incapacitate": [
+    "condition:incapacitated"
+  ],
+  "knocked out": [
+    "condition:unconscious"
+  ],
+  "exhausted": [
+    "condition:exhaustion"
+  ],
+  "bear": [
+    "monster:black-bear",
+    "monster:brown-bear",
+    "monster:polar-bear"
+  ],
+  "giant": [
+    "monster:cloud-giant",
+    "monster:fire-giant",
+    "monster:frost-giant",
+    "monster:hill-giant",
+    "monster:stone-giant",
+    "monster:storm-giant"
+  ]
+}

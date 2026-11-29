@@ -5,3 +5,8 @@ AGENTS*.md
 .claude/
 docs/mockups/
 docs/design-spec.md
+__pycache__/
+data/raw/
+reports/
+.venv/
+models/
