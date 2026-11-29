@@ -95,13 +95,15 @@ class CardEngine:
         """Handle one chunk of speech. certainties, if given, holds one probability per word of the text."""
         self.tick(now)
         if self.settings.muted:
-            return
-        for item in self.assess(text, now, certainties):
+            return []
+        results = self.assess(text, now, certainties)
+        for item in results:
             self._mentions[item.cards] = now
             if item.decision == POPUP:
                 self._pop(item.cards, now)
             elif item.decision == TRAY:
                 self._suggest(item.cards, item.score, now)
+        return results
 
     def assess(self, text, now=0, certainties=None):
         """What each term in the text would do. Changes nothing, so the editor's test box can use it."""
@@ -123,6 +125,21 @@ class CardEngine:
                 results.append(self._judge(match, ids, tokens, per_token, now, ids in heard_now, unsure))
                 heard_now.add(ids)
         return results
+
+    def reload(self, cards, matcher, now):
+        """Swap in a new card list, as after a mode switch. Anything that may no longer be seen is removed."""
+        self.cards = {card["id"]: card for card in cards}
+        self.matcher = matcher
+
+        def keep(ids):
+            return all(card in self.cards and views.visible_to(self.cards[card], self.settings.mode) for card in ids)
+
+        self.history = [ids for ids in self.history if keep(ids)]
+        self._tray = [item for item in self._tray if keep(item.cards)]
+        self.open = [item for item in self.open if keep(item.cards)]
+        self._mentions = {}
+        if self.focus not in self.open:
+            self._set_focus(self.open[-1] if self.open else None, now)
 
     def show(self, identifier):
         """The card as the current mode may see it."""

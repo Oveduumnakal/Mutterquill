@@ -5,8 +5,8 @@
 A local app that listens to your D&D table and pops up SRD 5.1 reference cards when it hears matching terms,
 so the DM can stop looking things up mid-game.
 
-> **Status:** early development. There is no app window and no download yet. The card matching works from the
-> command line. Listening to live audio is written but not yet tested.
+> **Status:** early development. There is no download yet; you run it from source. The main window works with
+> typed text. Listening to live audio is written but not yet tested.
 
 ## Planned features
 
@@ -22,11 +22,21 @@ so the DM can stop looking things up mid-game.
 - Reference cards built from SRD 5.1, with player and DM views
 - Matching, confidence scoring, popups and the suggestion tray
 - Custom cards and shareable packs (no editor screen yet)
+- Main window: focus card with tabs, suggestion tray, search, history, DM and player modes
 - Speech-to-text with faster-whisper: untested on live audio, and not tried on Windows
 
 ## Try it from source
 
 Tested with Python 3.13 on a Steam Deck.
+
+The window, with a box for typing what was said:
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python -m mutterquill --type
+```
+
+Without any extra libraries:
 
 ```bash
 python3 tools/try_matcher.py "I cast fire ball at the owlbear"
@@ -34,11 +44,11 @@ python3 tools/replay.py            # plays a typed session; add --player for the
 python3 -m unittest -q
 ```
 
-For speech (Linux). The first run downloads a speech model into `models/`:
+For speech (Linux), the first run downloads a speech model into `models/`. Then use the Mic and Discord audio
+buttons, which are off until you click them:
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python tools/listen.py --download
+.venv/bin/python -m mutterquill --download
 ```
 
 ## Privacy
@@ -51,6 +61,10 @@ be saved or uploaded.
 After setup, everything is meant to run without an internet connection, including any optional add-ons you download.
 The network is planned for downloads only: the speech model, app updates (the check can be switched off) and those
 add-ons.
+
+## Fonts
+
+Spectral and Inter are included under the SIL Open Font License; see `assets/fonts/`.
 
 ## Game content
 

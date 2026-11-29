@@ -60775,6 +60775,17 @@
      "label": "Components",
      "value": "V, S, M (Powdered rhubarb leaf and an adder's stomach.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "4d4 acid",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -60832,6 +60843,23 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Sorcerer, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "1d6 acid",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Save",
+     "value": "DEX",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -60884,6 +60912,17 @@
      "label": "Components",
      "value": "V, S, M (A tiny strip of white cloth.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric, Paladin",
+     "visibility": "player"
+    },
+    {
+     "label": "Healing",
+     "value": "5",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -60941,6 +60980,17 @@
      "label": "Components",
      "value": "V, S, M (A tiny bell and a piece of fine silver wire.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Ranger, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Area",
+     "value": "20-ft cube",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -60992,6 +61042,11 @@
     {
      "label": "Components",
      "value": "V, S",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Sorcerer, Wizard",
      "visibility": "player"
     }
    ],
@@ -61045,6 +61100,17 @@
      "label": "Components",
      "value": "V, S, M (A morsel of food.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Druid, Ranger",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "WIS",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -61098,6 +61164,11 @@
     {
      "label": "Components",
      "value": "V, S, M (A morsel of food.)",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Druid, Ranger",
      "visibility": "player"
     }
    ],
@@ -61156,6 +61227,11 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Druid",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -61209,6 +61285,11 @@
     {
      "label": "Components",
      "value": "V, S, M (A drop of blood, a piece of flesh, and a pinch of bone dust.)",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric, Wizard",
      "visibility": "player"
     }
    ],
@@ -61267,6 +61348,11 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Sorcerer, Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -61324,6 +61410,17 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Druid",
+     "visibility": "player"
+    },
+    {
+     "label": "Area",
+     "value": "10-ft radius sphere",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -61376,6 +61473,17 @@
      "label": "Components",
      "value": "V, S, M (A pinch of powdered iron or iron filings.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Area",
+     "value": "10-ft radius sphere",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -61440,6 +61548,17 @@
      "label": "Components",
      "value": "V, S, M (Either a lump of alum soaked in vinegar for the antipathy effect or a drop of honey for the sympathy effect.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Druid, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Area",
+     "value": "200-ft cube",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -61494,6 +61613,17 @@
      "label": "Components",
      "value": "V, S, M (A bit of bat fur.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Area",
+     "value": "30-ft radius sphere",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -61547,6 +61677,11 @@
     {
      "label": "Components",
      "value": "V, S, M (An eggshell and a snakeskin glove.)",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Wizard",
      "visibility": "player"
     }
    ],
@@ -61605,6 +61740,11 @@
      "label": "Components",
      "value": "V, S, M (Gold dust worth at least 25gp, which the spell consumes.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -61657,6 +61797,17 @@
      "label": "Components",
      "value": "V, S, M (A miniature platinum sword with a grip and pommel of copper and zinc, worth 250 gp.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "3d10 force",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -61708,6 +61859,11 @@
     {
      "label": "Components",
      "value": "V, S, M (A small square of silk.)",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Wizard",
      "visibility": "player"
     }
    ],
@@ -61762,6 +61918,11 @@
     {
      "label": "Components",
      "value": "V, S, M (For each creature you affect with this spell, you must provide one jacinth worth at least 1,000gp and one ornately carved bar of silver worth at least 100gp, all of which the spell consumes.)",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric, Warlock, Wizard",
      "visibility": "player"
     }
    ],
@@ -61819,6 +61980,11 @@
      "label": "Components",
      "value": "V, S, M (Specially marked sticks, bones, or similar tokens worth at least 25gp.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -61870,6 +62036,11 @@
     {
      "label": "Components",
      "value": "V, S, M (An agate worth at least 1,000 gp, which the spell consumes.)",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Druid",
      "visibility": "player"
     }
    ],
@@ -61927,6 +62098,17 @@
      "label": "Components",
      "value": "V, S, M (A drop of blood.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Cleric",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "CHA",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -61984,6 +62166,17 @@
      "label": "Components",
      "value": "V, S, M (An item distasteful to the target.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric, Paladin, Sorcerer, Warlock, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "CHA",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -62044,6 +62237,11 @@
      "label": "Components",
      "value": "V, S, M (A handful of oak bark.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Druid, Ranger",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -62095,6 +62293,11 @@
     {
      "label": "Components",
      "value": "V, S",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric",
      "visibility": "player"
     }
    ],
@@ -62148,6 +62351,17 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Cleric, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "WIS",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -62207,6 +62421,29 @@
      "label": "Components",
      "value": "V, S, M (A piece of tentacle from a giant octopus or a giant squid)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "3d6 bludgeoning",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Save",
+     "value": "DEX",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Area",
+     "value": "20-ft cube",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -62261,6 +62498,29 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "6d10 slashing",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Save",
+     "value": "DEX, half on success",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Area",
+     "value": "100-ft line",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -62312,6 +62572,11 @@
     {
      "label": "Components",
      "value": "V, S, M (A sprinkling of holy water.)",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric, Paladin",
      "visibility": "player"
     }
    ],
@@ -62370,6 +62635,23 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Druid, Sorcerer, Warlock, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "8d8 necrotic",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Save",
+     "value": "CON, half on success",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -62430,6 +62712,17 @@
      "label": "Components",
      "value": "V",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Cleric, Sorcerer, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "CON",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -62490,6 +62783,11 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Sorcerer, Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -62541,6 +62839,11 @@
     {
      "label": "Components",
      "value": "V",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Sorcerer, Wizard",
      "visibility": "player"
     }
    ],
@@ -62596,6 +62899,17 @@
      "label": "Components",
      "value": "V",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Paladin",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "2d6 radiant",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -62656,6 +62970,29 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Sorcerer, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "3d6 fire",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Save",
+     "value": "DEX, half on success",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Area",
+     "value": "15-ft cone",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -62713,6 +63050,23 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Druid",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "3d10 lightning",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Area",
+     "value": "5-ft radius sphere",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -62770,6 +63124,23 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Cleric",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "CHA",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Area",
+     "value": "20-ft radius sphere",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -62825,6 +63196,23 @@
      "label": "Components",
      "value": "V, S, M (A bit of fur; a piece of amber, glass, or a crystal rod; and three silver pins.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Sorcerer, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "10d8 lightning",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Save",
+     "value": "DEX, half on success",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -62882,6 +63270,17 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Druid, Sorcerer, Warlock, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "WIS",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -62941,6 +63340,17 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Sorcerer, Warlock, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "1d8 necrotic",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -62993,6 +63403,29 @@
      "label": "Components",
      "value": "V, S, M (The powder of a crushed black pearl worth at least 500 gp.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Sorcerer, Warlock, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "8d6 necrotic",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Save",
+     "value": "CON, half on success",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Area",
+     "value": "60-ft radius sphere",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -63050,6 +63483,11 @@
      "label": "Components",
      "value": "V, S, M (A focus worth at least 100gp, either a jeweled horn for hearing or a glass eye for seeing.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Cleric, Sorcerer, Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -63106,6 +63544,11 @@
      "label": "Components",
      "value": "V, S, M (A diamond worth at least 1,000 gp and at least 1 cubic inch of flesh of the creature that is to be cloned, which the spell consumes, and a vessel worth at least 2,000 gp that has a sealable lid and is large enough to hold a Medium creature, such as a huge urn, coffin, mud-filled cyst in the ground, or crystal container filled with salt water.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -63158,6 +63601,29 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Sorcerer, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "5d8 poison",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Save",
+     "value": "CON, half on success",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Area",
+     "value": "20-ft radius sphere",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -63215,6 +63681,17 @@
      "label": "Components",
      "value": "V, S, M (A pinch of powder or sand that is colored red, yellow, and blue.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Sorcerer, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Area",
+     "value": "15-ft cone",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -63275,6 +63752,17 @@
      "label": "Components",
      "value": "V",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric, Paladin",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "WIS",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -63334,6 +63822,11 @@
      "label": "Components",
      "value": "V, S, M (Incense and a vial of holy or unholy water.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -63385,6 +63878,11 @@
     {
      "label": "Components",
      "value": "V, S",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Druid, Ranger",
      "visibility": "player"
     }
    ],
@@ -63438,6 +63936,11 @@
      "label": "Components",
      "value": "V, S, M (A pinch of soot and salt.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Sorcerer, Warlock, Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -63490,6 +63993,17 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "WIS",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -63544,6 +64058,29 @@
      "label": "Components",
      "value": "V, S, M (A small crystal or glass cone.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Sorcerer, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "8d8 cold",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Save",
+     "value": "CON, half on success",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Area",
+     "value": "60-ft cone",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -63601,6 +64138,23 @@
      "label": "Components",
      "value": "V, S, M (Three walnut shells.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Druid, Sorcerer, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "WIS",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Area",
+     "value": "10-ft radius sphere",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -63657,6 +64211,11 @@
     {
      "label": "Components",
      "value": "V, S",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Druid, Ranger",
      "visibility": "player"
     }
    ],
@@ -63715,6 +64274,11 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -63772,6 +64336,17 @@
      "label": "Components",
      "value": "V, S, M (Burning incense for air, soft clay for earth, sulfur and phosphorus for fire, or water and sand for water.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Druid, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Area",
+     "value": "10-ft cube",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -63832,6 +64407,11 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Druid, Warlock",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -63888,6 +64468,11 @@
     {
      "label": "Components",
      "value": "V, S",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Druid, Wizard",
      "visibility": "player"
     }
    ],
@@ -63946,6 +64531,11 @@
      "label": "Components",
      "value": "V, S, M (One holly berry per creature summoned.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Druid, Ranger",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -64003,6 +64593,17 @@
      "label": "Components",
      "value": "V",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Warlock, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "INT",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -64057,6 +64658,17 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric, Druid",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "CON",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -64112,6 +64724,11 @@
      "label": "Components",
      "value": "V, S, M (A statuette of yourself carved from ivory and decorated with gems worth at least 1,500 gp.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -64166,6 +64783,11 @@
      "label": "Components",
      "value": "V, S, M (Ruby dust worth 50 gp, which the spell consumes.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric, Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -64218,6 +64840,29 @@
      "label": "Components",
      "value": "V, S, M (A drop of water and a pinch of dust.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric, Druid, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "2d8 bludgeoning",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Save",
+     "value": "STR, half on success",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Area",
+     "value": "100-ft cube",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -64270,6 +64915,11 @@
      "label": "Components",
      "value": "V, S, M (Burning incense and bits of earth and wood mixed in water.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric, Druid, Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -64321,6 +64971,11 @@
     {
      "label": "Components",
      "value": "S",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Sorcerer, Warlock, Wizard",
      "visibility": "player"
     }
    ],
@@ -64379,6 +65034,11 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric, Druid, Paladin",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -64431,6 +65091,17 @@
      "label": "Components",
      "value": "V, S, M (A drop of water if creating water, or a few grains of sand if destroying it.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric, Druid",
+     "visibility": "player"
+    },
+    {
+     "label": "Area",
+     "value": "30-ft cube",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -64487,6 +65158,11 @@
     {
      "label": "Components",
      "value": "V, S, M (One clay pot filled with grave dirt, one clay pot filled with brackish water, and one 150 gp black onyx stone for each corpse.)",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric, Warlock, Wizard",
      "visibility": "player"
     }
    ],
@@ -64547,6 +65223,17 @@
      "label": "Components",
      "value": "V, S, M (A tiny piece of matter of the same type of the item you plan to create.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Sorcerer, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Area",
+     "value": "5-ft cube",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -64604,6 +65291,17 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Cleric, Druid, Paladin, Ranger",
+     "visibility": "player"
+    },
+    {
+     "label": "Healing",
+     "value": "1d8 + MOD",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -64661,6 +65359,11 @@
      "label": "Components",
      "value": "V, S, M (A bit of phosphorus or wychwood, or a glowworm.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Sorcerer, Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -64713,6 +65416,17 @@
      "label": "Components",
      "value": "V, M (Bat fur and a drop of pitch or piece of coal.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Sorcerer, Warlock, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Area",
+     "value": "15-ft radius sphere",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -64764,6 +65478,11 @@
     {
      "label": "Components",
      "value": "V, S, M (Either a pinch of dried carrot or an agate.)",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Druid, Ranger, Sorcerer, Wizard",
      "visibility": "player"
     }
    ],
@@ -64817,6 +65536,17 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric, Druid, Paladin, Ranger, Sorcerer",
+     "visibility": "player"
+    },
+    {
+     "label": "Area",
+     "value": "60-ft radius sphere",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -64868,6 +65598,11 @@
     {
      "label": "Components",
      "value": "V, S",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric, Paladin",
      "visibility": "player"
     }
    ],
@@ -64921,6 +65656,29 @@
      "label": "Components",
      "value": "V, S, M (A tiny ball of bat guano and sulfur.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Sorcerer, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "12d6 fire",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Save",
+     "value": "DEX, half on success",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Area",
+     "value": "20-ft radius sphere",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -64978,6 +65736,11 @@
      "label": "Components",
      "value": "S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Warlock, Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -65030,6 +65793,17 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric, Paladin",
+     "visibility": "player"
+    },
+    {
+     "label": "Area",
+     "value": "30-ft radius sphere",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -65082,6 +65856,17 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Cleric, Druid, Paladin, Ranger, Sorcerer, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Area",
+     "value": "30-ft radius sphere",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -65134,6 +65919,17 @@
      "label": "Components",
      "value": "V, S, M (A yew leaf.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric, Druid, Paladin, Ranger",
+     "visibility": "player"
+    },
+    {
+     "label": "Area",
+     "value": "30-ft radius sphere",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -65185,6 +65981,11 @@
     {
      "label": "Components",
      "value": "V, S, M (A copper coin.)",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Sorcerer, Wizard",
      "visibility": "player"
     }
    ],
@@ -65238,6 +66039,17 @@
      "label": "Components",
      "value": "V",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Sorcerer, Warlock, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "4d6 force",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -65289,6 +66101,11 @@
     {
      "label": "Components",
      "value": "V, S",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Sorcerer, Wizard",
      "visibility": "player"
     }
    ],
@@ -65342,6 +66159,29 @@
      "label": "Components",
      "value": "V, S, M (A lodestone and a pinch of dust.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Sorcerer, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "10d6 + 40 force",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Save",
+     "value": "DEX",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Area",
+     "value": "10-ft cube",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -65402,6 +66242,17 @@
      "label": "Components",
      "value": "V, S, M (Holy water or powdered silver and iron.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric, Paladin",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "CHA",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -65456,6 +66307,11 @@
     {
      "label": "Components",
      "value": "V, S",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Cleric, Druid, Paladin, Sorcerer, Warlock, Wizard",
      "visibility": "player"
     }
    ],
@@ -65514,6 +66370,11 @@
      "label": "Components",
      "value": "V, S, M (Incense and a sacrificial offering appropriate to your religion, together worth at least 25gp, which the spell consumes.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Druid",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -65566,6 +66427,17 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Paladin",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "1d4 radiant",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -65618,6 +66490,17 @@
      "label": "Components",
      "value": "V",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "CHA",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -65674,6 +66557,17 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Druid, Sorcerer",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "WIS",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -65733,6 +66627,17 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Sorcerer, Warlock, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "WIS",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -65792,6 +66697,17 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Sorcerer, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "WIS",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -65851,6 +66767,23 @@
      "label": "Components",
      "value": "V, S, M (A handful of sand, a dab of ink, and a writing quill plucked from a sleeping bird.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Warlock, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "3d6 psychic",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Save",
+     "value": "WIS",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -65902,6 +66835,11 @@
     {
      "label": "Components",
      "value": "V, S",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Druid",
      "visibility": "player"
     }
    ],
@@ -65955,6 +66893,17 @@
      "label": "Components",
      "value": "V, S, M (A pinch of dirt, a piece of rock, and a lump of clay.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric, Druid, Sorcerer",
+     "visibility": "player"
+    },
+    {
+     "label": "Area",
+     "value": "100-ft radius sphere",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -66009,6 +66958,17 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Warlock",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "1d10 force",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -66060,6 +67020,11 @@
     {
      "label": "Components",
      "value": "V, S, M (Fur or a feather from a beast.)",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Cleric, Druid, Sorcerer",
      "visibility": "player"
     }
    ],
@@ -66123,6 +67088,17 @@
      "label": "Components",
      "value": "V, S, M (A pinch iron powder.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Sorcerer, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "CON",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -66175,6 +67151,23 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Druid",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "STR",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Area",
+     "value": "20-ft cube",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -66229,6 +67222,17 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Warlock",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "WIS",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -66283,6 +67287,11 @@
     {
      "label": "Components",
      "value": "V, S",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Cleric, Sorcerer, Warlock, Wizard",
      "visibility": "player"
     }
    ],
@@ -66341,6 +67350,11 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Sorcerer, Warlock, Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -66393,6 +67407,17 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Sorcerer, Warlock, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "WIS",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -66448,6 +67473,11 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -66500,6 +67530,23 @@
      "label": "Components",
      "value": "V",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Druid",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "DEX",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Area",
+     "value": "20-ft cube",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -66554,6 +67601,17 @@
      "label": "Components",
      "value": "V, S, M (A tiny silver whistle, a piece of bone, and a thread)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "4d8 piercing",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -66608,6 +67666,17 @@
      "label": "Components",
      "value": "V, S, M (A small amount of alcohol or distilled spirits.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Sorcerer, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Healing",
+     "value": "1d4 + 4",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -66665,6 +67734,23 @@
      "label": "Components",
      "value": "V, S, M (A white feather or the heart of a hen.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Sorcerer, Warlock, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "WIS",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Area",
+     "value": "30-ft cone",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -66719,6 +67805,11 @@
      "label": "Components",
      "value": "V, M (A small feather or a piece of down.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Sorcerer, Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -66771,6 +67862,23 @@
      "label": "Components",
      "value": "V, S, M (A handful of clay, crystal, glass, or mineral spheres.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Druid, Warlock, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "4d6 psychic",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Save",
+     "value": "INT",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -66824,6 +67932,11 @@
     {
      "label": "Components",
      "value": "V, S, M (10gp worth of charcoal, incense, and herbs that must be consumed by fire in a brass brazier.)",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Wizard",
      "visibility": "player"
     }
    ],
@@ -66881,6 +67994,11 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Paladin",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -66933,6 +68051,11 @@
      "label": "Components",
      "value": "V, S, M (A set of divinatory tools--such as bones, ivory sticks, cards, teeth, or carved runes--worth 100gp and an object from the location you wish to find.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Cleric, Druid",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -66984,6 +68107,11 @@
     {
      "label": "Components",
      "value": "V, S",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric, Druid, Ranger",
      "visibility": "player"
     }
    ],
@@ -67039,6 +68167,23 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Sorcerer, Warlock, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "7d8 + 30 necrotic",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Save",
+     "value": "CON, half on success",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -67091,6 +68236,17 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Sorcerer, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "1d10 fire",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -67143,6 +68299,23 @@
      "label": "Components",
      "value": "V, S, M (A little phosphorus or a firefly.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "2d8 fire",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Area",
+     "value": "5-ft radius sphere",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -67195,6 +68368,29 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric, Druid, Sorcerer",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "7d10 fire",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Save",
+     "value": "DEX, half on success",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Area",
+     "value": "100-ft cube",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -67247,6 +68443,29 @@
      "label": "Components",
      "value": "V, S, M (A tiny ball of bat guano and sulfur.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Sorcerer, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "8d6 fire",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Save",
+     "value": "DEX, half on success",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Area",
+     "value": "20-ft radius sphere",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -67304,6 +68523,17 @@
      "label": "Components",
      "value": "V, S, M (Leaf of sumac.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Druid",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "3d6 fire",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -67361,6 +68591,29 @@
      "label": "Components",
      "value": "V, S, M (Pinch of sulfur.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "4d6 fire + 4d6 radiant",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Save",
+     "value": "DEX, half on success",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Area",
+     "value": "40-ft radius cylinder",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -67418,6 +68671,17 @@
      "label": "Components",
      "value": "V, S, M (A bit of tallow, a pinch of brimstone, and a dusting of powdered iron.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Druid, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "2d6 fire",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -67475,6 +68739,17 @@
      "label": "Components",
      "value": "V, S, M (A pinch of lime, water, and earth.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Warlock, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "CON",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -67530,6 +68805,11 @@
      "label": "Components",
      "value": "V, S, M (A drop of mercury.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -67581,6 +68861,11 @@
     {
      "label": "Components",
      "value": "V, S, M (A wing feather from any bird.)",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Sorcerer, Warlock, Wizard",
      "visibility": "player"
     }
    ],
@@ -67639,6 +68924,17 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Druid, Ranger, Sorcerer, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Area",
+     "value": "20-ft radius sphere",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -67696,6 +68992,17 @@
      "label": "Components",
      "value": "V, S, M (A sprinkling of holy water, rare incense, and powdered ruby worth at least 1,000 gp.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric",
+     "visibility": "player"
+    },
+    {
+     "label": "Area",
+     "value": "40000-ft cube",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -67750,6 +69057,17 @@
      "label": "Components",
      "value": "V, S, M (Ruby dust worth 1,500 gp.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Warlock, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Area",
+     "value": "20-ft cube",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -67805,6 +69123,11 @@
      "label": "Components",
      "value": "V, S, M (A hummingbird feather.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Druid, Warlock, Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -67856,6 +69179,11 @@
     {
      "label": "Components",
      "value": "V, S, M (A leather strap, bound around the arm or a similar appendage.)",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Cleric, Druid, Ranger",
      "visibility": "player"
     }
    ],
@@ -67913,6 +69241,29 @@
      "label": "Components",
      "value": "V, S, M (A small crystal sphere.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "10d6 cold",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Save",
+     "value": "CON, half on success",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Area",
+     "value": "60-ft radius sphere",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -67970,6 +69321,11 @@
      "label": "Components",
      "value": "V, S, M (A bit of gauze and a wisp of smoke.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Sorcerer, Warlock, Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -68025,6 +69381,11 @@
      "label": "Components",
      "value": "V, S, M (A diamond worth at least 5,000gp.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric, Sorcerer, Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -68077,6 +69438,17 @@
      "label": "Components",
      "value": "V",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Cleric, Druid, Paladin, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "WIS",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -68138,6 +69510,11 @@
      "label": "Components",
      "value": "V, S, M (A pinch of salt and one copper piece placed on each of the corpse's eyes, which must remain there for the duration.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric, Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -68191,6 +69568,11 @@
     {
      "label": "Components",
      "value": "V, S",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Druid",
      "visibility": "player"
     }
    ],
@@ -68249,6 +69631,11 @@
      "label": "Components",
      "value": "V",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Warlock",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -68301,6 +69688,17 @@
      "label": "Components",
      "value": "V, S, M (A glass or crystal bead that shatters when the spell ends.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Sorcerer, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Area",
+     "value": "10-ft radius sphere",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -68357,6 +69755,11 @@
     {
      "label": "Components",
      "value": "V, S, M (Incense and powdered diamond worth at least 200 gp, which the spell consumes.)",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Cleric, Wizard",
      "visibility": "player"
     }
    ],
@@ -68418,6 +69821,11 @@
      "label": "Components",
      "value": "V, S, M (A sprig of mistletoe.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Druid, Ranger",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -68470,6 +69878,23 @@
      "label": "Components",
      "value": "V, S, M (A bit of pork rind or butter.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "DEX",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Area",
+     "value": "10-ft cube",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -68524,6 +69949,11 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Sorcerer, Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -68577,6 +70007,11 @@
     {
      "label": "Components",
      "value": "V, S, M (Diamond dust worth at least 100gp, which the spell consumes.)",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Cleric, Druid",
      "visibility": "player"
     }
    ],
@@ -68634,6 +70069,29 @@
      "label": "Components",
      "value": "V",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "20 radiant",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Save",
+     "value": "DEX, half on success",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Area",
+     "value": "10-ft radius cylinder",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -68686,6 +70144,17 @@
      "label": "Components",
      "value": "V, S, M (Burning incense, a small measure of brimstone and oil, a knotted string, a small amount of umber hulk blood, and a small silver rod worth at least 10 gp.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Area",
+     "value": "2500-ft cube",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -68746,6 +70215,11 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric, Druid",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -68798,6 +70272,17 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "4d6 radiant",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -68855,6 +70340,23 @@
      "label": "Components",
      "value": "V, S, M (A legume seed.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Druid, Sorcerer, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "STR",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Area",
+     "value": "60-ft line",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -68907,6 +70409,23 @@
      "label": "Components",
      "value": "V, S, M (Herbs, oils, and incense worth at least 1,000 gp, which the spell consumes.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "CHA",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Area",
+     "value": "60-ft radius sphere",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -68962,6 +70481,17 @@
      "label": "Components",
      "value": "V, S, M (A stone, a twig, and a bit of green plant.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Druid, Warlock, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Area",
+     "value": "150-ft cube",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -69014,6 +70544,23 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "14d6 necrotic",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Save",
+     "value": "CON, half on success",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -69065,6 +70612,11 @@
     {
      "label": "Components",
      "value": "V, S, M (A shaving of licorice root.)",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Sorcerer, Wizard",
      "visibility": "player"
     }
    ],
@@ -69118,6 +70670,17 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric, Druid",
+     "visibility": "player"
+    },
+    {
+     "label": "Healing",
+     "value": "70",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -69175,6 +70738,17 @@
      "label": "Components",
      "value": "V",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Cleric, Druid",
+     "visibility": "player"
+    },
+    {
+     "label": "Healing",
+     "value": "1d4 + MOD",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -69232,6 +70806,23 @@
      "label": "Components",
      "value": "V, S, M (A piece of iron and a flame.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Druid",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "2d8 fire",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Save",
+     "value": "CON",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -69289,6 +70880,23 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Warlock",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "2d10 fire",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Save",
+     "value": "DEX, half on success",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -69346,6 +70954,11 @@
      "label": "Components",
      "value": "V, S, M (A gem-encrusted bowl worth at least 1,000gp, which the spell consumes.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric, Druid",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -69399,6 +71012,11 @@
     {
      "label": "Components",
      "value": "V, S",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Paladin",
      "visibility": "player"
     }
    ],
@@ -69454,6 +71072,17 @@
      "label": "Components",
      "value": "V, S, M (Tiny tarts and a feather that is waved in the air.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "WIS",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -69509,6 +71138,17 @@
      "label": "Components",
      "value": "V, S, M (A small piece of iron.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Sorcerer, Warlock, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "WIS",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -69568,6 +71208,17 @@
      "label": "Components",
      "value": "V, S, M (A small, straight piece of iron.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Cleric, Druid, Sorcerer, Warlock, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "WIS",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -69627,6 +71278,17 @@
      "label": "Components",
      "value": "V, S, M (A tiny reliquary worth at least 1,000gp containing a sacred relic, such as a scrap of cloth from a saint's robe or a piece of parchment from a religious text.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric",
+     "visibility": "player"
+    },
+    {
+     "label": "Area",
+     "value": "30-ft radius sphere",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -69680,6 +71342,11 @@
     {
      "label": "Components",
      "value": "V",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Ranger",
      "visibility": "player"
     }
    ],
@@ -69738,6 +71405,17 @@
      "label": "Components",
      "value": "S, M (A glowing stick of incense or a crystal vial filled with phosphorescent material.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Sorcerer, Warlock, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "WIS",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -69793,6 +71471,29 @@
      "label": "Components",
      "value": "V, S, M (A pinch of dust and a few drops of water.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Druid, Sorcerer, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "2d8 bludgeoning + 4d6 cold",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Save",
+     "value": "DEX, half on success",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Area",
+     "value": "20-ft radius cylinder",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -69850,6 +71551,11 @@
      "label": "Components",
      "value": "V, S, M (A pearl worth at least 100gp and an owl feather.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -69901,6 +71607,11 @@
     {
      "label": "Components",
      "value": "S, M (A lead-based ink worth at least 10gp, which this spell consumes.)",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Warlock, Wizard",
      "visibility": "player"
     }
    ],
@@ -69954,6 +71665,17 @@
      "label": "Components",
      "value": "V, S, M (A vellum depiction or a carved statuette in the likeness of the target, and a special component that varies according to the version of the spell you choose, worth at least 500gp per Hit Die of the target.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Warlock, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "WIS",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -70010,6 +71732,29 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Sorcerer, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "10d8 fire",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Save",
+     "value": "DEX, half on success",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Area",
+     "value": "20-ft radius sphere",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -70062,6 +71807,17 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "3d10 necrotic",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -70119,6 +71875,29 @@
      "label": "Components",
      "value": "V, S, M (A few grains of sugar, some kernels of grain, and a smear of fat.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric, Druid, Sorcerer",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "4d10 piercing",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Save",
+     "value": "CON, half on success",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Area",
+     "value": "20-ft radius sphere",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -70176,6 +71955,11 @@
      "label": "Components",
      "value": "V, S, M (A sapphire worth 1,000 gp.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -70230,6 +72014,11 @@
     {
      "label": "Components",
      "value": "V, S, M (An eyelash encased in gum arabic.)",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Sorcerer, Warlock, Wizard",
      "visibility": "player"
     }
    ],
@@ -70290,6 +72079,11 @@
      "label": "Components",
      "value": "V",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -70344,6 +72138,11 @@
      "label": "Components",
      "value": "V, S, M (A grasshopper's hind leg.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Druid, Ranger, Sorcerer, Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -70395,6 +72194,11 @@
     {
      "label": "Components",
      "value": "V",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Sorcerer, Wizard",
      "visibility": "player"
     }
    ],
@@ -70450,6 +72254,11 @@
      "label": "Components",
      "value": "V, S, M (Incense worth at least 250 gp, which the spell consumes, and four ivory strips worth at least 50 gp each.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Cleric, Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -70501,6 +72310,11 @@
     {
      "label": "Components",
      "value": "V, S",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Cleric, Druid, Paladin, Ranger",
      "visibility": "player"
     }
    ],
@@ -70559,6 +72373,11 @@
      "label": "Components",
      "value": "V, S, M (Either a small leather loop or a piece of golden wire bent into a cup shape with a long shank on one end.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Sorcerer, Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -70611,6 +72430,17 @@
      "label": "Components",
      "value": "V, M (A firefly or phosphorescent moss.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Cleric, Sorcerer, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "DEX",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -70663,6 +72493,29 @@
      "label": "Components",
      "value": "V, S, M (A bit of fur and a rod of amber, crystal, or glass.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Sorcerer, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "8d6 lightning",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Save",
+     "value": "DEX, half on success",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Area",
+     "value": "100-ft line",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -70720,6 +72573,11 @@
      "label": "Components",
      "value": "V, S, M (A bit of fur from a bloodhound.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Druid, Ranger",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -70771,6 +72629,11 @@
     {
      "label": "Components",
      "value": "V, S, M (A bit of fur from a bloodhound.)",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Cleric, Druid, Paladin, Ranger, Wizard",
      "visibility": "player"
     }
    ],
@@ -70826,6 +72689,11 @@
      "label": "Components",
      "value": "V, S, M (A forked twig.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Cleric, Druid, Paladin, Ranger, Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -70877,6 +72745,11 @@
     {
      "label": "Components",
      "value": "V, S, M (A pinch of dirt.)",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Druid, Ranger, Wizard",
      "visibility": "player"
     }
    ],
@@ -70935,6 +72808,11 @@
      "label": "Components",
      "value": "V, S, M (A piece of cured leather.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Sorcerer, Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -70986,6 +72864,11 @@
     {
      "label": "Components",
      "value": "V, S",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Sorcerer, Warlock, Wizard",
      "visibility": "player"
     }
    ],
@@ -71039,6 +72922,23 @@
      "label": "Components",
      "value": "V, S, M (Holy water or powdered silver and iron worth at least 100 gp, which the spell consumes.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric, Paladin, Warlock, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "CHA",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Area",
+     "value": "10-ft radius cylinder",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -71099,6 +72999,17 @@
      "label": "Components",
      "value": "V, S, M (A gem, crystal, reliquary, or some other ornamental container worth at least 500 gp.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "CHA",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -71154,6 +73065,17 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Sorcerer, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "3d4 + 3 force",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -71211,6 +73133,11 @@
      "label": "Components",
      "value": "V, S, M (A honeycomb and jade dust of at least 10 inches, the spell consumes.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -71262,6 +73189,11 @@
     {
      "label": "Components",
      "value": "V, S",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Paladin, Wizard",
      "visibility": "player"
     }
    ],
@@ -71320,6 +73252,17 @@
      "label": "Components",
      "value": "V, S, M (A miniature portal carved from ivory, a small piece of polished marble, and a tiny silver spoon, each item worth at least 5 gp.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Area",
+     "value": "5-ft cube",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -71373,6 +73316,11 @@
     {
      "label": "Components",
      "value": "V, S, M (A bit of fleece.)",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Sorcerer, Warlock, Wizard",
      "visibility": "player"
     }
    ],
@@ -71431,6 +73379,23 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Cleric, Druid",
+     "visibility": "player"
+    },
+    {
+     "label": "Healing",
+     "value": "3d8 + MOD",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Area",
+     "value": "30-ft radius sphere",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -71488,6 +73453,17 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric",
+     "visibility": "player"
+    },
+    {
+     "label": "Healing",
+     "value": "700",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -71543,6 +73519,17 @@
      "label": "Components",
      "value": "V",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric",
+     "visibility": "player"
+    },
+    {
+     "label": "Healing",
+     "value": "1d4 + MOD",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -71600,6 +73587,17 @@
      "label": "Components",
      "value": "V, M (A snake's tongue and either a bit of honeycomb or a drop of sweet oil.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Sorcerer, Warlock, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "WIS",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -71659,6 +73657,11 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -71714,6 +73717,11 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -71768,6 +73776,11 @@
      "label": "Components",
      "value": "V, S, M (Two lodestones.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric, Bard, Druid, Sorcerer, Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -71819,6 +73832,11 @@
     {
      "label": "Components",
      "value": "V, S, M (A short piece of copper wire.)",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Sorcerer, Wizard",
      "visibility": "player"
     }
    ],
@@ -71872,6 +73890,29 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Sorcerer, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "20d6 fire + 20d6 bludgeoning",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Save",
+     "value": "DEX, half on success",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Area",
+     "value": "40-ft radius sphere",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -71923,6 +73964,11 @@
     {
      "label": "Components",
      "value": "V, S",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Wizard",
      "visibility": "player"
     }
    ],
@@ -71978,6 +74024,11 @@
      "label": "Components",
      "value": "S, M (A bit of fleece.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Sorcerer, Warlock, Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -72030,6 +74081,17 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Druid, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Area",
+     "value": "5280-ft cube",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -72082,6 +74144,11 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Sorcerer, Warlock, Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -72133,6 +74200,11 @@
     {
      "label": "Components",
      "value": "S",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Wizard",
      "visibility": "player"
     }
    ],
@@ -72191,6 +74263,11 @@
      "label": "Components",
      "value": "V",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Sorcerer, Warlock, Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -72243,6 +74320,17 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "WIS",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -72305,6 +74393,29 @@
      "label": "Components",
      "value": "V, S, M (Several seeds of any moonseed plant and a piece of opalescent feldspar.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Druid",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "2d10 radiant",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Save",
+     "value": "CON, half on success",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Area",
+     "value": "5-ft radius cylinder",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -72362,6 +74473,17 @@
      "label": "Components",
      "value": "V, S, M (An iron blade and a small bag containing a mixture of soils--clay, loam, and sand.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Druid, Sorcerer, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Area",
+     "value": "40-ft cone",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -72415,6 +74537,11 @@
     {
      "label": "Components",
      "value": "V, S, M (A pinch of diamond dust worth 25 gp sprinkled over the target, which the spell consumes.)",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Ranger, Wizard",
      "visibility": "player"
     }
    ],
@@ -72470,6 +74597,11 @@
      "label": "Components",
      "value": "V, S, M (Ashes from a burned leaf of mistletoe and a sprig of spruce.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Druid, Ranger",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -72521,6 +74653,11 @@
     {
      "label": "Components",
      "value": "V, S, M (A pinch of sesame seeds.)",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Wizard",
      "visibility": "player"
     }
    ],
@@ -72574,6 +74711,23 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "4d10 psychic",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Save",
+     "value": "WIS",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -72633,6 +74787,11 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -72687,6 +74846,11 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -72739,6 +74903,17 @@
      "label": "Components",
      "value": "V, S, M (A jewel worth at least 1,000 gp, which the spell consumes.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Cleric, Druid, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "CHA",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -72798,6 +74973,17 @@
      "label": "Components",
      "value": "V, S, M (A forked, metal rod worth at least 250 gp, attuned to a particular plane of existence.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric, Druid, Sorcerer, Warlock, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "CHA",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -72852,6 +75038,11 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Druid, Ranger",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -72904,6 +75095,23 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Sorcerer, Warlock, Wizard, Druid",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "1d12 poison",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Save",
+     "value": "CON",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -72956,6 +75164,17 @@
      "label": "Components",
      "value": "V, S, M (A caterpillar cocoon.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Druid, Sorcerer, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "WIS",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -73010,6 +75229,11 @@
      "label": "Components",
      "value": "V",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Sorcerer, Warlock, Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -73061,6 +75285,11 @@
     {
      "label": "Components",
      "value": "V",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Sorcerer, Warlock, Wizard",
      "visibility": "player"
     }
    ],
@@ -73116,6 +75345,17 @@
      "label": "Components",
      "value": "V",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric",
+     "visibility": "player"
+    },
+    {
+     "label": "Healing",
+     "value": "2d8 + MOD",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -73173,6 +75413,11 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Sorcerer, Warlock, Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -73225,6 +75470,29 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Sorcerer, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "10d6",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Save",
+     "value": "DEX",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Area",
+     "value": "60-ft cone",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -73281,6 +75549,17 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Area",
+     "value": "90-ft line",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -73340,6 +75619,17 @@
      "label": "Components",
      "value": "V, S, M (A thin sheet of lead, a piece of opaque glass, a wad of cotton or cloth, and powdered chrysolite.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Area",
+     "value": "100-ft cube",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -73397,6 +75687,17 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Druid",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "1d8 fire",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -73449,6 +75750,17 @@
      "label": "Components",
      "value": "V, S, M (A bit of fleece and jade dust worth at least 25 gp.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Area",
+     "value": "30-ft cube",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -73500,6 +75812,11 @@
     {
      "label": "Components",
      "value": "V, S, M (A small replica of you made from materials worth at least 5 gp.)",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Wizard",
      "visibility": "player"
     }
    ],
@@ -73556,6 +75873,11 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric, Druid, Ranger, Sorcerer, Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -73607,6 +75929,11 @@
     {
      "label": "Components",
      "value": "V, S, M (Holy water or powdered silver and iron, which the spell consumes.)",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric, Paladin, Warlock, Wizard",
      "visibility": "player"
     }
    ],
@@ -73663,6 +75990,11 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric, Druid, Paladin, Ranger",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -73717,6 +76049,11 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric, Druid, Paladin",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -73768,6 +76105,11 @@
     {
      "label": "Components",
      "value": "V, S, M (A diamond worth at least 500gp, which the spell consumes.)",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Cleric, Paladin",
      "visibility": "player"
     }
    ],
@@ -73821,6 +76163,17 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Warlock, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "CON",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -73873,6 +76226,17 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Sorcerer, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "1d8 cold",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -73925,6 +76289,17 @@
      "label": "Components",
      "value": "V, S, M (A prayer wheel and holy water.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Cleric, Druid",
+     "visibility": "player"
+    },
+    {
+     "label": "Healing",
+     "value": "4d8 + 15",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -73976,6 +76351,11 @@
     {
      "label": "Components",
      "value": "V, S, M (Rare oils and unguents worth at least 1,000 gp, which the spell consumes.)",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Druid",
      "visibility": "player"
     }
    ],
@@ -74031,6 +76411,11 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric, Paladin, Warlock, Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -74083,6 +76468,17 @@
      "label": "Components",
      "value": "V, S, M (A hemispherical piece of clear crystal and a matching hemispherical piece of gum arabic.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "DEX",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -74137,6 +76533,11 @@
      "label": "Components",
      "value": "V, S, M (A miniature cloak.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric, Druid",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -74188,6 +76589,11 @@
     {
      "label": "Components",
      "value": "V, S, M (A diamond worth at least 1,000gp, which the spell consumes.)",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Cleric",
      "visibility": "player"
     }
    ],
@@ -74241,6 +76647,23 @@
      "label": "Components",
      "value": "V, S, M (A lodestone and iron filings.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Druid, Sorcerer, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "DEX",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Area",
+     "value": "50-ft radius cylinder",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -74293,6 +76716,11 @@
      "label": "Components",
      "value": "V, S, M (Diamonds worth 300gp, which the spell consumes.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric, Paladin",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -74344,6 +76772,11 @@
     {
      "label": "Components",
      "value": "V, S, M (Powdered corn extract and a twisted loop of parchment.)",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Wizard",
      "visibility": "player"
     }
    ],
@@ -74399,6 +76832,23 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "1d8 radiant",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Save",
+     "value": "DEX",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -74450,6 +76900,11 @@
     {
      "label": "Components",
      "value": "V, S, M (A small silver mirror.)",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric",
      "visibility": "player"
     }
    ],
@@ -74505,6 +76960,17 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Sorcerer, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "2d6 fire",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -74562,6 +77028,17 @@
      "label": "Components",
      "value": "V, S, M (A focus worth at least 1,000 gp, such as a crystal ball, a silver mirror, or a font filled with holy water.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Cleric, Druid, Warlock, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "WIS",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -74616,6 +77093,11 @@
      "label": "Components",
      "value": "V, S, M (An exquisite chest, 3 feet by 2 feet by 2 feet, constructed from rare materials worth at least 5,000 gp, and a Tiny replica made from the same materials worth at least 50 gp.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -74667,6 +77149,11 @@
     {
      "label": "Components",
      "value": "V, S, M (A dash of talc and a small amount of silver powder.)",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Sorcerer, Wizard",
      "visibility": "player"
     }
    ],
@@ -74722,6 +77209,11 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Sorcerer, Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -74774,6 +77266,11 @@
      "label": "Components",
      "value": "V, S, M (A short piece of fine copper wire.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Cleric, Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -74825,6 +77322,11 @@
     {
      "label": "Components",
      "value": "V, S, M (A powder composed of diamond, emerald, ruby, and sapphire dust worth at least 5,000 gp, which the spell consumes.)",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Wizard",
      "visibility": "player"
     }
    ],
@@ -74882,6 +77384,11 @@
      "label": "Components",
      "value": "V, S, M (A jade circlet worth at least 1,500 gp, which you must place on your head before you cast the spell.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Druid, Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -74936,6 +77443,29 @@
      "label": "Components",
      "value": "V, S, M (A burst of mica.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Sorcerer, Warlock, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "3d8 thunder",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Save",
+     "value": "CON, half on success",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Area",
+     "value": "10-ft radius sphere",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -74993,6 +77523,11 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Sorcerer, Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -75048,6 +77583,11 @@
      "label": "Components",
      "value": "V, S, M (A small parchment with a bit of holy text written on it.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric, Paladin",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -75099,6 +77639,11 @@
     {
      "label": "Components",
      "value": "V, S, M (Mistletoe, a shamrock leaf, and a club or quarterstaff.)",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Druid",
      "visibility": "player"
     }
    ],
@@ -75152,6 +77697,17 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Sorcerer, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "1d8 lightning",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -75204,6 +77760,17 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Cleric, Ranger",
+     "visibility": "player"
+    },
+    {
+     "label": "Area",
+     "value": "20-ft radius sphere",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -75258,6 +77825,17 @@
      "label": "Components",
      "value": "V, S, M (A bit of fleece.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Sorcerer, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Area",
+     "value": "15-ft cube",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -75309,6 +77887,11 @@
     {
      "label": "Components",
      "value": "V, S, M (Snow or ice in quantities sufficient to made a life-size copy of the duplicated creature; some hair, fingernail clippings, or other piece of that creature's body placed inside the snow or ice; and powdered ruby worth 1,500 gp, sprinkled over the duplicate and consumed by the spell.)",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Wizard",
      "visibility": "player"
     }
    ],
@@ -75362,6 +77945,23 @@
      "label": "Components",
      "value": "V, S, M (A pinch of fine sand, rose petals, or a cricket.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Sorcerer, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "5d8",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Area",
+     "value": "20-ft radius sphere",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -75422,6 +78022,17 @@
      "label": "Components",
      "value": "V, S, M (A pinch of dust and a few drops of water.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Druid, Sorcerer, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Area",
+     "value": "40-ft radius cylinder",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -75476,6 +78087,23 @@
      "label": "Components",
      "value": "V, S, M (A drop of molasses.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Sorcerer, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "WIS",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Area",
+     "value": "40-ft cube",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -75527,6 +78155,11 @@
     {
      "label": "Components",
      "value": "V, S",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric",
      "visibility": "player"
     }
    ],
@@ -75580,6 +78213,11 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Druid, Ranger",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -75631,6 +78269,11 @@
     {
      "label": "Components",
      "value": "V, S, M (Burning incense.)",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Cleric",
      "visibility": "player"
     }
    ],
@@ -75684,6 +78327,17 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Druid, Ranger",
+     "visibility": "player"
+    },
+    {
+     "label": "Area",
+     "value": "30-ft radius sphere",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -75740,6 +78394,11 @@
      "label": "Components",
      "value": "V, S, M (A drop of bitumen and a spider.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Sorcerer, Warlock, Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -75792,6 +78451,17 @@
      "label": "Components",
      "value": "V, S, M (Seven sharp thorns or seven small twigs, each sharpened to a point.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Druid, Ranger",
+     "visibility": "player"
+    },
+    {
+     "label": "Area",
+     "value": "20-ft radius cylinder",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -75843,6 +78513,11 @@
     {
      "label": "Components",
      "value": "V, S, M (A holy symbol.)",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric",
      "visibility": "player"
     }
    ],
@@ -75901,6 +78576,17 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "1d8 + MOD force",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -75958,6 +78644,23 @@
      "label": "Components",
      "value": "V, S, M (A rotten egg or several skunk cabbage leaves.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Sorcerer, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "CON",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Area",
+     "value": "20-ft radius sphere",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -76009,6 +78712,11 @@
     {
      "label": "Components",
      "value": "V, S, M (Soft clay, to be crudely worked into the desired shape for the stone object.)",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric, Druid, Wizard",
      "visibility": "player"
     }
    ],
@@ -76062,6 +78770,11 @@
      "label": "Components",
      "value": "V, S, M (Diamond dust worth 100 gp, which the spell consumes.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Druid, Ranger, Sorcerer, Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -76114,6 +78827,29 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Druid",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "2d6 thunder",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Save",
+     "value": "CON",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Area",
+     "value": "360-ft radius sphere",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -76168,6 +78904,17 @@
      "label": "Components",
      "value": "V, M (A snake's tongue and either a bit of honeycomb or a drop of sweet oil.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Sorcerer, Warlock, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "WIS",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -76222,6 +78969,29 @@
      "label": "Components",
      "value": "V, S, M (A magnifying glass.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Druid, Sorcerer, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "6d8 radiant",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Save",
+     "value": "CON, half on success",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Area",
+     "value": "60-ft line",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -76276,6 +79046,29 @@
      "label": "Components",
      "value": "V, S, M (Fire and a piece of sunstone.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Druid, Sorcerer, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "12d6 radiant",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Save",
+     "value": "CON, half on success",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Area",
+     "value": "60-ft radius cylinder",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -76330,6 +79123,17 @@
      "label": "Components",
      "value": "V, S, M (Mercury, phosphorus, and powdered diamond and opal with a total value of at least 1,000 gp, which the spell consumes.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Cleric, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Area",
+     "value": "10-ft cube",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -76388,6 +79192,17 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Sorcerer, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Area",
+     "value": "30-ft radius sphere",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -76442,6 +79257,11 @@
      "label": "Components",
      "value": "V, S, M (Pieces of eggshell from two different kinds of creatures)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -76494,6 +79314,17 @@
      "label": "Components",
      "value": "V",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Sorcerer, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Area",
+     "value": "10-ft cube",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -76549,6 +79380,17 @@
      "label": "Components",
      "value": "V, M (Rare chalks and inks infused with precious gems with 50 gp, which the spell consumes.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Sorcerer, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Area",
+     "value": "10-ft radius sphere",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -76600,6 +79442,11 @@
     {
      "label": "Components",
      "value": "V",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric",
      "visibility": "player"
     }
    ],
@@ -76653,6 +79500,29 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Druid, Sorcerer, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "2d8 thunder",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Save",
+     "value": "CON, half on success",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Area",
+     "value": "15-ft cube",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -76710,6 +79580,11 @@
      "label": "Components",
      "value": "V",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Sorcerer, Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -76762,6 +79637,17 @@
      "label": "Components",
      "value": "V, S, M (A small crystal bead.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Area",
+     "value": "10-ft radius sphere",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -76813,6 +79699,11 @@
     {
      "label": "Components",
      "value": "V, M (A small clay model of a ziggurat.)",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Cleric, Sorcerer, Warlock, Wizard",
      "visibility": "player"
     }
    ],
@@ -76866,6 +79757,11 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Druid",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -76918,6 +79814,11 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Druid, Ranger",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -76969,6 +79870,11 @@
     {
      "label": "Components",
      "value": "V, S, M (A drop of mercury, a dollop of gum arabic, and a wisp of smoke.)",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Warlock, Wizard",
      "visibility": "player"
     }
    ],
@@ -77024,6 +79930,11 @@
      "label": "Components",
      "value": "V, S, M (A sprinkle of holy water and diamonds worth at least 25,000gp, which the spell consumes.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric, Druid",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -77075,6 +79986,11 @@
     {
      "label": "Components",
      "value": "V, S, M (An ointment for the eyes that costs 25gp; is made from mushroom powder, saffron, and fat; and is consumed by the spell.)",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Cleric, Sorcerer, Warlock, Wizard",
      "visibility": "player"
     }
    ],
@@ -77128,6 +80044,11 @@
      "label": "Components",
      "value": "S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Sorcerer, Warlock, Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -77179,6 +80100,11 @@
     {
      "label": "Components",
      "value": "V, S, M (A piece of string and a bit of wood.)",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Warlock, Wizard",
      "visibility": "player"
     }
    ],
@@ -77234,6 +80160,17 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Warlock, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "3d6 necrotic",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -77291,6 +80228,23 @@
      "label": "Components",
      "value": "V",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "1d4 psychic",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Save",
+     "value": "WIS",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -77343,6 +80297,29 @@
      "label": "Components",
      "value": "V, S, M (A small piece of phosphorus.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Druid, Sorcerer, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "5d8 fire",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Save",
+     "value": "DEX, half on success",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Area",
+     "value": "60-ft line",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -77400,6 +80377,11 @@
      "label": "Components",
      "value": "V, S, M (A pinch of powder made by crushing a clear gemstone.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -77456,6 +80438,29 @@
      "label": "Components",
      "value": "V, S, M (A small piece of quartz.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "10d6 cold",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Save",
+     "value": "DEX, half on success",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Area",
+     "value": "10-ft radius sphere",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -77513,6 +80518,11 @@
      "label": "Components",
      "value": "V, S, M (A small block of granite.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Druid, Sorcerer, Wizard",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -77565,6 +80575,29 @@
      "label": "Components",
      "value": "V, S, M (A handful of thorns.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Druid",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "7d8 piercing",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Save",
+     "value": "DEX, half on success",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Area",
+     "value": "60-ft line",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -77622,6 +80655,11 @@
      "label": "Components",
      "value": "V, S, M (A pair of platinum rings worth at least 50gp each, which you and the target must wear for the duration.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -77673,6 +80711,11 @@
     {
      "label": "Components",
      "value": "V, S, M (A short piece of reed or straw.)",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Druid, Ranger, Sorcerer, Wizard",
      "visibility": "player"
     }
    ],
@@ -77726,6 +80769,11 @@
      "label": "Components",
      "value": "V, S, M (A piece of cork.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric, Druid, Ranger, Sorcerer",
+     "visibility": "player"
     }
    ],
    "body": [
@@ -77778,6 +80826,17 @@
      "label": "Components",
      "value": "V, S, M (A bit of spiderweb.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Sorcerer, Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Area",
+     "value": "20-ft cube",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -77832,6 +80891,23 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Wizard",
+     "visibility": "player"
+    },
+    {
+     "label": "Save",
+     "value": "WIS",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Area",
+     "value": "30-ft radius sphere",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -77885,6 +80961,11 @@
     {
      "label": "Components",
      "value": "V, S, M (Fire and holy water.)",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Druid",
      "visibility": "player"
     }
    ],
@@ -77941,6 +81022,29 @@
      "label": "Components",
      "value": "V, S, M (A tiny fan and a feather of exotic origin.)",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Druid, Ranger",
+     "visibility": "player"
+    },
+    {
+     "label": "Damage",
+     "value": "3d8 bludgeoning",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Save",
+     "value": "STR, half on success",
+     "visibility": "player",
+     "highlight": true
+    },
+    {
+     "label": "Area",
+     "value": "50-ft line",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -77994,6 +81098,11 @@
     {
      "label": "Components",
      "value": "V",
+     "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Sorcerer, Wizard",
      "visibility": "player"
     }
    ],
@@ -78050,6 +81159,17 @@
      "label": "Components",
      "value": "V",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Cleric",
+     "visibility": "player"
+    },
+    {
+     "label": "Area",
+     "value": "5-ft radius sphere",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [
@@ -78102,6 +81222,17 @@
      "label": "Components",
      "value": "V, S",
      "visibility": "player"
+    },
+    {
+     "label": "Classes",
+     "value": "Bard, Cleric, Paladin",
+     "visibility": "player"
+    },
+    {
+     "label": "Area",
+     "value": "15-ft radius sphere",
+     "visibility": "player",
+     "highlight": true
     }
    ],
    "body": [

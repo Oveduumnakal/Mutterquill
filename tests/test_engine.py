@@ -201,6 +201,20 @@ class ControlTest(unittest.TestCase):
         self.assertEqual((FIREBALL, [OWLBEAR]), (table.focus.cards, table.history))
 
 
+class ReloadTest(unittest.TestCase):
+    def test_switching_to_player_mode_removes_dm_only_cards_everywhere(self):
+        cards = [card("spell:fireball", "Fireball"), card("monster:troll", "Troll", visibility="dm")]
+        table = build(cards)
+        table.hear("fireball", 0)
+        table.hear("troll", 30)
+        table.tap(("monster:troll",), 31)
+        table.dismiss(("monster:troll",), 32)
+        table.tap(("monster:troll",), 33)
+        table.settings.mode = views.PLAYER
+        table.reload(cards, table.matcher, 34)
+        self.assertEqual(([FIREBALL], FIREBALL, [], []), (popped(table), table.focus.cards, table.history, chips(table)))
+
+
 class ViewTest(unittest.TestCase):
     MONSTER = {
         "id": "monster:owlbear", "name": "Owlbear", "category": "monster", "see_also": ["spell:polymorph"],

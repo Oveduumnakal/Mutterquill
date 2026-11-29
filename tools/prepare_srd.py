@@ -108,6 +108,32 @@ def duration(value):
     return re.sub(r"[^a-z0-9]", "", value).rstrip("s")
 
 
+def highlights(row):
+    """The numbers a player reaches for first: damage or healing, saving throw and area."""
+    found = []
+    damage = row.get("damage") or []
+    amounts = []
+    for part in damage:
+        table = part.get("damage_at_slot_level") or part.get("damage_at_character_level")
+        if table:
+            kind = part.get("damage_type", {}).get("name", "").lower()
+            amounts.append(f"{next(iter(table.values()))} {kind}".strip())
+    if amounts:
+        found.append(("Damage", " + ".join(amounts)))
+    healing = row.get("heal_at_slot_level")
+    if healing:
+        found.append(("Healing", next(iter(healing.values()))))
+    save = row.get("dc")
+    if save:
+        half = ", half on success" if save.get("dc_success") == "half" else ""
+        found.append(("Save", save["dc_type"]["name"] + half))
+    area = row.get("area_of_effect")
+    if area:
+        shape = {"sphere": "radius sphere", "cylinder": "radius cylinder"}.get(area["type"], area["type"])
+        found.append(("Area", f"{area['size']}-ft {shape}"))
+    return [dict(fact(label, value), highlight=True) for label, value in found]
+
+
 def spells(cards):
     other = {key(row["name"]): row for row in open5e("Spell.json")}
     for row in load("dnd5eapi", "5e-SRD-Spells.json"):
@@ -123,6 +149,8 @@ def spells(cards):
             fact("Range", row["range"]),
             fact("Duration", ("Concentration, " if row["concentration"] else "") + row["duration"]),
             fact("Components", components),
+            fact("Classes", ", ".join(item["name"] for item in row["classes"])),
+            *highlights(row),
         ], [section(text), section(higher, heading="At higher levels")])
         match = other.pop(key(row["name"]), None)
         if not match:
