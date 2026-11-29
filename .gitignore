@@ -1,0 +1,7 @@
+# Local-only files
+HANDOFF*.md
+CLAUDE*.md
+AGENTS*.md
+.claude/
+docs/mockups/
+docs/design-spec.md
