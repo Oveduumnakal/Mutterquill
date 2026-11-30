@@ -28,6 +28,12 @@ analysis = Analysis(
     hiddenimports=["soundcard.mediafoundation" if sys.platform == "win32" else "soundcard.pulseaudio"],
     excludes=["tkinter", "PySide6.QtQml", "PySide6.QtQuick", "PySide6.QtQuick3D", "PySide6.QtPdf"],
 )
+# Linux: use the system's font libraries. Older bundled copies cannot read newer font settings.
+if sys.platform.startswith("linux"):
+    analysis.binaries = [
+        item for item in analysis.binaries
+        if not os.path.basename(item[0]).startswith(("libfontconfig.so", "libfreetype.so"))
+    ]
 program = EXE(
     PYZ(analysis.pure),
     analysis.scripts,

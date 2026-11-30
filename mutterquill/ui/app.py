@@ -117,12 +117,29 @@ def check_bundle():
     return ""
 
 
+def check_speech():
+    """If a model is already next to the app, load it and run it once, proving the bundled engine works."""
+    from mutterquill.speech.setup_checks import SIZES_MB, SpeechSetup
+
+    setup = SpeechSetup(paths.MODELS)
+    for model in SIZES_MB:
+        if setup.is_downloaded(model):
+            try:
+                return "", f"{model} ran in {setup.benchmark(model):.2f} s"
+            except Exception as error:  # noqa: BLE001 - reported in the smoke test log
+                return f"{type(error).__name__}: {error}", ""
+    return "", "no speech model present, engine not run"
+
+
 def smoke_test(app, window):
     """Used on a fresh build: show a card, load the bundled speech parts, write the result and exit."""
     window.preferences_path = None
     window.hear("I cast fireball")
     problem = check_bundle() or ("" if window.engine.open else "no card appeared")
-    (paths.HOME / "smoke-test.log").write_text((problem or "ok") + "\n", encoding="utf-8")
+    note = ""
+    if not problem:
+        problem, note = check_speech()
+    (paths.HOME / "smoke-test.log").write_text(f"{problem or 'ok'}\n{note}\n", encoding="utf-8")
     app.exit(1 if problem else 0)
 
 
