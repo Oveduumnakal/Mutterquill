@@ -132,6 +132,16 @@ class WindowTest(unittest.TestCase):
                 high, low = sorted((luminance(palette[front]), luminance(palette[back])), reverse=True)
                 self.assertGreaterEqual((high + 0.05) / (low + 0.05), 4.5, (name, front, back))
 
+    def test_the_window_fits_a_deck_screen_at_every_text_size(self):
+        self.window.show()
+        for scale in (80, 100, 110, 111, 130, 160):
+            self.window.appearance.text_scale = scale
+            self.window.apply_appearance()
+            self.application.processEvents()
+            self.assertLessEqual(self.window.minimumSizeHint().width(), 1280, scale)
+        self.window.appearance.text_scale = 100
+        self.window.apply_appearance()
+
     def test_text_size_scales_every_font(self):
         self.assertIn("font-size: 28px", theme.style_sheet(text_scale=200))
         self.assertNotIn("font-size: 14px", theme.style_sheet(text_scale=200))

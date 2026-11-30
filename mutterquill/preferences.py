@@ -18,7 +18,7 @@ _NUMBERS = {
     "sensitivity": (0.0, 1.0), "focus_delay": (0, 600), "cooldown": (0, 3600), "max_open": (1, 12),
     "tray_shown": (1, 30), "fade_after": (30, 7200),
 }
-_SETS = ("categories", "ignored", "party", "identified")
+_SETS = ("categories", "ignored", "identified")
 
 
 @dataclasses.dataclass

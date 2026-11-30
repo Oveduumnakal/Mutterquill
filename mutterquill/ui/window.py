@@ -9,18 +9,19 @@ from PySide6.QtWidgets import (
 )
 
 from mutterquill import editing, library, paths, preferences, views
-from mutterquill.ui import images
+from mutterquill.assemble import assemble
+from mutterquill.speech import pipeline
 from mutterquill.speech.setup_checks import SpeechSetup
+from mutterquill.ui import images, layouts, presenter, theme
 from mutterquill.ui.editor import DELETE, EditorDialog
 from mutterquill.ui.first_run import FirstRunDialog
 from mutterquill.ui.packs_dialog import PacksDialog
-from mutterquill.matcher import Matcher
-from mutterquill.speech import pipeline
-from mutterquill.ui import layouts, presenter, theme
+from mutterquill.ui.party_dialog import PartyDialog
 from mutterquill.ui.settings_dialog import SettingsDialog
 from mutterquill.ui.widgets import AudioToggle, CardWidget, button, label
 
 HEARD_SECONDS = 10
+ONE_ROW_TEXT_SCALE = 110
 ATTRIBUTION = (
     "This work includes material taken from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of the Coast "
     "LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed "
@@ -37,7 +38,8 @@ class MainWindow(QMainWindow):
     """data is cards.json; layers are the personal cards and packs; audio is an AudioController or None."""
 
     def __init__(self, data, engine, layers=(), audio=None, type_box=False, clock=time.monotonic,
-                 appearance=None, preferences_path=None, mute_command="", from_packs=(), user_data=None):
+                 appearance=None, preferences_path=None, mute_command="", from_packs=(), user_data=None,
+                 holders=None):
         super().__init__()
         self.data = data
         self.engine = engine
@@ -49,6 +51,7 @@ class MainWindow(QMainWindow):
         self.mute_command = mute_command
         self.from_packs = set(from_packs)
         self.user_data = user_data
+        self.holders = holders or {}
         if audio:
             audio.model = self.appearance.speech_model
         self._pictures = {}
@@ -99,9 +102,17 @@ class MainWindow(QMainWindow):
     def _header(self):
         frame = QFrame()
         frame.setObjectName("header")
-        row = QHBoxLayout(frame)
-        row.setContentsMargins(20, 10, 20, 10)
+        rows = QVBoxLayout(frame)
+        rows.setContentsMargins(20, 10, 20, 10)
+        rows.setSpacing(8)
+        row = QHBoxLayout()
         row.setSpacing(8)
+        rows.addLayout(row)
+        self._header_row = row
+        self._menu_row = QHBoxLayout()
+        self._menu_row.setSpacing(8)
+        self._menu_row.addStretch()
+        rows.addLayout(self._menu_row)
         row.addWidget(label("Mutterquill", "brand", wrap=False))
         self.mode_button = button("", self.switch_mode, "mode", "Switch between DM and player mode")
         row.addWidget(self.mode_button)
@@ -115,13 +126,21 @@ class MainWindow(QMainWindow):
         self.mute_button = button("Mute", self.toggle_mute, tip="Stop reacting to speech (Ctrl+M)")
         self.mute_button.setCheckable(True)
         row.addWidget(self.mute_button)
-        row.addWidget(button("New card", self.new_card))
-        row.addWidget(button("Packs", self.open_packs))
         self.layout_button = button("Layout", self._choose_layout)
-        row.addWidget(self.layout_button)
-        row.addWidget(button("Settings", self.open_settings))
-        row.addWidget(button("About", self._about))
+        self._menu_buttons = [
+            button("New card", self.new_card), button("Packs", self.open_packs), button("Party", self.open_party),
+            self.layout_button, button("Settings", self.open_settings), button("About", self._about),
+        ]
+        self._arrange_header(100)
         return frame
+
+    def _arrange_header(self, text_scale):
+        """At large text sizes the menu buttons get a row of their own, so the window still fits small screens."""
+        target = self._menu_row if text_scale > ONE_ROW_TEXT_SCALE else self._header_row
+        for made in self._menu_buttons:
+            self._header_row.removeWidget(made)
+            self._menu_row.removeWidget(made)
+            target.addWidget(made)
 
     def _shortcuts(self):
         for keys, action in (
@@ -309,6 +328,7 @@ class MainWindow(QMainWindow):
     def apply_appearance(self):
         """Apply theme, text size and layout, rebuilding the layout."""
         QApplication.instance().setStyleSheet(theme.style_sheet(self.appearance.theme, self.appearance.text_scale))
+        self._arrange_header(self.appearance.text_scale)
         self.set_layout(self.appearance.layout)
 
     def _apply_on_top(self):
@@ -352,12 +372,9 @@ class MainWindow(QMainWindow):
     def switch_mode(self):
         settings = self.engine.settings
         settings.mode = views.PLAYER if settings.mode == views.DM else views.DM
-        cards = library.combine(self.data["cards"], self.layers, settings.mode)
-        self.engine.reload(cards, Matcher.from_data(self.data, cards), self.clock())
-        self.reasons = {}
         self.expanded = set()
         self.heard_line.setText("")
-        self.set_layout(self.appearance.layout)
+        self.reload_cards()
         self.save()
 
     def view_state(self):
@@ -368,6 +385,9 @@ class MainWindow(QMainWindow):
         card = self.engine.cards[identifier]
         shown = self.engine.show(identifier)
         model = presenter.card_model(shown, card.get("custom", False))
+        model["party"] = self.holder_note(identifier)
+        if card.get("stub"):
+            model["footer"] = "From a character sheet"
         return model, presenter.hidden_note(card, shown, self.engine.settings.mode)
 
     def card_widget(self, identifier, columns=3):
@@ -389,7 +409,7 @@ class MainWindow(QMainWindow):
     def picture(self, identifier):
         """The contents of a card's picture, or None."""
         name = self.engine.cards[identifier].get("image")
-        if not name or not self.user_data:
+        if not name or not self.user_data or editing.layer_of(identifier) == "party":
             return None
         key = (editing.layer_of(identifier), name)
         if key not in self._pictures:
@@ -397,7 +417,7 @@ class MainWindow(QMainWindow):
         return self._pictures[key]
 
     def edit_label(self, identifier):
-        return "Edit" if editing.layer_of(identifier) else "Duplicate and edit"
+        return "Edit" if editing.layer_of(identifier) not in (None, "party") else "Duplicate and edit"
 
     def new_card(self):
         taken = editing.cards_in(self.user_data, library.PERSONAL)
@@ -407,7 +427,7 @@ class MainWindow(QMainWindow):
     def edit_card(self, identifier):
         """Edit a custom card, or start a copy of an SRD card that overrides it."""
         layer = editing.layer_of(identifier)
-        if layer:
+        if layer and layer != "party":
             self.run_editor(editing.find(self.user_data, identifier), layer, identifier)
         else:
             self.run_editor(editing.copy_of(self.engine.show(identifier), self.user_data), library.PERSONAL, None)
@@ -477,6 +497,25 @@ class MainWindow(QMainWindow):
             return editing.settle(card, editing.OVERRIDE, other_id)
         return None
 
+    def open_party(self):
+        dialog = self.party_dialog()
+        dialog.exec()
+        dialog.deleteLater()
+
+    def party_dialog(self):
+        srd = [card for card in self.engine.cards.values() if not card.get("stub")]
+        return PartyDialog(self.user_data, srd, self.reload_cards, self)
+
+    def holder_note(self, identifier):
+        """ "Kara has this prepared", for cards a character has."""
+        names = self.holders.get(identifier)
+        if not names:
+            return ""
+        who = names[0] if len(names) == 1 else f"{', '.join(names[:-1])} and {names[-1]}"
+        has = "has" if len(names) == 1 else "have"
+        suffix = " prepared" if self.engine.cards[identifier]["category"] == "spell" else ""
+        return f"{who} {has} this{suffix}"
+
     def open_packs(self):
         dialog = self.packs_dialog()
         dialog.exec()
@@ -490,12 +529,15 @@ class MainWindow(QMainWindow):
         self.reload_cards()
 
     def reload_cards(self):
-        """Read the custom cards again and rebuild the matcher."""
-        self.layers, unlocked = library.load_layers(self.user_data)
-        self.from_packs = unlocked
-        self.engine.settings.identified |= unlocked
-        cards = library.combine(self.data["cards"], self.layers, self.engine.settings.mode)
-        self.engine.reload(cards, Matcher.from_data(self.data, cards), self.clock())
+        """Read the custom cards, packs and characters again and rebuild the matcher."""
+        settings = self.engine.settings
+        settings.identified -= self.from_packs
+        self.layers, cards, matcher, found = assemble(self.data, self.user_data, settings.mode)
+        self.from_packs = set(found.identified)
+        self.holders = found.holders
+        settings.party = found.ids
+        settings.identified |= found.identified
+        self.engine.reload(cards, matcher, self.clock())
         self.reasons = {}
         self._pictures = {}
         self.set_layout(self.appearance.layout)

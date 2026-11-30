@@ -12,9 +12,9 @@ from PySide6.QtGui import QIcon
 from PySide6.QtNetwork import QLocalServer, QLocalSocket
 from PySide6.QtWidgets import QApplication
 
-from mutterquill import library, paths, preferences, views
+from mutterquill import paths, preferences, views
+from mutterquill.assemble import assemble
 from mutterquill.engine import CardEngine
-from mutterquill.matcher import Matcher
 from mutterquill.ui import layouts, theme
 from mutterquill.ui.audio import AudioController
 from mutterquill.ui.window import MainWindow
@@ -26,13 +26,13 @@ CONTROL_NAME = "mutterquill-control"
 def build_window(user_data, mode=None, audio=None, type_box=False, clock=None):
     """mode None keeps the saved mode."""
     data = json.loads(paths.CARDS.read_text(encoding="utf-8"))
-    layers, unlocked = library.load_layers(user_data)
     path = pathlib.Path(user_data) / "settings.json"
     settings, appearance = preferences.load(path)
     settings.mode = mode or settings.mode
-    settings.identified |= unlocked
-    cards = library.combine(data["cards"], layers, settings.mode)
-    table = CardEngine(cards, Matcher.from_data(data, cards), settings)
+    layers, cards, matcher, found = assemble(data, user_data, settings.mode)
+    settings.party = found.ids
+    settings.identified |= found.identified
+    table = CardEngine(cards, matcher, settings)
     extra = {"clock": clock} if clock else {}
     if getattr(sys, "frozen", False):
         mute_command = f'"{os.environ.get("APPIMAGE") or sys.executable}" --toggle-mute'
@@ -40,7 +40,8 @@ def build_window(user_data, mode=None, audio=None, type_box=False, clock=None):
         mute_command = f'"{sys.executable}" "{ROOT / "tools" / "toggle_mute.py"}"'
     return MainWindow(
         data, table, layers, audio, type_box, appearance=appearance, preferences_path=path,
-        mute_command=mute_command, from_packs=unlocked, user_data=pathlib.Path(user_data), **extra,
+        mute_command=mute_command, from_packs=found.identified, user_data=pathlib.Path(user_data),
+        holders=found.holders, **extra,
     )
 
 
