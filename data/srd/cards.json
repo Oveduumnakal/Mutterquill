@@ -27966,7 +27966,7 @@
     },
     {
      "label": "Speed",
-     "value": "walk 40 ft., burrow 40 ft., fly 80 ft.",
+     "value": "walk 40 ft., burrow 30 ft., fly 80 ft.",
      "visibility": "dm"
     },
     {
@@ -28747,7 +28747,7 @@
     },
     {
      "label": "Speed",
-     "value": "fly 90 ft., hover True",
+     "value": "fly 90 ft. (hover)",
      "visibility": "dm"
     },
     {
@@ -30627,7 +30627,7 @@
     },
     {
      "label": "Armor class",
-     "value": "15",
+     "value": "17",
      "visibility": "dm"
     },
     {
@@ -31228,7 +31228,7 @@
     },
     {
      "label": "Armor class",
-     "value": "12",
+     "value": "15",
      "visibility": "dm"
     },
     {
@@ -34090,7 +34090,7 @@
     },
     {
      "label": "Speed",
-     "value": "walk 20 ft., swim 20 ft.",
+     "value": "walk 20 ft., swim 30 ft.",
      "visibility": "dm"
     },
     {
@@ -34170,7 +34170,7 @@
     },
     {
      "label": "Hit points",
-     "value": "22 (6d8-5)",
+     "value": "33 (6d8+6)",
      "visibility": "dm"
     },
     {
@@ -34932,31 +34932,6 @@
    ],
    "sources": [
     "dnd5eapi",
-    "open5e"
-   ]
-  },
-  {
-   "id": "monster:donkey",
-   "name": "Donkey",
-   "category": "monster",
-   "aliases": [],
-   "risk": "common",
-   "trigger": true,
-   "facts": [
-    {
-     "label": "Size",
-     "value": "medium",
-     "visibility": "player"
-    },
-    {
-     "label": "Type",
-     "value": "beast",
-     "visibility": "player"
-    }
-   ],
-   "body": [],
-   "see_also": [],
-   "sources": [
     "open5e"
    ]
   },
@@ -36205,33 +36180,6 @@
    ]
   },
   {
-   "id": "monster:elf-drow",
-   "name": "Elf, Drow",
-   "category": "monster",
-   "aliases": [
-    "Drow Elf"
-   ],
-   "risk": "distinctive",
-   "trigger": true,
-   "facts": [
-    {
-     "label": "Size",
-     "value": "medium",
-     "visibility": "player"
-    },
-    {
-     "label": "Type",
-     "value": "humanoid",
-     "visibility": "player"
-    }
-   ],
-   "body": [],
-   "see_also": [],
-   "sources": [
-    "open5e"
-   ]
-  },
-  {
    "id": "monster:elk",
    "name": "Elk",
    "category": "monster",
@@ -36960,7 +36908,7 @@
     },
     {
      "label": "Movement",
-     "value": "walk, fly",
+     "value": "fly",
      "visibility": "player"
     },
     {
@@ -36975,7 +36923,7 @@
     },
     {
      "label": "Speed",
-     "value": "walk 0 ft., fly 50 ft., hover True",
+     "value": "walk 0 ft., fly 50 ft. (hover)",
      "visibility": "dm"
     },
     {
@@ -37275,7 +37223,7 @@
    "body": [
     {
      "heading": "Traits",
-     "text": "**False Appearance.** While the gargoyle remains motion less, it is indistinguishable from an inanimate statue.",
+     "text": "**False Appearance.** While the gargoyle remains motionless, it is indistinguishable from an inanimate statue.",
      "visibility": "dm"
     },
     {
@@ -37494,7 +37442,7 @@
     },
     {
      "label": "Movement",
-     "value": "walk, fly",
+     "value": "fly",
      "visibility": "player"
     },
     {
@@ -37509,7 +37457,7 @@
     },
     {
      "label": "Speed",
-     "value": "walk 0 ft., fly 40 ft., hover True",
+     "value": "walk 0 ft., fly 40 ft. (hover)",
      "visibility": "dm"
     },
     {
@@ -39330,7 +39278,7 @@
     },
     {
      "label": "Movement",
-     "value": "walk, swim",
+     "value": "swim",
      "visibility": "player"
     },
     {
@@ -39758,7 +39706,7 @@
     },
     {
      "label": "Movement",
-     "value": "walk, fly, swim",
+     "value": "walk, fly",
      "visibility": "player"
     },
     {
@@ -39773,7 +39721,7 @@
     },
     {
      "label": "Speed",
-     "value": "walk 10 ft., fly 50 ft., swim 50 ft.",
+     "value": "walk 10 ft., fly 50 ft.",
      "visibility": "dm"
     },
     {
@@ -40343,33 +40291,6 @@
    "see_also": [],
    "sources": [
     "dnd5eapi",
-    "open5e"
-   ]
-  },
-  {
-   "id": "monster:gnome-deep",
-   "name": "Gnome, Deep",
-   "category": "monster",
-   "aliases": [
-    "Deep Gnome"
-   ],
-   "risk": "distinctive",
-   "trigger": true,
-   "facts": [
-    {
-     "label": "Size",
-     "value": "small",
-     "visibility": "player"
-    },
-    {
-     "label": "Type",
-     "value": "humanoid",
-     "visibility": "player"
-    }
-   ],
-   "body": [],
-   "see_also": [],
-   "sources": [
     "open5e"
    ]
   },
@@ -42981,7 +42902,7 @@
     },
     {
      "label": "Speed",
-     "value": "walk 50 ft., fly 50 ft., hover True",
+     "value": "walk 50 ft., fly 50 ft. (hover)",
      "visibility": "dm"
     },
     {
@@ -44070,7 +43991,7 @@
     },
     {
      "label": "Armor class",
-     "value": "13",
+     "value": "15",
      "visibility": "dm"
     },
     {
@@ -49926,7 +49847,7 @@
     },
     {
      "label": "Movement",
-     "value": "walk",
+     "value": "",
      "visibility": "player"
     },
     {
@@ -50292,7 +50213,7 @@
     },
     {
      "label": "Movement",
-     "value": "walk, fly",
+     "value": "fly",
      "visibility": "player"
     },
     {
@@ -50307,7 +50228,7 @@
     },
     {
      "label": "Speed",
-     "value": "walk 0 ft., fly 50 ft., hover True",
+     "value": "walk 0 ft., fly 50 ft. (hover)",
      "visibility": "dm"
     },
     {
@@ -51281,7 +51202,7 @@
     },
     {
      "label": "Movement",
-     "value": "walk, fly",
+     "value": "fly",
      "visibility": "player"
     },
     {
@@ -51746,7 +51667,7 @@
     },
     {
      "label": "Movement",
-     "value": "walk, swim",
+     "value": "swim",
      "visibility": "player"
     },
     {
@@ -53059,7 +52980,7 @@
    "body": [
     {
      "heading": "Stats (vampire form)",
-     "text": "Armor class 16; hit points 144; speed walk 30 ft.; STR 18, DEX 18, CON 18, INT 17, WIS 15, CHA 18",
+     "text": "Vampire form: Armor class 16; hit points 144; speed walk 30 ft.; STR 18, DEX 18, CON 18, INT 17, WIS 15, CHA 18",
      "visibility": "dm"
     },
     {
@@ -53079,7 +53000,7 @@
     },
     {
      "heading": "Stats (bat form)",
-     "text": "Armor class 16; hit points 144; speed walk 5 ft., fly 30 ft.; STR 18, DEX 18, CON 18, INT 17, WIS 15, CHA 18",
+     "text": "Bat form: Armor class 16; hit points 144; speed walk 5 ft., fly 30 ft.; STR 18, DEX 18, CON 18, INT 17, WIS 15, CHA 18",
      "visibility": "dm"
     },
     {
@@ -53089,7 +53010,7 @@
     },
     {
      "heading": "Stats (mist form)",
-     "text": "Armor class 16; hit points 144; speed fly 20 ft.; STR 18, DEX 18, CON 18, INT 17, WIS 15, CHA 18",
+     "text": "Mist form: Armor class 16; hit points 144; speed fly 20 ft.; STR 18, DEX 18, CON 18, INT 17, WIS 15, CHA 18",
      "visibility": "dm"
     }
    ],
@@ -53967,7 +53888,7 @@
    "body": [
     {
      "heading": "Stats (bear form)",
-     "text": "Armor class 11; hit points 135; speed walk 40 ft., climb 30 ft.; STR 19, DEX 10, CON 17, INT 11, WIS 12, CHA 12",
+     "text": "Bear form: Armor class 11; hit points 135; speed walk 40 ft., climb 30 ft.; STR 19, DEX 10, CON 17, INT 11, WIS 12, CHA 12",
      "visibility": "dm"
     },
     {
@@ -53982,12 +53903,17 @@
     },
     {
      "heading": "Stats (human form)",
-     "text": "Armor class 10; hit points 135; speed walk 30 ft.; STR 19, DEX 10, CON 17, INT 11, WIS 12, CHA 12",
+     "text": "Human form: Armor class 10; hit points 135; speed walk 30 ft.; STR 19, DEX 10, CON 17, INT 11, WIS 12, CHA 12",
      "visibility": "dm"
     },
     {
      "heading": "Actions (human form)",
      "text": "**Multiattack.** In bear form, the werebear makes two claw attacks. In humanoid form, it makes two greataxe attacks. In hybrid form, it can attack like a bear or a humanoid.\n\n**Greataxe.** Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 10 (1d12 + 4) slashing damage.",
+     "visibility": "dm"
+    },
+    {
+     "heading": "Stats (hybrid form)",
+     "text": "Hybrid form: Armor class 11; hit points 135; speed walk 40 ft., climb 30 ft.; STR 19, DEX 10, CON 17, INT 11, WIS 12, CHA 12",
      "visibility": "dm"
     },
     {
@@ -54076,7 +54002,7 @@
    "body": [
     {
      "heading": "Stats (boar form)",
-     "text": "Armor class 11; hit points 78; speed walk 40 ft.; STR 17, DEX 10, CON 15, INT 10, WIS 11, CHA 8",
+     "text": "Boar form: Armor class 11; hit points 78; speed walk 40 ft.; STR 17, DEX 10, CON 15, INT 10, WIS 11, CHA 8",
      "visibility": "dm"
     },
     {
@@ -54091,7 +54017,7 @@
     },
     {
      "heading": "Stats (human form)",
-     "text": "Armor class 10; hit points 78; speed walk 30 ft.; STR 17, DEX 10, CON 15, INT 10, WIS 11, CHA 8",
+     "text": "Human form: Armor class 10; hit points 78; speed walk 30 ft.; STR 17, DEX 10, CON 15, INT 10, WIS 11, CHA 8",
      "visibility": "dm"
     },
     {
@@ -54106,7 +54032,7 @@
     },
     {
      "heading": "Stats (hybrid form)",
-     "text": "Armor class 11; hit points 78; speed walk 30 ft.; STR 17, DEX 10, CON 15, INT 10, WIS 11, CHA 8",
+     "text": "Hybrid form: Armor class 11; hit points 78; speed walk 30 ft.; STR 17, DEX 10, CON 15, INT 10, WIS 11, CHA 8",
      "visibility": "dm"
     },
     {
@@ -54196,7 +54122,7 @@
    "body": [
     {
      "heading": "Stats (human form)",
-     "text": "Armor class 12; hit points 33; speed walk 30 ft.; STR 10, DEX 15, CON 12, INT 11, WIS 10, CHA 8",
+     "text": "Human form: Armor class 12; hit points 33; speed walk 30 ft.; STR 10, DEX 15, CON 12, INT 11, WIS 10, CHA 8",
      "visibility": "dm"
     },
     {
@@ -54210,8 +54136,18 @@
      "visibility": "dm"
     },
     {
+     "heading": "Stats (hybrid form)",
+     "text": "Hybrid form: Armor class 12; hit points 33; speed walk 30 ft.; STR 10, DEX 15, CON 12, INT 11, WIS 10, CHA 8",
+     "visibility": "dm"
+    },
+    {
      "heading": "Actions (hybrid form)",
      "text": "**Multiattack.** The wererat makes two attacks, only one of which can be a bite.\n\n**Bite.** Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 4 (1d4 + 2) piercing damage. If the target is a humanoid, it must succeed on a DC 11 Constitution saving throw or be cursed with wererat lycanthropy.\n\n**Shortsword.** Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) piercing damage.\n\n**Hand Crossbow.** Ranged Weapon Attack: +4 to hit, range 30/120 ft., one target. Hit: 5 (1d6 + 2) piercing damage.",
+     "visibility": "dm"
+    },
+    {
+     "heading": "Stats (rat form)",
+     "text": "Rat form: Armor class 12; hit points 33; speed walk 30 ft.; STR 10, DEX 15, CON 12, INT 11, WIS 10, CHA 8",
      "visibility": "dm"
     },
     {
@@ -54301,7 +54237,7 @@
    "body": [
     {
      "heading": "Stats (human form)",
-     "text": "Armor class 12; hit points 120; speed walk 30 ft.; STR 17, DEX 15, CON 16, INT 10, WIS 13, CHA 11",
+     "text": "Human form: Armor class 12; hit points 120; speed walk 30 ft.; STR 17, DEX 15, CON 16, INT 10, WIS 13, CHA 11",
      "visibility": "dm"
     },
     {
@@ -54312,6 +54248,11 @@
     {
      "heading": "Actions (human form)",
      "text": "**Multiattack.** In humanoid form, the weretiger makes two scimitar attacks or two longbow attacks. In hybrid form, it can attack like a humanoid or make two claw attacks.\n\n**Scimitar.** Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) slashing damage.\n\n**Longbow.** Ranged Weapon Attack: +4 to hit, range 150/600 ft., one target. Hit: 6 (1d8 + 2) piercing damage.",
+     "visibility": "dm"
+    },
+    {
+     "heading": "Stats (hybrid form)",
+     "text": "Hybrid form: Armor class 12; hit points 120; speed walk 30 ft.; STR 17, DEX 15, CON 16, INT 10, WIS 13, CHA 11",
      "visibility": "dm"
     },
     {
@@ -54326,7 +54267,7 @@
     },
     {
      "heading": "Stats (tiger form)",
-     "text": "Armor class 12; hit points 120; speed walk 40 ft.; STR 17, DEX 15, CON 16, INT 10, WIS 13, CHA 11",
+     "text": "Tiger form: Armor class 12; hit points 120; speed walk 40 ft.; STR 17, DEX 15, CON 16, INT 10, WIS 13, CHA 11",
      "visibility": "dm"
     },
     {
@@ -54416,7 +54357,7 @@
    "body": [
     {
      "heading": "Stats (human form)",
-     "text": "Armor class 11; hit points 58; speed walk 30 ft.; STR 15, DEX 13, CON 14, INT 10, WIS 11, CHA 10",
+     "text": "Human form: Armor class 11; hit points 58; speed walk 30 ft.; STR 15, DEX 13, CON 14, INT 10, WIS 11, CHA 10",
      "visibility": "dm"
     },
     {
@@ -54431,7 +54372,7 @@
     },
     {
      "heading": "Stats (hybrid form)",
-     "text": "Armor class 12; hit points 58; speed walk 30 ft.; STR 15, DEX 13, CON 14, INT 10, WIS 11, CHA 10",
+     "text": "Hybrid form: Armor class 12; hit points 58; speed walk 30 ft.; STR 15, DEX 13, CON 14, INT 10, WIS 11, CHA 10",
      "visibility": "dm"
     },
     {
@@ -54441,7 +54382,7 @@
     },
     {
      "heading": "Stats (wolf form)",
-     "text": "Armor class 12; hit points 58; speed walk 40 ft.; STR 15, DEX 13, CON 14, INT 10, WIS 11, CHA 10",
+     "text": "Wolf form: Armor class 12; hit points 58; speed walk 40 ft.; STR 15, DEX 13, CON 14, INT 10, WIS 11, CHA 10",
      "visibility": "dm"
     },
     {
@@ -54654,7 +54595,7 @@
     },
     {
      "label": "Movement",
-     "value": "walk, fly",
+     "value": "fly",
      "visibility": "player"
     },
     {
@@ -54669,7 +54610,7 @@
     },
     {
      "label": "Speed",
-     "value": "walk 0 ft., fly 50 ft., hover True",
+     "value": "walk 0 ft., fly 50 ft. (hover)",
      "visibility": "dm"
     },
     {
@@ -55008,7 +54949,7 @@
     },
     {
      "label": "Movement",
-     "value": "walk, fly",
+     "value": "fly",
      "visibility": "player"
     },
     {
@@ -55023,7 +54964,7 @@
     },
     {
      "label": "Speed",
-     "value": "walk 0 ft., fly 60 ft., hover True",
+     "value": "walk 0 ft., fly 60 ft. (hover)",
      "visibility": "dm"
     },
     {
@@ -61398,7 +61339,7 @@
     },
     {
      "label": "Range",
-     "value": "Self",
+     "value": "Self (10-foot radius)",
      "visibility": "player"
     },
     {
@@ -61461,7 +61402,7 @@
     },
     {
      "label": "Range",
-     "value": "Self",
+     "value": "Self (10-foot-radius sphere)",
      "visibility": "player"
     },
     {
@@ -62662,7 +62603,7 @@
     },
     {
      "heading": "At higher levels",
-     "text": "When you cast this spell using a spell slot of 5th level of higher, the damage increases by 1d8 for each slot level above 4th.",
+     "text": "When you cast this spell using a spell slot of 5th level or higher, the damage increases by 1d8 for each slot level above 4th.",
      "visibility": "player"
     }
    ],
@@ -62958,7 +62899,7 @@
     },
     {
      "label": "Range",
-     "value": "Self",
+     "value": "Self (15-foot cone)",
      "visibility": "player"
     },
     {
@@ -63669,7 +63610,7 @@
     },
     {
      "label": "Range",
-     "value": "Self",
+     "value": "Self (15-foot cone)",
      "visibility": "player"
     },
     {
@@ -64046,7 +63987,7 @@
     },
     {
      "label": "Range",
-     "value": "Self",
+     "value": "Self (60-foot cone)",
      "visibility": "player"
     },
     {
@@ -64903,7 +64844,7 @@
     },
     {
      "label": "Range",
-     "value": "Self",
+     "value": "Self (5-mile radius)",
      "visibility": "player"
     },
     {
@@ -64925,7 +64866,7 @@
    "body": [
     {
      "heading": "",
-     "text": "You take control of the weather within 5 miles of you for the duration. You must be outdoors to cast this spell. Moving to a place where you don't have a clear path to the sky ends the spell early.\n\nWhen you cast the spell, you change the current weather conditions, which are determined by the GM based on the climate and season. You can change precipitation, temperature, and wind. It takes 1d4 x 10 minutes for the new conditions to take effect. Once they do so, you can change the conditions again. When the spell ends, the weather gradually returns to normal.\n\nWhen you change the weather conditions, find a current condition on the following tables and change its stage by one, up or down. When changing the wind, you can change its direction.\n\n##### Precipitation\n\n| Stage | Condition |\n\n|---|---|\n\n| 1 | Clear |\n\n| 2 | Light clouds |\n\n| 3 | Overcast or ground fog |\n\n| 4 | Rain, hail, or snow |\n\n| 5 | Torrential rain, driving hail, or blizzard |\n\n##### Temperature\n\n| Stage | Condition |\n\n|---|---|\n\n| 1 | Unbearable heat |\n\n| 2 | Hot |\n\n| 3 | Warm |\n\n| 4 | Cool |\n\n| 5 | Cold |\n\n| 6 | Arctic cold |\n\n##### Wind\n\n| Stage | Condition |\n\n|---|---|\n\n| 1 | Calm |\n\n| 2 | Moderate wind |\n\n| 3 | Strong wind |\n\n| 4 | Gale |\n\n| 5 | Storm |",
+     "text": "You take control of the weather within 5 miles of you for the duration. You must be outdoors to cast this spell. Moving to a place where you don't have a clear path to the sky ends the spell early. When you cast the spell, you change the current weather conditions, which are determined by the DM based on the climate and season. You can change precipitation, temperature, and wind. It takes 1d4 x 10 minutes for the new conditions to take effect. Once they do so, you can change the conditions again. When the spell ends, the weather gradually returns to normal. When you change the weather conditions, find a current condition on the following tables and change its stage by one, up or down. When changing the wind, you can change its direction.",
      "visibility": "player"
     }
    ],
@@ -67722,7 +67663,7 @@
     },
     {
      "label": "Range",
-     "value": "Self",
+     "value": "Self (30-foot cone)",
      "visibility": "player"
     },
     {
@@ -68044,7 +67985,7 @@
     },
     {
      "label": "Duration",
-     "value": "Concentration, Up to 24 hours",
+     "value": "Concentration, up to 1 day",
      "visibility": "player"
     },
     {
@@ -68321,7 +68262,7 @@
    "body": [
     {
      "heading": "",
-     "text": "Thin and vaporous flame surround your body for the duration of the spell, radiating a bright light bright light in a 10-foot radius and dim light for an additional 10 feet. You can end the spell using an action to make it disappear.\n\nThe flames are around you a heat shield or cold, your choice. The heat shield gives you cold damage resistance and the cold resistance to fire damage.\n\nIn addition, whenever a creature within 5 feet of you hits you with a melee attack, flames spring from the shield. The attacker then suffers 2d8 points of fire damage or cold, depending on the model.",
+     "text": "Thin and wispy flames wreathe your body for the duration, shedding bright light in a 10-foot radius and dim light for an additional 10 feet. You can end the spell early by using an action to dismiss it. The flames provide you with a warm shield or a chill shield, as you choose. The warm shield grants you resistance to cold damage, and the chill shield grants you resistance to fire damage. In addition, whenever a creature within 5 feet of you hits you with a melee attack, the shield erupts with flame. The attacker takes 2d8 fire damage from a warm shield, or 2d8 cold damage from a cold shield.",
      "visibility": "player"
     }
    ],
@@ -68985,7 +68926,7 @@
     },
     {
      "label": "Duration",
-     "value": "24 hours",
+     "value": "1 day",
      "visibility": "player"
     },
     {
@@ -69676,7 +69617,7 @@
     },
     {
      "label": "Range",
-     "value": "Self",
+     "value": "Self (10-foot radius)",
      "visibility": "player"
     },
     {
@@ -69749,7 +69690,7 @@
     },
     {
      "label": "Duration",
-     "value": "Until dispelled",
+     "value": "Until dispelled or triggered",
      "visibility": "player"
     },
     {
@@ -70328,7 +70269,7 @@
     },
     {
      "label": "Range",
-     "value": "Self",
+     "value": "Self (60-foot line)",
      "visibility": "player"
     },
     {
@@ -71154,12 +71095,12 @@
    "body": [
     {
      "heading": "",
-     "text": "Choose a creature you can see and reach. The target must make a saving throw of Wisdom or be paralyzed for the duration of the spell. This spell has no effect against the undead. At the end of each round, the target can make a new saving throw of Wisdom. If successful, the spell ends for the creature.",
+     "text": "Choose a creature that you can see within range. The target must succeed on a Wisdom saving throw or be paralyzed for the duration. This spell has no effect on undead. At the end of each of its turns, the target can make another Wisdom saving throw. On a success, the spell ends on the target.",
      "visibility": "player"
     },
     {
      "heading": "At higher levels",
-     "text": "When you cast this spell using a level 6 or higher location, you can target an additional creature for each level of location beyond the fifth. The creatures must be within 30 feet o f each other when you target them.",
+     "text": "When you cast this spell using a spell slot of 6th level or higher, you can target one additional creature for each slot level above 5th. The creatures must be within 30 feet of each other when you target them.",
      "visibility": "player"
     }
    ],
@@ -72481,7 +72422,7 @@
     },
     {
      "label": "Range",
-     "value": "Self",
+     "value": "Self (100-foot line)",
      "visibility": "player"
     },
     {
@@ -73143,7 +73084,7 @@
    "body": [
     {
      "heading": "",
-     "text": "You plant a message to an object in the range of the spell. The message is verbalized when the trigger conditions are met. Choose an object that you see, and that is not worn or carried by another creature. Then say the message, which should not exceed 25 words but listening can take up to 10 minutes. Finally, establish the circumstances that trigger the spell to deliver your message.\n\nWhen these conditions are satisfied, a magical mouth appears on the object and it articulates the message imitating your voice, the same tone used during implantation of the message. If the selected object has a mouth or something that approaches such as the mouth of a statue, the magic mouth come alive at this point, giving the illusion that the words come from the mouth of the object.\n\nWhen you cast this spell, you may decide that the spell ends when the message is delivered or it can persist and repeat the message whenever circumstances occur.\n\nThe triggering circumstance can be as general or as detailed as you like, though it must be based on visual or audible conditions that occur within 30 feet of the object. For example, you could instruct the mouth to speak when any creature moves within 30 feet of the object or when a silver bell rings within 30 feet of it.",
+     "text": "You implant a message within an object in range, a message that is uttered when a trigger condition is met. Choose an object that you can see and that isn't being worn or carried by another creature. Then speak the message, which must be 25 words or less, though it can be delivered over as long as 10 minutes. Finally, determine the circumstance that will trigger the spell to deliver your message. When that circumstance occurs, a magical mouth appears on the object and recites the message in your voice and at the same volume you spoke. If the object you chose has a mouth or something that looks like a mouth (for example, the mouth of a statue), the magical mouth appears there so that the words appear to come from the object's mouth. When you cast this spell, you can have the spell end after it delivers its message, or it can remain and repeat its message whenever the trigger occurs. The triggering circumstance can be as general or as detailed as you like, though it must be based on visual or audible conditions that occur within 30 feet of the object. For example, you could instruct the mouth to speak when any creature moves within 30 feet of the object or when a silver bell rings within 30 feet of it.",
      "visibility": "player"
     }
    ],
@@ -73786,7 +73727,7 @@
    "body": [
     {
      "heading": "",
-     "text": "This spell repairs a single break or tear in an object you touch, such as a broken key, a torn cloak, or a leaking wineskin. As long as the break or tear is no longer than 1 foot in any dimension, you mend it, leaving no trace of the former damage.\n\nThis spell can physically repair a magic item or construct, but the spell can't restore magic to such an object.",
+     "text": "This spell repairs a single break or tear in an object you touch, such as a broken chain link, two halves of a broken key, a torn cloak, or a leaking wineskin. As long as the break or tear is no larger than 1 foot in any dimension, you mend it, leaving no trace of the former damage.\n\nThis spell can physically repair a magic item or construct, but the spell can't restore magic to such an object.",
      "visibility": "player"
     }
    ],
@@ -74426,7 +74367,7 @@
     },
     {
      "heading": "At higher levels",
-     "text": "When you cast this spell using a spell slot of 3rd level or higher, the damage increases by 1dl0 for each slot level above 2nd.",
+     "text": "When you cast this spell using a spell slot of 3rd level or higher, the damage increases by 1d10 for each slot level above 2nd.",
      "visibility": "player"
     }
    ],
@@ -75021,7 +74962,7 @@
     },
     {
      "label": "Casting time",
-     "value": "1 action",
+     "value": "1 action or 8 hours",
      "visibility": "player"
     },
     {
@@ -75458,7 +75399,7 @@
     },
     {
      "label": "Range",
-     "value": "Self",
+     "value": "Self (60-foot cone)",
      "visibility": "player"
     },
     {
@@ -75806,7 +75747,7 @@
     },
     {
      "label": "Duration",
-     "value": "Concentration, Up to 24 hours",
+     "value": "Concentration, up to 1 day",
      "visibility": "player"
     },
     {
@@ -77160,7 +77101,7 @@
    "body": [
     {
      "heading": "",
-     "text": "For the duration of the spell, you see invisible creatures and objects as if they were visible, and you can see through Ethereal. The ethereal objects and creatures appear ghostly translucent.",
+     "text": "For the duration, you see invisible creatures and objects as if they were visible, and you can see into the Ethereal Plane. Ethereal creatures and objects appear ghostly and translucent.",
      "visibility": "player"
     }
    ],
@@ -77471,12 +77412,12 @@
    "body": [
     {
      "heading": "",
-     "text": "A sudden loud ringing noise, painfully intense, erupts from a point of your choice within range. Each creature in a 10-foot-radius sphere centered on that point must make a Constitution saving throw. A creature takes 3d8 thunder damage on a failed save, or half as much damage on a successful one. A creature made of inorganic material such as stone, crystal, or metal has disadvantage on this saving throw.\n\nA non-magical item that is not worn or carried also suffers damage if it is in the area of the spell.",
+     "text": "A sudden loud ringing noise, painfully intense, erupts from a point of your choice within range. Each creature in a 10-foot-radius sphere centered on that point must make a Constitution saving throw. A creature takes 3d8 thunder damage on a failed save, or half as much damage on a successful one. A creature made of inorganic material such as stone, crystal, or metal has disadvantage on this saving throw. A nonmagical object that isn't being worn or carried also takes the damage if it's in the spell's area.",
      "visibility": "player"
     },
     {
      "heading": "At higher levels",
-     "text": "When you cast this spell using a 3 or higher level spell slot, the damage of the spell increases by 1d8 for each level of higher spell slot 2.",
+     "text": "When you cast this spell using a spell slot of 3rd level or higher, the damage increases by 1d8 for each slot level above 2nd.",
      "visibility": "player"
     }
    ],
@@ -78315,7 +78256,7 @@
     },
     {
      "label": "Range",
-     "value": "Self",
+     "value": "Self (30-foot radius)",
      "visibility": "player"
     },
     {
@@ -78502,7 +78443,7 @@
     },
     {
      "label": "Range",
-     "value": "Self",
+     "value": "Self (15-foot radius)",
      "visibility": "player"
     },
     {
@@ -78957,7 +78898,7 @@
     },
     {
      "label": "Range",
-     "value": "Self",
+     "value": "Self (60-foot line)",
      "visibility": "player"
     },
     {
@@ -79116,7 +79057,7 @@
     },
     {
      "label": "Duration",
-     "value": "Until dispelled",
+     "value": "Until dispelled or triggered",
      "visibility": "player"
     },
     {
@@ -79488,7 +79429,7 @@
     },
     {
      "label": "Range",
-     "value": "Self",
+     "value": "Self (15-foot cube)",
      "visibility": "player"
     },
     {
@@ -79625,7 +79566,7 @@
     },
     {
      "label": "Range",
-     "value": "Self",
+     "value": "Self (10-foot-radius hemisphere)",
      "visibility": "player"
     },
     {
@@ -80722,7 +80663,7 @@
    "body": [
     {
      "heading": "",
-     "text": "This spell gives a maximum of ten willing creatures within range and you can see, the ability to breathe underwater until the end of its term. Affected creatures also retain their normal breathing pattern.",
+     "text": "This spell grants up to ten willing creatures you can see within range the ability to breathe underwater until the spell ends. Affected creatures also retain their normal mode of respiration.",
      "visibility": "player"
     }
    ],

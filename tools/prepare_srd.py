@@ -142,6 +142,10 @@ def spells(cards):
             components += f" ({row['material']})"
         text = text_of(row["desc"])
         higher = text_of(row.get("higher_level"))
+        faithful = other.get(key(row["name"]))
+        if faithful and f"spell:{slug(base_name(row['name']))}" in corrections()["text_from_open5e"]:
+            text = text_of(faithful["desc"])
+            higher = text_of(faithful.get("higher_level"))
         card = cards.add("spell", row["name"], "dnd5eapi", [
             fact("Level", row["level"] or "Cantrip"),
             fact("School", row["school"]["name"]),
@@ -177,8 +181,11 @@ def monsters(cards):
     other = {key(row["name"]): row for row in open5e("Creature.json")}
     for row in load("dnd5eapi", "5e-SRD-Monsters.json"):
         speeds = row["speed"]
-        movement = [mode for mode in speeds if mode != "hover"]
-        speed_text = ", ".join(f"{mode} {value}" for mode, value in speeds.items())
+        movement = [mode for mode, value in speeds.items() if mode != "hover" and not str(value).startswith("0 ")]
+        speed_text = ", ".join(
+            f"{mode} {value}" + (" (hover)" if mode == "fly" and speeds.get("hover") else "")
+            for mode, value in speeds.items() if mode != "hover"
+        )
         armor = row["armor_class"][0]["value"]
         abilities = ", ".join(
             f"{name[:3].upper()} {row[name]}"
@@ -195,6 +202,8 @@ def monsters(cards):
         form = re.search(r",\s*(\w+ form)$", row["name"], flags=re.I)
         suffix = f" ({form.group(1).lower()})" if form else ""
         stats = f"Armor class {armor}; hit points {row['hit_points']}; speed {speed_text}; {abilities}"
+        if form:
+            stats = f"{form.group(1).capitalize()}: {stats}"
         card = cards.add("monster", row["name"], "dnd5eapi", [
             fact("Size", row["size"]),
             fact("Type", row["type"]),
@@ -329,6 +338,30 @@ def read_list(name):
     return [line for line in lines if line and not line.startswith("#")]
 
 
+def corrections():
+    """Fixes checked by hand against the official SRD 5.1 document."""
+    return json.loads((CURATION / "corrections.json").read_text(encoding="utf-8"))
+
+
+def correct(cards):
+    fixes = corrections()
+    for identifier in fixes["not_in_srd"]:
+        del cards.cards[identifier]
+    cards.only_in = [row for row in cards.only_in if row[0] not in fixes["not_in_srd"]]
+    for identifier, values in fixes["facts"].items():
+        card = cards.cards[identifier]
+        by_label = {item["label"]: item for item in card["facts"]}
+        for label, value in values.items():
+            by_label[label]["value"] = value
+    for identifier, pairs in fixes["replacements"].items():
+        for old, new in pairs:
+            parts = [part for part in cards.cards[identifier]["body"] if old in part["text"]]
+            if not parts:
+                raise SystemExit(f"corrections.json: '{old}' is no longer in {identifier}")
+            for part in parts:
+                part["text"] = part["text"].replace(old, new)
+
+
 def word_list(name):
     return sorted({word for line in read_list(name) for word in line.split()})
 
@@ -412,6 +445,7 @@ def main():
     cards = Cards()
     for build in (spells, monsters, conditions, magic_items, equipment, features, rules):
         build(cards)
+    correct(cards)
     common = curate(cards)
     link(cards)
     report(cards)

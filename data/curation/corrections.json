@@ -1,0 +1,142 @@
+{
+  "checked_against": "SRD 5.1 (CC-BY 4.0) PDF from media.wizards.com, 2026-11-29, with tools/check_srd.py",
+  "text_from_open5e": [
+    "spell:control-weather",
+    "spell:fire-shield",
+    "spell:hold-monster",
+    "spell:magic-mouth",
+    "spell:shatter",
+    "spell:water-breathing"
+  ],
+  "not_in_srd": [
+    "monster:donkey",
+    "monster:elf-drow",
+    "monster:gnome-deep"
+  ],
+  "facts": {
+    "monster:adult-brass-dragon": {
+      "Speed": "walk 40 ft., burrow 30 ft., fly 80 ft."
+    },
+    "monster:azer": {
+      "Armor class": "17"
+    },
+    "monster:basilisk": {
+      "Armor class": "15"
+    },
+    "monster:crocodile": {
+      "Speed": "walk 20 ft., swim 30 ft."
+    },
+    "monster:cult-fanatic": {
+      "Hit points": "33 (6d8+6)"
+    },
+    "monster:giant-wasp": {
+      "Speed": "walk 10 ft., fly 50 ft.",
+      "Movement": "walk, fly"
+    },
+    "monster:lizardfolk": {
+      "Armor class": "15"
+    },
+    "spell:antilife-shell": {
+      "Range": "Self (10-foot radius)"
+    },
+    "spell:antimagic-field": {
+      "Range": "Self (10-foot-radius sphere)"
+    },
+    "spell:burning-hands": {
+      "Range": "Self (15-foot cone)"
+    },
+    "spell:color-spray": {
+      "Range": "Self (15-foot cone)"
+    },
+    "spell:cone-of-cold": {
+      "Range": "Self (60-foot cone)"
+    },
+    "spell:control-weather": {
+      "Range": "Self (5-mile radius)"
+    },
+    "spell:fear": {
+      "Range": "Self (30-foot cone)"
+    },
+    "spell:find-the-path": {
+      "Duration": "Concentration, up to 1 day"
+    },
+    "spell:forbiddance": {
+      "Duration": "1 day"
+    },
+    "spell:globe-of-invulnerability": {
+      "Range": "Self (10-foot radius)"
+    },
+    "spell:glyph-of-warding": {
+      "Duration": "Until dispelled or triggered"
+    },
+    "spell:gust-of-wind": {
+      "Range": "Self (60-foot line)"
+    },
+    "spell:lightning-bolt": {
+      "Range": "Self (100-foot line)"
+    },
+    "spell:plant-growth": {
+      "Casting time": "1 action or 8 hours"
+    },
+    "spell:prismatic-spray": {
+      "Range": "Self (60-foot cone)"
+    },
+    "spell:project-image": {
+      "Duration": "Concentration, up to 1 day"
+    },
+    "spell:speak-with-plants": {
+      "Range": "Self (30-foot radius)"
+    },
+    "spell:spirit-guardians": {
+      "Range": "Self (15-foot radius)"
+    },
+    "spell:sunbeam": {
+      "Range": "Self (60-foot line)"
+    },
+    "spell:symbol": {
+      "Duration": "Until dispelled or triggered"
+    },
+    "spell:thunderwave": {
+      "Range": "Self (15-foot cube)"
+    },
+    "spell:tiny-hut": {
+      "Range": "Self (10-foot-radius hemisphere)"
+    }
+  },
+  "replacements": {
+    "spell:see-invisibility": [
+      [
+        "For the duration of the spell, you see invisible creatures and objects as if they were visible, and you can see through Ethereal. The ethereal objects and creatures appear ghostly translucent.",
+        "For the duration, you see invisible creatures and objects as if they were visible, and you can see into the Ethereal Plane. Ethereal creatures and objects appear ghostly and translucent."
+      ]
+    ],
+    "spell:moonbeam": [
+      [
+        "1dl0",
+        "1d10"
+      ]
+    ],
+    "spell:blight": [
+      [
+        "level of higher",
+        "level or higher"
+      ]
+    ],
+    "spell:mending": [
+      [
+        "such as a broken key,",
+        "such as a broken chain link, two halves of a broken key,"
+      ],
+      [
+        "no longer than 1 foot",
+        "no larger than 1 foot"
+      ]
+    ],
+    "monster:gargoyle": [
+      [
+        "motion less",
+        "motionless"
+      ]
+    ]
+  }
+}

@@ -5,7 +5,8 @@ and available at https://dnd.wizards.com/resources/systems-reference-document. T
 Creative Commons Attribution 4.0 International License available at
 https://creativecommons.org/licenses/by/4.0/legalcode.
 
-Changes were made: `cards.json` merges, restructures and tags the material.
+Changes were made: `cards.json` merges, restructures and tags the material. Errors found in the structured copies were
+corrected against the official document; each fix is listed in `data/curation/corrections.json`.
 
 The material was read from these structured copies:
 
