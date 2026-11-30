@@ -1,6 +1,8 @@
 """The window, driven off screen. Skipped when PySide6 is not installed."""
 
 import os
+import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -81,16 +83,17 @@ class WindowTest(unittest.TestCase):
         name = f"mutterquill-test-{os.getpid()}"
         server = self.ui.listen_for_commands(self.window, name)
         self.addCleanup(server.close)
-        original = self.ui.CONTROL_NAME
-        self.ui.CONTROL_NAME = name
-        self.addCleanup(setattr, self.ui, "CONTROL_NAME", original)
-        self.assertTrue(self.ui.send_command("mute"))
-        for _ in range(100):
+        script = (
+            "import sys; from PySide6.QtCore import QCoreApplication; from mutterquill.ui import app;"
+            "keep = QCoreApplication([]); app.CONTROL_NAME = sys.argv[1];"
+            "sys.exit(0 if app.send_command('mute') else 1)"
+        )
+        sender = subprocess.Popen([sys.executable, "-c", script, name], cwd=self.ui.ROOT)
+        for _ in range(1000):
             QTest.qWait(20)
-            if self.window.engine.settings.muted:
+            if sender.poll() is not None:
                 break
-        QTest.qWait(100)
-        self.assertTrue(self.window.engine.settings.muted, "one command should mute exactly once")
+        self.assertEqual((0, True), (sender.poll(), self.window.engine.settings.muted))
 
     def test_settings_apply_only_what_the_dialog_holds_and_are_saved(self):
         self.window.hear("I cast fireball")

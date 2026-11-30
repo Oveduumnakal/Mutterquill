@@ -52,17 +52,19 @@ def application(argv):
 
 
 def send_command(command):
-    """Tell a running copy to do something. Returns False if none is running."""
+    """Tell a running copy to do something. Returns True once it answers, False if none does.
+
+    The sender waits for the answer before hanging up, because on Windows a command can be lost otherwise.
+    """
     socket = QLocalSocket()
     socket.connectToServer(CONTROL_NAME)
     if not socket.waitForConnected(500):
         return False
     socket.write(command.encode())
     socket.waitForBytesWritten(500)
+    answered = socket.waitForReadyRead(2000) and bytes(socket.readAll()) == b"ok"
     socket.disconnectFromServer()
-    if socket.state() != QLocalSocket.UnconnectedState:
-        socket.waitForDisconnected(500)
-    return True
+    return answered
 
 
 def listen_for_commands(window, name=CONTROL_NAME):
@@ -82,9 +84,10 @@ def listen_for_commands(window, name=CONTROL_NAME):
             if received == b"mute" and not done:
                 done.append(True)
                 window.toggle_mute()
+                socket.write(b"ok")
+                socket.flush()
 
         socket.readyRead.connect(read)
-        socket.disconnected.connect(read)
         read()
 
     server.newConnection.connect(accept)
