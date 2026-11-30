@@ -52,6 +52,11 @@ python3 -m unittest -q
 For speech, first-run setup downloads a speech model into `models/`. Then use the Mic and Discord audio buttons,
 which are off until you click them. Setup can be run again from Settings.
 
+## Builds
+
+GitHub Actions builds a Windows folder and a Steam Deck AppImage. They are unsigned test builds, not releases:
+Windows SmartScreen will warn about them.
+
 ## Privacy
 
 Mutterquill is being designed to run speech recognition on your own computer. Audio and transcripts will never

@@ -1,6 +1,7 @@
 """Start the window. Usage: python -m mutterquill [--download] [--type] [--demo] [--on-top] [--toggle-mute]"""
 
 import argparse
+import importlib.util
 import json
 import os
 import pathlib
@@ -97,6 +98,34 @@ def listen_for_commands(window, name=CONTROL_NAME):
     return server
 
 
+def check_bundle():
+    """Load the parts a packaged build can easily leave out. Returns a description of what is wrong, or ""."""
+    try:
+        import ctranslate2  # noqa: F401
+        from faster_whisper.vad import get_vad_model
+
+        get_vad_model()
+        found = importlib.util.find_spec("soundcard")
+        header = "mediafoundation.py.h" if sys.platform == "win32" else "pulseaudio.py.h"
+        if found is None or not (pathlib.Path(found.submodule_search_locations[0]) / header).is_file():
+            if not getattr(sys, "frozen", False) or not (paths.RESOURCES / "soundcard" / header).is_file():
+                return "the audio capture files are missing"
+        if not paths.CARDS.is_file():
+            return "the cards are missing"
+    except Exception as error:  # noqa: BLE001 - reported in the smoke test log
+        return f"{type(error).__name__}: {error}"
+    return ""
+
+
+def smoke_test(app, window):
+    """Used on a fresh build: show a card, load the bundled speech parts, write the result and exit."""
+    window.preferences_path = None
+    window.hear("I cast fireball")
+    problem = check_bundle() or ("" if window.engine.open else "no card appeared")
+    (paths.HOME / "smoke-test.log").write_text((problem or "ok") + "\n", encoding="utf-8")
+    app.exit(1 if problem else 0)
+
+
 def main():
     parser = argparse.ArgumentParser(prog="mutterquill", description="Reference cards for the table.")
     parser.add_argument("--download", action="store_true", help="allow the one-time speech model download")
@@ -123,8 +152,7 @@ def main():
         window.resize(min(1200, screen.width() - 20), min(760, screen.height() - 50))
     window.show()
     if options.smoke_test:
-        window.preferences_path = None
-        QTimer.singleShot(0, lambda: (window.hear("I cast fireball"), app.exit(0 if window.engine.open else 1)))
+        QTimer.singleShot(0, lambda: smoke_test(app, window))
     elif not window.appearance.setup_done:
         QTimer.singleShot(0, window.run_setup)
     if options.demo:

@@ -11,3 +11,6 @@ reports/
 .venv/
 models/
 userdata/
+smoke-test.log
+/build/
+/dist/
