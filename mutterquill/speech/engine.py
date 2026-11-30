@@ -70,6 +70,11 @@ class FasterWhisperEngine:
             local_files_only=not download,
         )
 
+    def time_once(self, samples):
+        """Run the model over audio without skipping silence, for a speed check. The result is discarded."""
+        segments, _ = self._model.transcribe(samples, language="en", beam_size=1, condition_on_previous_text=False)
+        list(segments)
+
     def transcribe(self, samples):
         segments, _ = self._model.transcribe(
             samples,

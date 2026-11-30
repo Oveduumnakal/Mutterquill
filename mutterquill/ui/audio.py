@@ -1,5 +1,6 @@
 """Run capture and speech-to-text off the window's thread and report back with signals."""
 
+import dataclasses
 import threading
 
 from PySide6.QtCore import QObject, Signal
@@ -16,6 +17,7 @@ class AudioController(QObject):
 
     def __init__(self, models_dir, download=False):
         super().__init__()
+        self.model = ""
         self._models_dir = models_dir
         self._download = download
         self._captures = {}
@@ -61,11 +63,14 @@ class AudioController(QObject):
             from mutterquill.speech import engine
 
             self.status.emit("Loading the speech model…")
-            speech = engine.FasterWhisperEngine(self._models_dir, download=self._download)
+            hardware = engine.detect_hardware()
+            if self.model:
+                hardware = dataclasses.replace(hardware, model=self.model)
+            speech = engine.FasterWhisperEngine(self._models_dir, hardware, download=self._download)
             self.status.emit("Listening.")
             while pipeline.transcribe_next(queue, speech, lambda _, words: self.heard.emit(words)):
                 pass
         except Exception as error:  # noqa: BLE001 - shown to the user, whatever the libraries raise
-            hint = "" if self._download else " Start the app with --download to fetch the speech model once."
+            hint = "" if self._download else " Open Settings and run setup to download the speech model."
             for source in list(self._captures):
                 self.failed.emit(source, f"Speech engine failed: {error}.{hint}")

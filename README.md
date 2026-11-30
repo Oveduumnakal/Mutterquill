@@ -26,6 +26,7 @@ so the DM can stop looking things up mid-game.
 - Main window with five layouts (focus + tabs, stacked, grid, compact overlay, bottom ticker), suggestion tray,
   search, history, DM and player modes
 - Settings: four themes, text size, focus rules, card type filters and an ignore list, saved between runs
+- First-run setup: speech model download with a speed check, and microphone and computer audio tests
 - Speech-to-text with faster-whisper: untested on live audio
 - The tests run on Linux and Windows for every change. The app itself has not been tried by hand on Windows.
 
@@ -48,12 +49,8 @@ python3 tools/replay.py            # plays a typed session; add --player for the
 python3 -m unittest -q
 ```
 
-For speech (Linux), the first run downloads a speech model into `models/`. Then use the Mic and Discord audio
-buttons, which are off until you click them:
-
-```bash
-.venv/bin/python -m mutterquill --download
-```
+For speech, first-run setup downloads a speech model into `models/`. Then use the Mic and Discord audio buttons,
+which are off until you click them. Setup can be run again from Settings.
 
 ## Privacy
 

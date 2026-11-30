@@ -8,9 +8,11 @@ from PySide6.QtWidgets import (
     QApplication, QDialog, QFrame, QHBoxLayout, QLineEdit, QMainWindow, QMenu, QMessageBox, QVBoxLayout, QWidget,
 )
 
-from mutterquill import editing, library, preferences, views
+from mutterquill import editing, library, paths, preferences, views
 from mutterquill.ui import images
+from mutterquill.speech.setup_checks import SpeechSetup
 from mutterquill.ui.editor import DELETE, EditorDialog
+from mutterquill.ui.first_run import FirstRunDialog
 from mutterquill.ui.packs_dialog import PacksDialog
 from mutterquill.matcher import Matcher
 from mutterquill.speech import pipeline
@@ -47,6 +49,8 @@ class MainWindow(QMainWindow):
         self.mute_command = mute_command
         self.from_packs = set(from_packs)
         self.user_data = user_data
+        if audio:
+            audio.model = self.appearance.speech_model
         self._pictures = {}
         self.reasons = {}
         self.expanded = set()
@@ -263,6 +267,28 @@ class MainWindow(QMainWindow):
             self.save()
             self.refresh()
 
+    def setup_dialog(self, setup=None):
+        return FirstRunDialog(
+            setup or SpeechSetup(paths.MODELS), self.engine.settings.mode, self.appearance.speech_model, self)
+
+    def run_setup(self):
+        for toggle in self.toggles.values():
+            toggle.button.setChecked(False)
+        dialog = self.setup_dialog()
+        dialog.exec()
+        self.finish_setup(dialog)
+        dialog.deleteLater()
+
+    def finish_setup(self, dialog):
+        """Keep what was chosen, whether setup was finished or skipped."""
+        self.appearance.speech_model = dialog.model_page.chosen()
+        self.appearance.setup_done = True
+        if self.audio:
+            self.audio.model = self.appearance.speech_model
+        if dialog.mode.currentData() != self.engine.settings.mode:
+            self.switch_mode()
+        self.save()
+
     def open_settings(self):
         dialog = self.settings_dialog()
         if dialog.exec() == QDialog.Accepted:
@@ -270,7 +296,9 @@ class MainWindow(QMainWindow):
         dialog.deleteLater()
 
     def settings_dialog(self):
-        return SettingsDialog(self.engine.settings, self.appearance, self.engine.cards, self.mute_command, self)
+        dialog = SettingsDialog(self.engine.settings, self.appearance, self.engine.cards, self.mute_command, self)
+        dialog.setup_requested.connect(self.run_setup)
+        return dialog
 
     def apply_settings(self, dialog):
         dialog.apply()

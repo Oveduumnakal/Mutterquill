@@ -11,20 +11,20 @@ from PySide6.QtGui import QIcon
 from PySide6.QtNetwork import QLocalServer, QLocalSocket
 from PySide6.QtWidgets import QApplication
 
-from mutterquill import library, preferences, views
+from mutterquill import library, paths, preferences, views
 from mutterquill.engine import CardEngine
 from mutterquill.matcher import Matcher
 from mutterquill.ui import layouts, theme
 from mutterquill.ui.audio import AudioController
 from mutterquill.ui.window import MainWindow
 
-ROOT = pathlib.Path(__file__).resolve().parents[2]
+ROOT = paths.RESOURCES
 CONTROL_NAME = "mutterquill-control"
 
 
 def build_window(user_data, mode=None, audio=None, type_box=False, clock=None):
     """mode None keeps the saved mode."""
-    data = json.loads((ROOT / "data" / "srd" / "cards.json").read_text(encoding="utf-8"))
+    data = json.loads(paths.CARDS.read_text(encoding="utf-8"))
     layers, unlocked = library.load_layers(user_data)
     path = pathlib.Path(user_data) / "settings.json"
     settings, appearance = preferences.load(path)
@@ -33,7 +33,10 @@ def build_window(user_data, mode=None, audio=None, type_box=False, clock=None):
     cards = library.combine(data["cards"], layers, settings.mode)
     table = CardEngine(cards, Matcher.from_data(data, cards), settings)
     extra = {"clock": clock} if clock else {}
-    mute_command = f'"{sys.executable}" "{ROOT / "tools" / "toggle_mute.py"}"'
+    if getattr(sys, "frozen", False):
+        mute_command = f'"{os.environ.get("APPIMAGE") or sys.executable}" --toggle-mute'
+    else:
+        mute_command = f'"{sys.executable}" "{ROOT / "tools" / "toggle_mute.py"}"'
     return MainWindow(
         data, table, layers, audio, type_box, appearance=appearance, preferences_path=path,
         mute_command=mute_command, from_packs=unlocked, user_data=pathlib.Path(user_data), **extra,
@@ -46,8 +49,8 @@ def application(argv):
         os.environ.setdefault("QT_QPA_PLATFORM", "xcb")
     app = QApplication.instance() or QApplication(argv)
     app.setApplicationName("Mutterquill")
-    app.setWindowIcon(QIcon(str(ROOT / "assets" / "icons" / "mutterquill.ico")))
-    theme.load_fonts(ROOT / "assets")
+    app.setWindowIcon(QIcon(str(paths.ASSETS / "icons" / "mutterquill.ico")))
+    theme.load_fonts(paths.ASSETS)
     return app
 
 
@@ -102,14 +105,15 @@ def main():
     parser.add_argument("--player", action="store_true", help="start in player mode")
     parser.add_argument("--on-top", action="store_true", help="keep the window above other windows")
     parser.add_argument("--toggle-mute", action="store_true", help="mute or unmute the running copy, then exit")
+    parser.add_argument("--smoke-test", action="store_true", help="open the window, close it and exit (for builds)")
     options = parser.parse_args()
 
     app = application(sys.argv)
     if options.toggle_mute:
         sys.exit(0 if send_command("mute") else "Mutterquill is not running.")
-    audio = AudioController(ROOT / "models", options.download)
+    audio = AudioController(paths.MODELS, options.download)
     mode = views.PLAYER if options.player else None
-    window = build_window(ROOT / "userdata", mode, audio, options.type)
+    window = build_window(paths.USER_DATA, mode, audio, options.type)
     listen_for_commands(window)
     if options.on_top:
         window.appearance.on_top = True
@@ -118,6 +122,11 @@ def main():
     if window.appearance.layout not in layouts.SMALL:
         window.resize(min(1200, screen.width() - 20), min(760, screen.height() - 50))
     window.show()
+    if options.smoke_test:
+        window.preferences_path = None
+        QTimer.singleShot(0, lambda: (window.hear("I cast fireball"), app.exit(0 if window.engine.open else 1)))
+    elif not window.appearance.setup_done:
+        QTimer.singleShot(0, window.run_setup)
     if options.demo:
         lines = (ROOT / "tests" / "transcripts" / "session.tsv").read_text(encoding="utf-8").splitlines()
         said = [line.partition("\t")[2] for line in lines if line and not line.startswith("#")]

@@ -2,7 +2,7 @@
 
 import sys
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import (
     QApplication,
     QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QGridLayout, QHBoxLayout, QLineEdit, QListWidget,
@@ -38,6 +38,8 @@ def _number(current, choices, suffix=""):
 
 class SettingsDialog(QDialog):
     """cards maps id to card, for naming the ignored ones. mute_command is shown for a desktop shortcut."""
+
+    setup_requested = Signal()
 
     def __init__(self, settings, appearance, cards, mute_command="", parent=None):
         super().__init__(parent)
@@ -105,10 +107,17 @@ class SettingsDialog(QDialog):
             form.addRow("Mute shortcut", shortcut)
             form.addRow("", label(f"To mute from any window, bind this command in {where}.", "muted"))
 
+        form.addRow("Speech", button("Run setup again…", self._run_setup))
+
         buttons = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
         buttons.accepted.connect(self.accept)
         buttons.rejected.connect(self.reject)
         column.addWidget(buttons)
+
+    def _run_setup(self):
+        """Close without applying, then open setup."""
+        self.reject()
+        self.setup_requested.emit()
 
     def restore_selected(self):
         row = self.ignored.currentRow()

@@ -12,6 +12,7 @@ from mutterquill.matcher import CATEGORY_ORDER
 
 THEMES = ("dark", "light", "high_contrast", "colorblind")
 LAYOUTS = ("focus", "stacked", "grid", "compact", "ticker")
+SPEECH_MODELS = ("tiny.en", "base.en", "small.en")
 FOCUS_RULES = (engine.TAKE_AFTER_DELAY, engine.TAKE_UNLESS_PINNED, engine.FLASH)
 _NUMBERS = {
     "sensitivity": (0.0, 1.0), "focus_delay": (0, 600), "cooldown": (0, 3600), "max_open": (1, 12),
@@ -28,6 +29,8 @@ class Appearance:
     text_scale: int = 100
     on_top: bool = False
     layout: str = "focus"
+    speech_model: str = ""
+    setup_done: bool = False
 
 
 def load(path):
@@ -59,6 +62,9 @@ def load(path):
     appearance.on_top = saved.get("on_top") is True
     if saved.get("layout") in LAYOUTS:
         appearance.layout = saved["layout"]
+    if saved.get("speech_model") in SPEECH_MODELS:
+        appearance.speech_model = saved["speech_model"]
+    appearance.setup_done = saved.get("setup_done") is True
     return settings, appearance
 
 
