@@ -1,5 +1,7 @@
 # PyInstaller folder build. Run from the project folder: pyinstaller --noconfirm packaging/mutterquill.spec
 import os
+import shutil
+import subprocess
 import sys
 
 from PyInstaller.utils.hooks import collect_data_files, collect_dynamic_libs
@@ -19,6 +21,10 @@ datas = [
     (source("LICENSE"), "."),
 ]
 datas += collect_data_files("faster_whisper") + collect_data_files("soundcard")
+# Written from the installed libraries at build time; the build stops if any license text is missing.
+notices = source("build", "THIRD_PARTY_NOTICES.txt")
+subprocess.run([sys.executable, source("tools", "third_party_notices.py"), notices], check=True)
+datas.append((notices, "."))
 
 analysis = Analysis(
     [source("packaging", "run.py")],
@@ -49,4 +55,7 @@ program = EXE(
     console=False,
     icon=source("assets", "icons", "mutterquill.ico"),
 )
-COLLECT(program, analysis.binaries, analysis.datas, name="Mutterquill")
+folder = COLLECT(program, analysis.binaries, analysis.datas, name="Mutterquill")
+# Also put the license files where a person looking in the folder will see them.
+for path in (source("LICENSE"), notices):
+    shutil.copy2(path, os.path.join(DISTPATH, "Mutterquill"))

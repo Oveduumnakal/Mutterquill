@@ -547,8 +547,16 @@ class MainWindow(QMainWindow):
             menu.addAction(title, lambda ids=ids: self.open_ids(ids))
         menu.exec(anchor.mapToGlobal(anchor.rect().topLeft()))
 
+    def about_text(self):
+        notices = paths.RESOURCES / "THIRD_PARTY_NOTICES.txt"
+        where = f"Licenses of the included libraries: {notices}" if notices.is_file() else (
+            "Licenses of the libraries are listed by the build; see packaging in the source code.")
+        return (
+            "Mutterquill · GPL-3.0-or-later\nSource: https://github.com/Oveduumnakal/Mutterquill\n"
+            f"There is no warranty.\n\n{ATTRIBUTION}\n\n{where}")
+
     def _about(self):
-        QMessageBox.about(self, "About Mutterquill", f"Mutterquill · GPL-3.0-or-later\n\n{ATTRIBUTION}")
+        QMessageBox.about(self, "About Mutterquill", self.about_text())
 
     def closeEvent(self, event):
         self.save()
