@@ -56,7 +56,10 @@ which are off until you click them. Setup can be run again from Settings.
 ## Builds
 
 GitHub Actions builds a Windows folder and a Steam Deck AppImage. They are unsigned test builds, not releases:
-Windows SmartScreen will warn about them.
+Windows SmartScreen will warn about them. On Windows, run `Start Mutterquill.cmd`.
+
+Packaged copies can update themselves from signed releases. This is off until a release key exists; see
+[packaging/RELEASING.md](packaging/RELEASING.md).
 
 ## Privacy
 

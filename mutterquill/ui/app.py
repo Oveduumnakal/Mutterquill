@@ -131,11 +131,19 @@ def _transcribe_noise(model):
     speech.transcribe(rng.normal(0, 0.1, engine.SAMPLE_RATE * 3).astype(numpy.float32))
 
 
-def check_speech():
-    """If a model is already next to the app, load it and run it once, proving the bundled engine works."""
+def check_speech(download=False):
+    """If a model is already next to the app, load it and run it once, proving the bundled engine works.
+
+    With download, fetch the smallest model first, proving a packaged copy can reach the download server.
+    """
     from mutterquill.speech.setup_checks import SIZES_MB, SpeechSetup
 
     setup = SpeechSetup(paths.MODELS)
+    if download:
+        try:
+            setup.download("tiny.en")
+        except Exception as error:  # noqa: BLE001 - reported in the smoke test log
+            return f"model download failed: {type(error).__name__}: {error}", ""
     for model in SIZES_MB:
         if setup.is_downloaded(model):
             try:
@@ -146,14 +154,14 @@ def check_speech():
     return "", "no speech model present, engine not run"
 
 
-def smoke_test(app, window):
+def smoke_test(app, window, download=False):
     """Used on a fresh build: show a card, load the bundled speech parts, write the result and exit."""
     window.preferences_path = None
     window.hear("I cast fireball")
     problem = check_bundle() or ("" if window.engine.open else "no card appeared")
     note = ""
     if not problem:
-        problem, note = check_speech()
+        problem, note = check_speech(download)
     (paths.HOME / "smoke-test.log").write_text(f"{problem or 'ok'}\n{note}\n", encoding="utf-8")
     app.exit(1 if problem else 0)
 
@@ -167,6 +175,7 @@ def main():
     parser.add_argument("--on-top", action="store_true", help="keep the window above other windows")
     parser.add_argument("--toggle-mute", action="store_true", help="mute or unmute the running copy, then exit")
     parser.add_argument("--smoke-test", action="store_true", help="open the window, close it and exit (for builds)")
+    parser.add_argument("--smoke-download", action="store_true", help="with --smoke-test, also download a model")
     options = parser.parse_args()
 
     app = application(sys.argv)
@@ -184,9 +193,12 @@ def main():
         window.resize(min(1200, screen.width() - 20), min(760, screen.height() - 50))
     window.show()
     if options.smoke_test:
-        QTimer.singleShot(0, lambda: smoke_test(app, window))
-    elif not window.appearance.setup_done:
-        QTimer.singleShot(0, window.run_setup)
+        QTimer.singleShot(0, lambda: smoke_test(app, window, options.smoke_download))
+    else:
+        if not window.appearance.setup_done:
+            QTimer.singleShot(0, window.run_setup)
+        elif window.appearance.check_updates:
+            QTimer.singleShot(1500, lambda: window.updater.look(quiet=True))
     if options.demo:
         lines = (ROOT / "tests" / "transcripts" / "session.tsv").read_text(encoding="utf-8").splitlines()
         said = [line.partition("\t")[2] for line in lines if line and not line.startswith("#")]

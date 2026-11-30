@@ -16,6 +16,7 @@ try:
     from PySide6.QtWidgets import QLabel, QPushButton
 
     from mutterquill.ui import layouts, theme
+    from mutterquill.ui.updater import Updater
     from tests.qt_support import destroy_widgets
 except ImportError:
     QLabel = None
@@ -141,6 +142,46 @@ class WindowTest(unittest.TestCase):
             self.assertLessEqual(self.window.minimumSizeHint().width(), 1280, scale)
         self.window.appearance.text_scale = 100
         self.window.apply_appearance()
+
+    def pretend_updater(self, **parts):
+        values = {"configured": lambda: True, "can_install": lambda home: True, "check": lambda: None,
+                  "download": lambda update, folder: "file", "install": lambda file, home: "Ready. Restart."}
+        values.update(parts)
+        updater = Updater(**values)
+        self.window.connect_updater(updater)
+        said = []
+        updater.status.connect(said.append)
+        return updater, said
+
+    def wait(self, updater):
+        for _ in range(300):
+            QTest.qWait(10)
+            if not updater.busy:
+                return
+
+    def test_an_update_is_offered_then_installed(self):
+        found = type("Found", (), {"version": "9.0"})()
+        updater, said = self.pretend_updater(check=lambda: found)
+        updater.look()
+        self.wait(updater)
+        self.assertEqual("Update to 9.0", self.window.update_button.text())
+        updater.fetch(found)
+        self.wait(updater)
+        self.assertEqual(("Ready. Restart.", True), (said[-1], self.window.update_button.isHidden()))
+        self.assertEqual("Checking for updates…", said[0])
+
+    def test_update_failures_are_shown_and_an_unset_up_copy_checks_nothing(self):
+        def fail():
+            raise OSError("no internet")
+
+        updater, said = self.pretend_updater(check=fail)
+        updater.look()
+        self.wait(updater)
+        self.assertEqual("no internet", said[-1])
+        updater, said = self.pretend_updater(configured=lambda: False, check=fail)
+        updater.look(quiet=True)
+        updater.look()
+        self.assertEqual(["Updates are not set up for this version yet."], said)
 
     def test_text_size_scales_every_font(self):
         self.assertIn("font-size: 28px", theme.style_sheet(text_scale=200))

@@ -31,6 +31,7 @@ class Appearance:
     layout: str = "focus"
     speech_model: str = ""
     setup_done: bool = False
+    check_updates: bool = True
 
 
 def load(path):
@@ -65,6 +66,7 @@ def load(path):
     if saved.get("speech_model") in SPEECH_MODELS:
         appearance.speech_model = saved["speech_model"]
     appearance.setup_done = saved.get("setup_done") is True
+    appearance.check_updates = saved.get("check_updates") is not False
     return settings, appearance
 
 

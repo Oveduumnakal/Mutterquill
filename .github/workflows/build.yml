@@ -21,21 +21,27 @@ jobs:
           cache: pip
       - run: python -m pip install -r requirements.txt -r packaging/requirements-build.txt
       - run: pyinstaller --noconfirm packaging/mutterquill.spec
+      - name: Arrange the portable folder (program, launcher, licenses)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force portable\program | Out-Null
+          Copy-Item -Recurse dist\Mutterquill\* portable\program
+          Copy-Item "packaging\Start Mutterquill.cmd", LICENSE, build\THIRD_PARTY_NOTICES.txt portable
       - name: Start the built app
         shell: pwsh
         env:
           QT_QPA_PLATFORM: offscreen
         run: |
-          $app = Start-Process dist\Mutterquill\Mutterquill.exe -ArgumentList --smoke-test -PassThru
-          if (-not $app.WaitForExit(120000)) { $app.Kill(); throw "the app did not exit" }
-          Get-Content dist\Mutterquill\smoke-test.log
+          $app = Start-Process portable\program\Mutterquill.exe -ArgumentList --smoke-test,--smoke-download -PassThru
+          if (-not $app.WaitForExit(300000)) { $app.Kill(); throw "the app did not exit" }
+          Get-Content portable\smoke-test.log
           if ($app.ExitCode -ne 0) { throw "smoke test failed with $($app.ExitCode)" }
-          Remove-Item dist\Mutterquill\smoke-test.log
-          Remove-Item -Recurse -ErrorAction SilentlyContinue dist\Mutterquill\userdata
+          Remove-Item portable\smoke-test.log
+          Remove-Item -Recurse -ErrorAction SilentlyContinue portable\userdata, portable\models
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: Mutterquill-windows
-          path: dist/Mutterquill
+          path: portable
           retention-days: 14
           if-no-files-found: error
 
@@ -65,7 +71,7 @@ jobs:
         env:
           QT_QPA_PLATFORM: offscreen
         run: |
-          timeout 120 dist/Mutterquill-x86_64.AppImage --appimage-extract-and-run --smoke-test || status=$?
+          timeout 300 dist/Mutterquill-x86_64.AppImage --appimage-extract-and-run --smoke-test --smoke-download || status=$?
           cat dist/smoke-test.log || true
           exit ${status:-0}
       - uses: actions/upload-artifact@v7.0.2

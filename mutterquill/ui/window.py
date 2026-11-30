@@ -18,6 +18,7 @@ from mutterquill.ui.first_run import FirstRunDialog
 from mutterquill.ui.packs_dialog import PacksDialog
 from mutterquill.ui.party_dialog import PartyDialog
 from mutterquill.ui.settings_dialog import SettingsDialog
+from mutterquill.ui.updater import Updater
 from mutterquill.ui.widgets import AudioToggle, CardWidget, button, label
 
 HEARD_SECONDS = 10
@@ -52,6 +53,8 @@ class MainWindow(QMainWindow):
         self.from_packs = set(from_packs)
         self.user_data = user_data
         self.holders = holders or {}
+        self.updater = Updater(parent=self)
+        self._update = None
         if audio:
             audio.model = self.appearance.speech_model
         self._pictures = {}
@@ -131,8 +134,28 @@ class MainWindow(QMainWindow):
             button("New card", self.new_card), button("Packs", self.open_packs), button("Party", self.open_party),
             self.layout_button, button("Settings", self.open_settings), button("About", self._about),
         ]
+        self.update_button = button("Update available", self._offer_update, "mode")
+        self.update_button.hide()
+        row.addWidget(self.update_button)
         self._arrange_header(100)
+        self.connect_updater(self.updater)
         return frame
+
+    def connect_updater(self, updater):
+        self.updater = updater
+        updater.status.connect(self.say)
+        updater.found.connect(self._update_found)
+        updater.installed.connect(lambda: self.update_button.hide())
+
+    def _update_found(self, update):
+        self._update = update
+        self.update_button.setText(f"Update to {update.version}")
+        self.update_button.show()
+
+    def _offer_update(self):
+        question = f"Download and install version {self._update.version}? It takes effect after a restart."
+        if self._update and QMessageBox.question(self, "Update", question) == QMessageBox.Yes:
+            self.updater.fetch(self._update)
 
     def _arrange_header(self, text_scale):
         """At large text sizes the menu buttons get a row of their own, so the window still fits small screens."""
@@ -317,6 +340,7 @@ class MainWindow(QMainWindow):
     def settings_dialog(self):
         dialog = SettingsDialog(self.engine.settings, self.appearance, self.engine.cards, self.mute_command, self)
         dialog.setup_requested.connect(self.run_setup)
+        dialog.update_requested.connect(lambda: self.updater.look())
         return dialog
 
     def apply_settings(self, dialog):
