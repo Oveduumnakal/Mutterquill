@@ -26,7 +26,8 @@ so the DM can stop looking things up mid-game.
 - Main window with five layouts (focus + tabs, stacked, grid, compact overlay, bottom ticker), suggestion tray,
   search, history, DM and player modes
 - Settings: four themes, text size, focus rules, card type filters and an ignore list, saved between runs
-- Speech-to-text with faster-whisper: untested on live audio, and not tried on Windows
+- Speech-to-text with faster-whisper: untested on live audio
+- The tests run on Linux and Windows for every change. The app itself has not been tried by hand on Windows.
 
 ## Try it from source
 
