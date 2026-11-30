@@ -60,6 +60,8 @@ def send_command(command):
     socket.write(command.encode())
     socket.waitForBytesWritten(500)
     socket.disconnectFromServer()
+    if socket.state() != QLocalSocket.UnconnectedState:
+        socket.waitForDisconnected(500)
     return True
 
 
@@ -72,12 +74,18 @@ def listen_for_commands(window, name=CONTROL_NAME):
 
     def accept():
         socket = server.nextPendingConnection()
+        received = bytearray()
+        done = []
 
         def read():
-            if bytes(socket.readAll()) == b"mute":
+            received.extend(bytes(socket.readAll()))
+            if received == b"mute" and not done:
+                done.append(True)
                 window.toggle_mute()
 
         socket.readyRead.connect(read)
+        socket.disconnected.connect(read)
+        read()
 
     server.newConnection.connect(accept)
     return server

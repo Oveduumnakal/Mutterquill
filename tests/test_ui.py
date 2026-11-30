@@ -10,6 +10,7 @@ from mutterquill import preferences
 
 try:
     from PySide6.QtCore import Qt
+    from PySide6.QtTest import QTest
     from PySide6.QtWidgets import QLabel, QPushButton
 
     from mutterquill.ui import layouts, theme
@@ -84,11 +85,12 @@ class WindowTest(unittest.TestCase):
         self.ui.CONTROL_NAME = name
         self.addCleanup(setattr, self.ui, "CONTROL_NAME", original)
         self.assertTrue(self.ui.send_command("mute"))
-        for _ in range(50):
-            self.application.processEvents()
+        for _ in range(100):
+            QTest.qWait(20)
             if self.window.engine.settings.muted:
                 break
-        self.assertTrue(self.window.engine.settings.muted)
+        QTest.qWait(100)
+        self.assertTrue(self.window.engine.settings.muted, "one command should mute exactly once")
 
     def test_settings_apply_only_what_the_dialog_holds_and_are_saved(self):
         self.window.hear("I cast fireball")
