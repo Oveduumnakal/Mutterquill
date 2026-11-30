@@ -26,7 +26,8 @@ analysis = Analysis(
     datas=datas,
     binaries=collect_dynamic_libs("ctranslate2"),
     hiddenimports=["soundcard.mediafoundation" if sys.platform == "win32" else "soundcard.pulseaudio"],
-    excludes=["tkinter", "PySide6.QtQml", "PySide6.QtQuick", "PySide6.QtQuick3D", "PySide6.QtPdf"],
+    excludes=["tkinter", "PySide6.QtQml", "PySide6.QtQuick", "PySide6.QtQuick3D", "PySide6.QtPdf", "av"],
+    runtime_hooks=[source("packaging", "hook_no_av.py")],
 )
 # Linux: use the system's font libraries. Older bundled copies cannot read newer font settings.
 if sys.platform.startswith("linux"):
@@ -34,6 +35,12 @@ if sys.platform.startswith("linux"):
         item for item in analysis.binaries
         if not os.path.basename(item[0]).startswith(("libfontconfig.so", "libfreetype.so"))
     ]
+# The window is English only and Qt makes no network connections here.
+UNUSED = ("PySide6/Qt/translations", "PySide6/translations", "plugins/tls", "plugins/networkinformation")
+analysis.datas = [item for item in analysis.datas if not any(part in item[0].replace("\\", "/") for part in UNUSED)]
+analysis.binaries = [
+    item for item in analysis.binaries if not any(part in item[0].replace("\\", "/") for part in UNUSED)
+]
 program = EXE(
     PYZ(analysis.pure),
     analysis.scripts,

@@ -117,6 +117,19 @@ def check_bundle():
     return ""
 
 
+def _transcribe_noise(model):
+    """The same call the app makes on real speech, including silence detection and word timing."""
+    import dataclasses
+
+    import numpy
+
+    from mutterquill.speech import engine
+
+    speech = engine.FasterWhisperEngine(paths.MODELS, dataclasses.replace(engine.detect_hardware(), model=model))
+    rng = numpy.random.default_rng(1)
+    speech.transcribe(rng.normal(0, 0.1, engine.SAMPLE_RATE * 3).astype(numpy.float32))
+
+
 def check_speech():
     """If a model is already next to the app, load it and run it once, proving the bundled engine works."""
     from mutterquill.speech.setup_checks import SIZES_MB, SpeechSetup
@@ -125,6 +138,7 @@ def check_speech():
     for model in SIZES_MB:
         if setup.is_downloaded(model):
             try:
+                _transcribe_noise(model)
                 return "", f"{model} ran in {setup.benchmark(model):.2f} s"
             except Exception as error:  # noqa: BLE001 - reported in the smoke test log
                 return f"{type(error).__name__}: {error}", ""
