@@ -13,6 +13,7 @@ try:
     from PySide6.QtWidgets import QLabel, QPushButton
 
     from mutterquill.ui import layouts, theme
+    from tests.qt_support import destroy_widgets
 except ImportError:
     QLabel = None
 
@@ -31,7 +32,7 @@ class WindowTest(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.window = self.ui.build_window(folder.name, clock=lambda: self.now)
-        self.addCleanup(self.window.close)
+        self.addCleanup(destroy_widgets)
 
     def texts(self):
         self.application.processEvents()

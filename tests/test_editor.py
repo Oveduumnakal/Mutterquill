@@ -16,6 +16,7 @@ try:
     from mutterquill.ui import app as ui
     from mutterquill.ui import images
     from mutterquill.ui.markdown_edit import MarkdownEditor
+    from tests.qt_support import destroy_widgets
 except ImportError:
     QImage = None
 
@@ -46,7 +47,7 @@ class EditorWindowTest(unittest.TestCase):
         self.root = pathlib.Path(folder.name)
         self.now = 0.0
         self.window = ui.build_window(self.root, clock=lambda: self.now)
-        self.addCleanup(self.window.close)
+        self.addCleanup(destroy_widgets)
         self.asked = []
 
     def ask(self, card, clashes):

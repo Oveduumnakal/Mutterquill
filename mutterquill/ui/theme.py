@@ -78,8 +78,9 @@ QLabel#factValue {{ font-size: 16px; font-weight: 600; }}
 QLabel#big {{ font-size: 20px; font-weight: 600; }}
 QLabel#heading {{ font-size: 15px; font-weight: 600; }}
 QLabel#body {{ color: {body}; font-size: 15px; }}
-QCheckBox::indicator {{ width: 16px; height: 16px; border: 2px solid {muted}; border-radius: 4px; }}
-QCheckBox::indicator:checked {{ background: {accent}; border-color: {accent}; }}
+QCheckBox::indicator, QListWidget::indicator {{ width: 16px; height: 16px; border: 2px solid {muted};
+    border-radius: 4px; }}
+QCheckBox::indicator:checked, QListWidget::indicator:checked {{ background: {accent}; border-color: {accent}; }}
 QTextEdit, QPlainTextEdit {{ background: {panel}; border: 1px solid {line}; border-radius: 8px; padding: 6px; }}
 QTabBar::tab {{ background: {panel}; border: 1px solid {border}; padding: 8px 14px; }}
 QTabBar::tab:selected {{ background: {card}; border-color: {line}; font-weight: 600; }}
@@ -87,6 +88,7 @@ QTabWidget::pane {{ border: none; }}
 QLineEdit, QComboBox, QListWidget {{ background: {panel}; border: 1px solid {line}; border-radius: 8px;
     padding: 0 10px; min-height: 36px; }}
 QScrollArea {{ border: none; }}
+QListWidget::item {{ padding: 3px 0; }}
 QScrollBar:vertical {{ background: transparent; width: 10px; margin: 0; }}
 QScrollBar::handle:vertical {{ background: {line}; border-radius: 4px; min-height: 40px; }}
 QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {{ height: 0; }}

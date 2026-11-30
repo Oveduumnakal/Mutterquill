@@ -11,6 +11,7 @@ from PySide6.QtWidgets import (
 from mutterquill import editing, library, preferences, views
 from mutterquill.ui import images
 from mutterquill.ui.editor import DELETE, EditorDialog
+from mutterquill.ui.packs_dialog import PacksDialog
 from mutterquill.matcher import Matcher
 from mutterquill.speech import pipeline
 from mutterquill.ui import layouts, presenter, theme
@@ -99,9 +100,7 @@ class MainWindow(QMainWindow):
         row.setSpacing(8)
         row.addWidget(label("Mutterquill", "brand", wrap=False))
         self.mode_button = button("", self.switch_mode, "mode", "Switch between DM and player mode")
-        self.mode_note = label("", "muted", wrap=False)
         row.addWidget(self.mode_button)
-        row.addWidget(self.mode_note)
         row.addStretch()
         self.toggles = {}
         for source, name in ((pipeline.MICROPHONE, "Mic"), (pipeline.COMPUTER, "Discord audio")):
@@ -113,6 +112,7 @@ class MainWindow(QMainWindow):
         self.mute_button.setCheckable(True)
         row.addWidget(self.mute_button)
         row.addWidget(button("New card", self.new_card))
+        row.addWidget(button("Packs", self.open_packs))
         self.layout_button = button("Layout", self._choose_layout)
         row.addWidget(self.layout_button)
         row.addWidget(button("Settings", self.open_settings))
@@ -267,6 +267,7 @@ class MainWindow(QMainWindow):
         dialog = self.settings_dialog()
         if dialog.exec() == QDialog.Accepted:
             self.apply_settings(dialog)
+        dialog.deleteLater()
 
     def settings_dialog(self):
         return SettingsDialog(self.engine.settings, self.appearance, self.engine.cards, self.mute_command, self)
@@ -404,6 +405,7 @@ class MainWindow(QMainWindow):
             self.delete_card(layer, card.uid)
         elif result == QDialog.Accepted:
             self.save_card(card, dialog.card(), layer, identifier is not None, self.ask_clash)
+        dialog.deleteLater()
 
     def save_card(self, before, edited, layer, existing, ask):
         """Save an edited card. ask(card, clashes) settles new trigger clashes and returns the card, or None to
@@ -438,6 +440,7 @@ class MainWindow(QMainWindow):
         box.addButton(QMessageBox.Cancel)
         box.exec()
         chosen = box.clickedButton()
+        box.deleteLater()
         if chosen is mine:
             return editing.settle(card, editing.FIRST)
         if chosen is theirs:
@@ -445,6 +448,14 @@ class MainWindow(QMainWindow):
         if chosen is replace:
             return editing.settle(card, editing.OVERRIDE, other_id)
         return None
+
+    def open_packs(self):
+        dialog = self.packs_dialog()
+        dialog.exec()
+        dialog.deleteLater()
+
+    def packs_dialog(self):
+        return PacksDialog(self.user_data, self.engine.settings.mode, self.reload_cards, self)
 
     def delete_card(self, layer, uid):
         editing.delete(self.user_data, layer, uid)
@@ -495,7 +506,7 @@ class MainWindow(QMainWindow):
     def refresh(self):
         badge, note = _MODE_TEXT[self.engine.settings.mode]
         self.mode_button.setText(badge)
-        self.mode_note.setText(note)
+        self.mode_button.setToolTip(f"{note}. Click to switch between DM and player mode.")
         muted = self.engine.settings.muted
         self.mute_button.setChecked(muted)
         self.mute_button.setText("Muted" if muted else "Mute")

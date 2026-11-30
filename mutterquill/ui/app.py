@@ -6,7 +6,7 @@ import os
 import pathlib
 import sys
 
-from PySide6.QtCore import QTimer
+from PySide6.QtCore import QCoreApplication, QEvent, QTimer
 from PySide6.QtGui import QIcon
 from PySide6.QtNetwork import QLocalServer, QLocalSocket
 from PySide6.QtWidgets import QApplication
@@ -112,4 +112,7 @@ def main():
         said = [line.partition("\t")[2] for line in lines if line and not line.startswith("#")]
         for index, sentence in enumerate(said):
             QTimer.singleShot(2000 + index * 3000, lambda sentence=sentence: window.hear(sentence))
-    sys.exit(app.exec())
+    code = app.exec()
+    window.deleteLater()
+    QCoreApplication.sendPostedEvents(None, QEvent.DeferredDelete)
+    sys.exit(code)
