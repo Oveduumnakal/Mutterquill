@@ -5,7 +5,7 @@ from PySide6.QtWidgets import (
     QFrame, QGridLayout, QHBoxLayout, QLabel, QProgressBar, QPushButton, QVBoxLayout, QWidget,
 )
 
-from mutterquill.ui.theme import BADGES
+from mutterquill.ui.theme import BADGE_KINDS
 
 FACT_COLUMNS = 3
 PREVIEW_CHARACTERS = 420
@@ -63,12 +63,8 @@ class CardWidget(QFrame):
         column.setContentsMargins(24, 20, 24, 20)
         column.setSpacing(14)
 
-        background, color = BADGES.get(model["category"], BADGES["other"])
         tag = label(model["badge"], wrap=False)
-        tag.setStyleSheet(
-            f"background: {background}; color: {color}; border-radius: 6px; padding: 3px 8px;"
-            "font-size: 11px; font-weight: 700;"
-        )
+        tag.setProperty("badge", model["category"] if model["category"] in BADGE_KINDS else "other")
         column.addWidget(tag, alignment=Qt.AlignLeft)
         column.addWidget(label(model["name"], "title"))
         if model["subtitle"]:

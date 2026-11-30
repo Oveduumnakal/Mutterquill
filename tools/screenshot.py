@@ -22,6 +22,9 @@ def main():
     parser.add_argument("output")
     parser.add_argument("sentences", nargs="*")
     parser.add_argument("--player", action="store_true")
+    parser.add_argument("--theme", default="dark")
+    parser.add_argument("--text", type=int, default=100)
+    parser.add_argument("--settings", action="store_true", help="picture the settings window instead")
     parser.add_argument("--width", type=int, default=1200)
     parser.add_argument("--height", type=int, default=760)
     options = parser.parse_args()
@@ -30,6 +33,10 @@ def main():
     mode = views.PLAYER if options.player else views.DM
     with tempfile.TemporaryDirectory() as user_data:
         window = ui.build_window(user_data, mode, clock=lambda: clock[0])
+    window.preferences_path = None
+    window.appearance.theme = options.theme
+    window.appearance.text_scale = options.text
+    window.apply_appearance()
     window.resize(options.width, options.height)
     window.show()
     for sentence in options.sentences:
@@ -37,7 +44,12 @@ def main():
         clock[0] += 25
     for _ in range(5):
         application.processEvents()
-    window.grab().save(options.output)
+    target = window
+    if options.settings:
+        target = window.settings_dialog()
+        target.show()
+        application.processEvents()
+    target.grab().save(options.output)
 
 
 if __name__ == "__main__":

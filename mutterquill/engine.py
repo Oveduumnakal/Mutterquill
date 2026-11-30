@@ -195,7 +195,7 @@ class CardEngine:
             self._set_focus(card, now)
         else:
             card.flashing = True
-        self._trim()
+        self.trim()
 
     def _takes_focus(self, now):
         current = self.focus
@@ -219,7 +219,8 @@ class CardEngine:
         if card:
             card.flashing = False
 
-    def _trim(self):
+    def trim(self):
+        """Close the oldest spare cards until the open limit is met."""
         while len(self.open) > self.settings.max_open:
             spare = [item for item in self.open if not item.pinned and item is not self.focus]
             if not spare:
@@ -241,7 +242,7 @@ class CardEngine:
             self.open.append(card)
             self._popped.update((identifier, now) for identifier in ids)
         self._set_focus(card, now)
-        self._trim()
+        self.trim()
 
     def dismiss(self, ids, now):
         card = self._find(ids)

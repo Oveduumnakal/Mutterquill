@@ -23,6 +23,7 @@ so the DM can stop looking things up mid-game.
 - Matching, confidence scoring, popups and the suggestion tray
 - Custom cards and shareable packs (no editor screen yet)
 - Main window: focus card with tabs, suggestion tray, search, history, DM and player modes
+- Settings: four themes, text size, focus rules, card type filters and an ignore list, saved between runs
 - Speech-to-text with faster-whisper: untested on live audio, and not tried on Windows
 
 ## Try it from source

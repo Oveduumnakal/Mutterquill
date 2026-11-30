@@ -5,14 +5,15 @@ import time
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtGui import QKeySequence, QShortcut
 from PySide6.QtWidgets import (
-    QCompleter, QFrame, QHBoxLayout, QLineEdit, QMainWindow, QMenu, QMessageBox, QScrollArea, QSlider, QVBoxLayout,
-    QWidget,
+    QApplication, QCompleter, QDialog, QFrame, QHBoxLayout, QLineEdit, QMainWindow, QMenu, QMessageBox,
+    QScrollArea, QSlider, QVBoxLayout, QWidget,
 )
 
-from mutterquill import library, views
+from mutterquill import library, preferences, views
 from mutterquill.matcher import Matcher
 from mutterquill.speech import pipeline
-from mutterquill.ui import presenter
+from mutterquill.ui import presenter, theme
+from mutterquill.ui.settings_dialog import SettingsDialog
 from mutterquill.ui.widgets import AudioToggle, CardWidget, SuggestionChip, button, label
 
 HEARD_SECONDS = 10
@@ -31,13 +32,18 @@ _MODE_TEXT = {
 class MainWindow(QMainWindow):
     """data is cards.json; layers are the personal cards and packs; audio is an AudioController or None."""
 
-    def __init__(self, data, engine, layers=(), audio=None, type_box=False, clock=time.monotonic):
+    def __init__(self, data, engine, layers=(), audio=None, type_box=False, clock=time.monotonic,
+                 appearance=None, preferences_path=None, mute_command="", from_packs=()):
         super().__init__()
         self.data = data
         self.engine = engine
         self.layers = list(layers)
         self.audio = audio
         self.clock = clock
+        self.appearance = appearance or preferences.Appearance()
+        self.preferences_path = preferences_path
+        self.mute_command = mute_command
+        self.from_packs = set(from_packs)
         self._reasons = {}
         self._shown = None
         self.setWindowTitle("Mutterquill")
@@ -66,6 +72,7 @@ class MainWindow(QMainWindow):
             audio.heard.connect(self.on_words)
             audio.status.connect(self.say)
             audio.failed.connect(self._audio_failed)
+        self.apply_appearance()
         self.refresh()
 
     def _header(self):
@@ -89,6 +96,7 @@ class MainWindow(QMainWindow):
         self.mute_button = button("Mute", self.toggle_mute, tip="Stop reacting to speech (Ctrl+M)")
         self.mute_button.setCheckable(True)
         row.addWidget(self.mute_button)
+        row.addWidget(button("Settings", self.open_settings))
         row.addWidget(button("About", self._about))
         return frame
 
@@ -123,6 +131,8 @@ class MainWindow(QMainWindow):
         actions.addWidget(self.reason_line, 1)
         self.pin_button = button("Pin", self.toggle_pin, tip="Keep this card (Ctrl+P)")
         self.dismiss_button = button("Dismiss", self.dismiss, tip="Close this card (Ctrl+D)")
+        self.ignore_button = button("Ignore", self.ignore, tip="Never pop this card up again (undo in Settings)")
+        actions.addWidget(self.ignore_button)
         actions.addWidget(self.pin_button)
         actions.addWidget(self.dismiss_button)
         column.addLayout(actions)
@@ -214,6 +224,42 @@ class MainWindow(QMainWindow):
             self.engine.dismiss(self.engine.focus.cards, self.clock())
             self.refresh()
 
+    def ignore(self):
+        focus = self.engine.focus
+        if focus:
+            self.engine.settings.ignored.update(focus.cards)
+            self.engine.dismiss(focus.cards, self.clock())
+            self.save()
+            self.refresh()
+
+    def open_settings(self):
+        dialog = self.settings_dialog()
+        if dialog.exec() == QDialog.Accepted:
+            self.apply_settings(dialog)
+
+    def settings_dialog(self):
+        return SettingsDialog(self.engine.settings, self.appearance, self.engine.cards, self.mute_command, self)
+
+    def apply_settings(self, dialog):
+        dialog.apply()
+        self.engine.trim()
+        self.apply_appearance()
+        self._shown = None
+        self.save()
+        self.refresh()
+
+    def apply_appearance(self):
+        QApplication.instance().setStyleSheet(theme.style_sheet(self.appearance.theme, self.appearance.text_scale))
+        if bool(self.windowFlags() & Qt.WindowStaysOnTopHint) != self.appearance.on_top:
+            visible = self.isVisible()
+            self.setWindowFlag(Qt.WindowStaysOnTopHint, self.appearance.on_top)
+            if visible:
+                self.show()
+
+    def save(self):
+        if self.preferences_path:
+            preferences.save(self.preferences_path, self.engine.settings, self.appearance, self.from_packs)
+
     def next_tab(self):
         self.engine.next_tab(self.clock())
         self.refresh()
@@ -240,6 +286,7 @@ class MainWindow(QMainWindow):
         self._reasons = {}
         self._shown = None
         self.heard_line.setText("")
+        self.save()
         self.refresh()
 
     def _set_audio(self, source, on):
@@ -289,6 +336,7 @@ class MainWindow(QMainWindow):
         focus = self.engine.focus
         self.pin_button.setEnabled(focus is not None)
         self.dismiss_button.setEnabled(focus is not None)
+        self.ignore_button.setEnabled(focus is not None)
         self.pin_button.setText("Unpin" if focus and focus.pinned else "Pin")
         self.reason_line.setText(self._reasons.get(focus.cards, "") if focus else "")
         wanted = (focus.cards if focus else None, self.engine.settings.mode, len(self.engine.settings.identified))
@@ -330,6 +378,7 @@ class MainWindow(QMainWindow):
 
     def identify(self, identifier):
         self.engine.settings.identified.add(identifier)
+        self.save()
         self.refresh()
 
     def _refresh_tray(self):
@@ -358,6 +407,7 @@ class MainWindow(QMainWindow):
         QMessageBox.about(self, "About Mutterquill", f"Mutterquill · GPL-3.0-or-later\n\n{ATTRIBUTION}")
 
     def closeEvent(self, event):
+        self.save()
         if self.audio:
             self.audio.close()
         super().closeEvent(event)

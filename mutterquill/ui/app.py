@@ -6,13 +6,13 @@ import os
 import pathlib
 import sys
 
-from PySide6.QtCore import Qt, QTimer
+from PySide6.QtCore import QTimer
 from PySide6.QtGui import QIcon
 from PySide6.QtNetwork import QLocalServer, QLocalSocket
 from PySide6.QtWidgets import QApplication
 
-from mutterquill import library, views
-from mutterquill.engine import CardEngine, Settings
+from mutterquill import library, preferences, views
+from mutterquill.engine import CardEngine
 from mutterquill.matcher import Matcher
 from mutterquill.ui import theme
 from mutterquill.ui.audio import AudioController
@@ -22,13 +22,22 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 CONTROL_NAME = "mutterquill-control"
 
 
-def build_window(user_data, mode=views.DM, audio=None, type_box=False, clock=None):
+def build_window(user_data, mode=None, audio=None, type_box=False, clock=None):
+    """mode None keeps the saved mode."""
     data = json.loads((ROOT / "data" / "srd" / "cards.json").read_text(encoding="utf-8"))
     layers, unlocked = library.load_layers(user_data)
-    cards = library.combine(data["cards"], layers, mode)
-    table = CardEngine(cards, Matcher.from_data(data, cards), Settings(mode=mode, identified=unlocked))
+    path = pathlib.Path(user_data) / "settings.json"
+    settings, appearance = preferences.load(path)
+    settings.mode = mode or settings.mode
+    settings.identified |= unlocked
+    cards = library.combine(data["cards"], layers, settings.mode)
+    table = CardEngine(cards, Matcher.from_data(data, cards), settings)
     extra = {"clock": clock} if clock else {}
-    return MainWindow(data, table, layers, audio, type_box, **extra)
+    mute_command = f'"{sys.executable}" "{ROOT / "tools" / "toggle_mute.py"}"'
+    return MainWindow(
+        data, table, layers, audio, type_box, appearance=appearance, preferences_path=path,
+        mute_command=mute_command, from_packs=unlocked, **extra,
+    )
 
 
 def application(argv):
@@ -39,7 +48,6 @@ def application(argv):
     app.setApplicationName("Mutterquill")
     app.setWindowIcon(QIcon(str(ROOT / "assets" / "icons" / "mutterquill.ico")))
     theme.load_fonts(ROOT / "assets")
-    app.setStyleSheet(theme.style_sheet())
     return app
 
 
@@ -89,11 +97,12 @@ def main():
     if options.toggle_mute:
         sys.exit(0 if send_command("mute") else "Mutterquill is not running.")
     audio = AudioController(ROOT / "models", options.download)
-    mode = views.PLAYER if options.player else views.DM
+    mode = views.PLAYER if options.player else None
     window = build_window(ROOT / "userdata", mode, audio, options.type)
     listen_for_commands(window)
     if options.on_top:
-        window.setWindowFlag(Qt.WindowStaysOnTopHint)
+        window.appearance.on_top = True
+        window.apply_appearance()
     screen = app.primaryScreen().availableGeometry()
     window.resize(min(1200, screen.width() - 20), min(760, screen.height() - 50))
     window.show()

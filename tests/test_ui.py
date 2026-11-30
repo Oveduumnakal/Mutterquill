@@ -6,8 +6,12 @@ import unittest
 
 os.environ["QT_QPA_PLATFORM"] = "offscreen"
 
+from mutterquill import preferences
+
 try:
     from PySide6.QtWidgets import QLabel
+
+    from mutterquill.ui import theme
 except ImportError:
     QLabel = None
 
@@ -83,6 +87,47 @@ class WindowTest(unittest.TestCase):
             if self.window.engine.settings.muted:
                 break
         self.assertTrue(self.window.engine.settings.muted)
+
+    def test_settings_apply_only_what_the_dialog_holds_and_are_saved(self):
+        self.window.hear("I cast fireball")
+        self.now = 30
+        self.window.hear("the owlbear attacks you")
+        dialog = self.window.settings_dialog()
+        dialog.max_open.setCurrentIndex(dialog.max_open.findData(1))
+        dialog.theme.setCurrentIndex(dialog.theme.findData("light"))
+        dialog.categories["spell"].setChecked(False)
+        self.assertEqual(2, len(self.window.engine.open))
+        self.window.apply_settings(dialog)
+        self.assertEqual(1, len(self.window.engine.open))
+        settings, appearance = preferences.load(self.window.preferences_path)
+        self.assertEqual((1, "light", False), (settings.max_open, appearance.theme, "spell" in settings.categories))
+
+    def test_ignore_closes_the_card_and_can_be_undone(self):
+        self.window.hear("I cast fireball")
+        self.window.ignore()
+        self.assertEqual(({"spell:fireball"}, []), (self.window.engine.settings.ignored, self.window.engine.open))
+        dialog = self.window.settings_dialog()
+        dialog.ignored.setCurrentRow(0)
+        dialog.restore_selected()
+        self.window.apply_settings(dialog)
+        self.assertEqual(set(), self.window.engine.settings.ignored)
+
+    def test_every_theme_keeps_text_readable(self):
+        def luminance(color):
+            parts = [int(color[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+            parts = [p / 12.92 if p <= 0.04045 else ((p + 0.055) / 1.055) ** 2.4 for p in parts]
+            return 0.2126 * parts[0] + 0.7152 * parts[1] + 0.0722 * parts[2]
+
+        pairs = [(text, back) for text in ("text", "body", "muted", "accent") for back in ("ground", "panel", "card")]
+        pairs += [("accent_text", "accent")] + [(f"{kind}_text", f"{kind}_back") for kind in theme.BADGE_KINDS]
+        for name, palette in theme.THEMES.items():
+            for front, back in pairs:
+                high, low = sorted((luminance(palette[front]), luminance(palette[back])), reverse=True)
+                self.assertGreaterEqual((high + 0.05) / (low + 0.05), 4.5, (name, front, back))
+
+    def test_text_size_scales_every_font(self):
+        self.assertIn("font-size: 28px", theme.style_sheet(text_scale=200))
+        self.assertNotIn("font-size: 14px", theme.style_sheet(text_scale=200))
 
     def test_pack_text_cannot_bring_in_pictures_or_html(self):
         self.assertEqual("a  b c", self.presenter.safe_markdown('a ![x](/home/me/secret.png) <img src="y">b <b>c</b>'))
