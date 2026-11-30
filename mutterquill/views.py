@@ -27,4 +27,5 @@ def view(card, mode, identified=False):
         "facts": [item for item in card.get("facts", []) if shown(item)],
         "body": body,
         "see_also": list(card.get("see_also", [])) if complete else [],
+        "image": card.get("image", ""),
     }

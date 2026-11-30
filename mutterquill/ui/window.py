@@ -8,7 +8,9 @@ from PySide6.QtWidgets import (
     QApplication, QDialog, QFrame, QHBoxLayout, QLineEdit, QMainWindow, QMenu, QMessageBox, QVBoxLayout, QWidget,
 )
 
-from mutterquill import library, preferences, views
+from mutterquill import editing, library, preferences, views
+from mutterquill.ui import images
+from mutterquill.ui.editor import DELETE, EditorDialog
 from mutterquill.matcher import Matcher
 from mutterquill.speech import pipeline
 from mutterquill.ui import layouts, presenter, theme
@@ -32,7 +34,7 @@ class MainWindow(QMainWindow):
     """data is cards.json; layers are the personal cards and packs; audio is an AudioController or None."""
 
     def __init__(self, data, engine, layers=(), audio=None, type_box=False, clock=time.monotonic,
-                 appearance=None, preferences_path=None, mute_command="", from_packs=()):
+                 appearance=None, preferences_path=None, mute_command="", from_packs=(), user_data=None):
         super().__init__()
         self.data = data
         self.engine = engine
@@ -43,6 +45,8 @@ class MainWindow(QMainWindow):
         self.preferences_path = preferences_path
         self.mute_command = mute_command
         self.from_packs = set(from_packs)
+        self.user_data = user_data
+        self._pictures = {}
         self.reasons = {}
         self.expanded = set()
         self.view = None
@@ -108,6 +112,7 @@ class MainWindow(QMainWindow):
         self.mute_button = button("Mute", self.toggle_mute, tip="Stop reacting to speech (Ctrl+M)")
         self.mute_button.setCheckable(True)
         row.addWidget(self.mute_button)
+        row.addWidget(button("New card", self.new_card))
         self.layout_button = button("Layout", self._choose_layout)
         row.addWidget(self.layout_button)
         row.addWidget(button("Settings", self.open_settings))
@@ -349,8 +354,112 @@ class MainWindow(QMainWindow):
 
         return CardWidget(
             model, note, links, lambda target: self.open_ids((target,)), self._identify_action(card), columns,
-            identifier in self.expanded, remember,
+            identifier in self.expanded, remember, self.picture(identifier),
         )
+
+    def picture(self, identifier):
+        """The contents of a card's picture, or None."""
+        name = self.engine.cards[identifier].get("image")
+        if not name or not self.user_data:
+            return None
+        key = (editing.layer_of(identifier), name)
+        if key not in self._pictures:
+            self._pictures[key] = editing.image_bytes(self.user_data, *key)
+        return self._pictures[key]
+
+    def edit_label(self, identifier):
+        return "Edit" if editing.layer_of(identifier) else "Duplicate and edit"
+
+    def new_card(self):
+        taken = editing.cards_in(self.user_data, library.PERSONAL)
+        card = editing.blank("note", editing.new_uid("new card", taken))
+        self.run_editor(card, library.PERSONAL, None)
+
+    def edit_card(self, identifier):
+        """Edit a custom card, or start a copy of an SRD card that overrides it."""
+        layer = editing.layer_of(identifier)
+        if layer:
+            self.run_editor(editing.find(self.user_data, identifier), layer, identifier)
+        else:
+            self.run_editor(editing.copy_of(self.engine.show(identifier), self.user_data), library.PERSONAL, None)
+
+    def editor_for(self, card, layer, existing):
+        mode = self.engine.settings.mode
+        names = {identifier: made["name"] for identifier, made in self.engine.cards.items()
+                 if views.visible_to(made, mode)}
+        if card.overrides and card.overrides not in names:
+            names[card.overrides] = card.title
+        return EditorDialog(
+            editing.draft_for(card, mode), mode, names,
+            lambda edited, sentence: editing.try_sentence(
+                self.data, self.user_data, mode, layer, editing.merge_draft(card, edited, mode), sentence
+            ),
+            lambda path: images.import_image(path, self.user_data), existing, self,
+        )
+
+    def run_editor(self, card, layer, identifier):
+        dialog = self.editor_for(card, layer, identifier is not None)
+        result = dialog.exec()
+        if result == DELETE:
+            self.delete_card(layer, card.uid)
+        elif result == QDialog.Accepted:
+            self.save_card(card, dialog.card(), layer, identifier is not None, self.ask_clash)
+
+    def save_card(self, before, edited, layer, existing, ask):
+        """Save an edited card. ask(card, clashes) settles new trigger clashes and returns the card, or None to
+        cancel."""
+        mode = self.engine.settings.mode
+        card = editing.merge_draft(before, edited, mode)
+        found = editing.clashes(self.data["cards"], self.user_data, mode, layer, card)
+        known = editing.clashes(self.data["cards"], self.user_data, mode, layer, before) if existing else []
+        fresh = [clash for clash in found if clash not in known]
+        if fresh:
+            card = ask(card, fresh)
+            if card is None:
+                return None
+        editing.save(self.user_data, layer, card)
+        self.reload_cards()
+        made = next((key for key in self.engine.cards if key.endswith(f":{layer}/{card.uid}")), None)
+        if made:
+            if mode == views.PLAYER and card.type == "item":
+                self.engine.settings.identified.add(made)
+            self.open_ids((made,))
+        return made
+
+    def ask_clash(self, card, clashes):
+        other_id, other_name = clashes[0]
+        extra = f" and {len(clashes) - 1} more" if len(clashes) > 1 else ""
+        box = QMessageBox(self)
+        box.setWindowTitle("Trigger already in use")
+        box.setText(f"“{other_name}”{extra} already answers to one of these words. Which should win?")
+        mine = box.addButton("My card goes first", QMessageBox.AcceptRole)
+        replace = box.addButton(f"Replace “{other_name}”", QMessageBox.ActionRole)
+        theirs = box.addButton("The other goes first", QMessageBox.ActionRole)
+        box.addButton(QMessageBox.Cancel)
+        box.exec()
+        chosen = box.clickedButton()
+        if chosen is mine:
+            return editing.settle(card, editing.FIRST)
+        if chosen is theirs:
+            return editing.settle(card, editing.BEHIND)
+        if chosen is replace:
+            return editing.settle(card, editing.OVERRIDE, other_id)
+        return None
+
+    def delete_card(self, layer, uid):
+        editing.delete(self.user_data, layer, uid)
+        self.reload_cards()
+
+    def reload_cards(self):
+        """Read the custom cards again and rebuild the matcher."""
+        self.layers, unlocked = library.load_layers(self.user_data)
+        self.from_packs = unlocked
+        self.engine.settings.identified |= unlocked
+        cards = library.combine(self.data["cards"], self.layers, self.engine.settings.mode)
+        self.engine.reload(cards, Matcher.from_data(self.data, cards), self.clock())
+        self.reasons = {}
+        self._pictures = {}
+        self.set_layout(self.appearance.layout)
 
     def _identify_action(self, card):
         """A player can mark a magic item identified on their own copy."""

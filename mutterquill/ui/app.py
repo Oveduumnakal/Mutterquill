@@ -36,7 +36,7 @@ def build_window(user_data, mode=None, audio=None, type_box=False, clock=None):
     mute_command = f'"{sys.executable}" "{ROOT / "tools" / "toggle_mute.py"}"'
     return MainWindow(
         data, table, layers, audio, type_box, appearance=appearance, preferences_path=path,
-        mute_command=mute_command, from_packs=unlocked, **extra,
+        mute_command=mute_command, from_packs=unlocked, user_data=pathlib.Path(user_data), **extra,
     )
 
 

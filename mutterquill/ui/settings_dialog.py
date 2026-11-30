@@ -22,7 +22,7 @@ FOCUS_NAMES = {
 }
 
 
-def _combo(names, current):
+def combo(names, current):
     made = QComboBox()
     for value, text in names.items():
         made.addItem(text, value)
@@ -33,7 +33,7 @@ def _combo(names, current):
 def _number(current, choices, suffix=""):
     """A list of choices that also offers the current value, if it is not one of them."""
     values = sorted({*choices, int(current)})
-    return _combo({value: f"{value}{suffix}" for value in values}, int(current))
+    return combo({value: f"{value}{suffix}" for value in values}, int(current))
 
 
 class SettingsDialog(QDialog):
@@ -49,7 +49,7 @@ class SettingsDialog(QDialog):
         form = QFormLayout()
         column.addLayout(form)
 
-        self.theme = _combo(THEME_NAMES, appearance.theme)
+        self.theme = combo(THEME_NAMES, appearance.theme)
         form.addRow("Theme", self.theme)
         self.text_scale = QSlider(Qt.Horizontal)
         self.text_scale.setRange(80, 160)
@@ -64,7 +64,7 @@ class SettingsDialog(QDialog):
         self.on_top.setChecked(appearance.on_top)
         form.addRow("", self.on_top)
 
-        self.focus_rule = _combo(FOCUS_NAMES, settings.focus_rule)
+        self.focus_rule = combo(FOCUS_NAMES, settings.focus_rule)
         form.addRow("New cards", self.focus_rule)
         self.max_open = _number(settings.max_open, range(1, 13))
         form.addRow("Cards open at once", self.max_open)

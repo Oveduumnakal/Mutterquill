@@ -13,7 +13,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 os.environ["QT_QPA_PLATFORM"] = "offscreen"
 
-from mutterquill import views  # noqa: E402
+from mutterquill import editing, views  # noqa: E402
 from mutterquill.ui import app as ui  # noqa: E402
 
 
@@ -27,14 +27,15 @@ def main():
     parser.add_argument("--expand", action="store_true", help="ticker layout: open the focused card")
     parser.add_argument("--text", type=int, default=100)
     parser.add_argument("--settings", action="store_true", help="picture the settings window instead")
+    parser.add_argument("--editor", metavar="CARD_ID", help="picture the editor for a copy of this card")
     parser.add_argument("--width", type=int, default=1200)
     parser.add_argument("--height", type=int, default=760)
     options = parser.parse_args()
     application = ui.application(sys.argv[:1])
     clock = [0.0]
     mode = views.PLAYER if options.player else views.DM
-    with tempfile.TemporaryDirectory() as user_data:
-        window = ui.build_window(user_data, mode, clock=lambda: clock[0])
+    folder = tempfile.TemporaryDirectory()
+    window = ui.build_window(folder.name, mode, clock=lambda: clock[0])
     window.preferences_path = None
     window.appearance.theme = options.theme
     window.appearance.text_scale = options.text
@@ -56,7 +57,15 @@ def main():
         target = window.settings_dialog()
         target.show()
         application.processEvents()
+    if options.editor:
+        card = editing.copy_of(window.engine.show(options.editor), folder.name)
+        target = window.editor_for(card, "personal", False)
+        target.sentence.setText("I want to grapple the goblin")
+        target.run_test()
+        target.show()
+        application.processEvents()
     target.grab().save(options.output)
+    folder.cleanup()
 
 
 if __name__ == "__main__":

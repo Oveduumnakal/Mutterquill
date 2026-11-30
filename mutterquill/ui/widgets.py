@@ -1,6 +1,7 @@
 """The card, the suggestion chip and the audio toggle."""
 
 from PySide6.QtCore import Qt, Signal
+from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import (
     QFrame, QGridLayout, QHBoxLayout, QLabel, QProgressBar, QPushButton, QVBoxLayout, QWidget,
 )
@@ -53,11 +54,21 @@ def _facts(items, value_name, columns=FACT_COLUMNS):
     return holder
 
 
+def _add_picture(column, data):
+    pixmap = QPixmap()
+    if not pixmap.loadFromData(data):
+        return
+    shown = QLabel()
+    shown.setPixmap(pixmap.scaled(360, 240, Qt.KeepAspectRatio, Qt.SmoothTransformation))
+    shown.setAccessibleName("Card picture")
+    column.addWidget(shown, alignment=Qt.AlignLeft)
+
+
 class CardWidget(QFrame):
     """One card. links is [(id, name)]; follow(id) is called when one is clicked."""
 
     def __init__(self, model, note="", links=(), follow=None, action=None, columns=FACT_COLUMNS, expanded=False,
-                 remember=None):
+                 remember=None, picture=None):
         super().__init__()
         self.setObjectName("card")
         self._model = model
@@ -72,6 +83,8 @@ class CardWidget(QFrame):
         column.addWidget(label(model["name"], "title"))
         if model["subtitle"]:
             column.addWidget(label(model["subtitle"], "muted"))
+        if picture:
+            _add_picture(column, picture)
         if model["facts"]:
             column.addWidget(_facts(model["facts"], "factValue", columns))
         if model["highlights"]:

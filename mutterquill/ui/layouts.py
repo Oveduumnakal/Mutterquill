@@ -136,7 +136,8 @@ class FullView(QWidget):
             self.ignore_button = button("Ignore", window.ignore, tip="Never pop this card up again (undo in Settings)")
             self.pin_button = button("Pin", window.toggle_pin, tip="Keep this card (Ctrl+P)")
             self.dismiss_button = button("Dismiss", window.dismiss, tip="Close this card (Ctrl+D)")
-            for made in (self.ignore_button, self.pin_button, self.dismiss_button):
+            self.edit_button = button("Edit", lambda: window.edit_card(window.engine.focus.cards[0]))
+            for made in (self.edit_button, self.ignore_button, self.pin_button, self.dismiss_button):
                 actions.addWidget(made)
             column.addLayout(actions)
         self.tray = TrayPanel(window)
@@ -161,8 +162,9 @@ class FullView(QWidget):
             tab.setChecked(card is focus)
             tab.setProperty("flashing", card.flashing)
             self.tabs.addWidget(tab)
-        for made in (self.pin_button, self.dismiss_button, self.ignore_button):
+        for made in (self.pin_button, self.dismiss_button, self.ignore_button, self.edit_button):
             made.setEnabled(focus is not None)
+        self.edit_button.setText(window.edit_label(focus.cards[0]) if focus else "Edit")
         self.pin_button.setText("Unpin" if focus and focus.pinned else "Pin")
         self.reason_line.setText(window.reasons.get(focus.cards, "") if focus else "")
         wanted = (focus.cards if focus else None, window.view_state())
@@ -213,6 +215,7 @@ class FullView(QWidget):
         actions.addWidget(label(status + window.reasons.get(card.cards, ""), "muted"), 1)
         if card is not window.engine.focus:
             actions.addWidget(button("Select", lambda ids=card.cards: window.open_ids(ids)))
+        actions.addWidget(button(window.edit_label(card.cards[0]), lambda ids=card.cards: window.edit_card(ids[0])))
         pin = "Unpin" if card.pinned else "Pin"
         actions.addWidget(button(pin, lambda ids=card.cards: window.toggle_pin_ids(ids)))
         actions.addWidget(button("Dismiss", lambda ids=card.cards: window.dismiss_ids(ids)))

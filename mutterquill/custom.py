@@ -8,6 +8,8 @@ import json
 import re
 from dataclasses import dataclass, field, fields
 
+from mutterquill.matcher import SRD_RANK
+
 DM_MARKER = "<!-- dm-notes -->"
 TYPES = ("spell", "monster", "item", "rule", "npc", "note")
 VISIBILITIES = ("everyone", "dm", "private")
@@ -47,6 +49,7 @@ class CustomCard:
     source_book: str = ""
     page: str = ""
     image: str = ""
+    priority: int = 0
     body: str = ""
     dm_notes: str = ""
 
@@ -112,7 +115,12 @@ def fact_visibility(card_type, label):
 
 
 def to_engine_card(card, layer, rank):
-    """The dictionary the matcher, engine and views work with. layer names where the card came from."""
+    """The dictionary the matcher, engine and views work with. layer names where the card came from.
+
+    A priority above zero puts a card ahead within its layer; below zero puts it after every other card, SRD
+    included.
+    """
+    rank = rank - 0.001 * card.priority if card.priority >= 0 else SRD_RANK + 1
     category = _CATEGORY.get(card.type, card.type)
     body_visibility = "identified" if card.type == "item" else "player"
     body = [{"heading": "", "text": card.body, "visibility": body_visibility}] if card.body else []
@@ -135,6 +143,7 @@ def to_engine_card(card, layer, rank):
         "visibility": card.visibility,
         "always_auto": card.always_auto,
         "custom": True,
+        "image": card.image,
         "rank": rank,
     }
 
