@@ -18,7 +18,7 @@ class PreferencesTest(unittest.TestCase):
             mode=views.PLAYER, sensitivity=0.8, ignored={"spell:web"}, identified={"magic_item:x"},
             focus_rule=engine.FLASH, max_open=2, categories={"spell"},
         )
-        appearance = preferences.Appearance("light", 130, True)
+        appearance = preferences.Appearance("light", 130, True, "ticker")
         preferences.save(self.path, settings, appearance)
         self.assertEqual((settings, appearance), preferences.load(self.path))
 

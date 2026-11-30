@@ -5,6 +5,7 @@ from PySide6.QtWidgets import (
     QFrame, QGridLayout, QHBoxLayout, QLabel, QProgressBar, QPushButton, QVBoxLayout, QWidget,
 )
 
+from mutterquill.ui.presenter import compact_content
 from mutterquill.ui.theme import BADGE_KINDS
 
 FACT_COLUMNS = 3
@@ -35,7 +36,7 @@ def button(text, clicked, name="", tip=""):
     return made
 
 
-def _facts(items, value_name):
+def _facts(items, value_name, columns=FACT_COLUMNS):
     holder = QWidget()
     grid = QGridLayout(holder)
     grid.setContentsMargins(0, 0, 0, 0)
@@ -46,8 +47,8 @@ def _facts(items, value_name):
         cell.addWidget(label(name.upper(), "factName"))
         cell.addWidget(label(value, value_name))
         cell.addStretch()
-        grid.addLayout(cell, index // FACT_COLUMNS, index % FACT_COLUMNS)
-    for column in range(FACT_COLUMNS):
+        grid.addLayout(cell, index // columns, index % columns)
+    for column in range(columns):
         grid.setColumnStretch(column, 1)
     return holder
 
@@ -55,10 +56,12 @@ def _facts(items, value_name):
 class CardWidget(QFrame):
     """One card. links is [(id, name)]; follow(id) is called when one is clicked."""
 
-    def __init__(self, model, note="", links=(), follow=None, action=None):
+    def __init__(self, model, note="", links=(), follow=None, action=None, columns=FACT_COLUMNS, expanded=False,
+                 remember=None):
         super().__init__()
         self.setObjectName("card")
         self._model = model
+        self._remember = remember
         column = QVBoxLayout(self)
         column.setContentsMargins(24, 20, 24, 20)
         column.setSpacing(14)
@@ -70,22 +73,23 @@ class CardWidget(QFrame):
         if model["subtitle"]:
             column.addWidget(label(model["subtitle"], "muted"))
         if model["facts"]:
-            column.addWidget(_facts(model["facts"], "factValue"))
+            column.addWidget(_facts(model["facts"], "factValue", columns))
         if model["highlights"]:
             strip = QFrame()
             strip.setObjectName("highlights")
             inner = QVBoxLayout(strip)
-            inner.addWidget(_facts(model["highlights"], "big"))
+            inner.addWidget(_facts(model["highlights"], "big", columns))
             column.addWidget(strip)
 
         self._body = QVBoxLayout()
         self._body.setSpacing(8)
         column.addLayout(self._body)
         text_length = sum(len(text) for _, text in model["body"])
-        self._expanded = text_length <= PREVIEW_CHARACTERS
+        long_text = text_length > PREVIEW_CHARACTERS
+        self._expanded = expanded or not long_text
         self._toggle = None
-        if not self._expanded:
-            self._toggle = button("Show full text", self.toggle, "link")
+        if long_text:
+            self._toggle = button("Show less" if self._expanded else "Show full text", self.toggle, "link")
             column.addWidget(self._toggle, alignment=Qt.AlignLeft)
         self._fill_body()
         if note:
@@ -98,14 +102,16 @@ class CardWidget(QFrame):
             row.addWidget(label("See also", "muted", wrap=False), 0, 0)
             for index, (identifier, name) in enumerate(links[:8]):
                 chip = button(name, lambda target=identifier: follow(target), "chip")
-                row.addWidget(chip, index // 4, index % 4 + 1)
-            row.setColumnStretch(5, 1)
+                row.addWidget(chip, index // columns, index % columns + 1)
+            row.setColumnStretch(columns + 1, 1)
             column.addLayout(row)
         column.addWidget(label(model["footer"], "muted"))
 
     def toggle(self):
         self._expanded = not self._expanded
         self._toggle.setText("Show less" if self._expanded else "Show full text")
+        if self._remember:
+            self._remember(self._expanded)
         self._fill_body()
 
     def _fill_body(self):
@@ -121,6 +127,35 @@ class CardWidget(QFrame):
             if heading:
                 self._body.addWidget(label(heading, "heading"))
             self._body.addWidget(label(text, "body", markdown=True))
+
+
+class CompactCard(QFrame):
+    """A small card for the overlay: the name and the few things needed at a glance."""
+
+    def __init__(self, model, note, focused, pinned, open_full, pin, dismiss):
+        super().__init__()
+        self.setObjectName("card")
+        self.setProperty("focused", focused)
+        column = QVBoxLayout(self)
+        column.setContentsMargins(12, 8, 12, 8)
+        column.setSpacing(6)
+        tag = label(model["badge"], wrap=False)
+        tag.setProperty("badge", model["category"] if model["category"] in BADGE_KINDS else "other")
+        column.addWidget(tag, alignment=Qt.AlignLeft)
+        column.addWidget(label(model["name"], "big"))
+        facts, text = compact_content(model)
+        if facts:
+            column.addWidget(_facts(facts, "factValue", 2))
+        if text:
+            column.addWidget(label(text, "body", markdown=True))
+        if note:
+            column.addWidget(label(note, "muted"))
+        row = QHBoxLayout()
+        row.addWidget(button("Open", open_full, tip=f"Open {model['name']} in the full window"))
+        row.addStretch()
+        row.addWidget(button("Unpin" if pinned else "Pin", pin))
+        row.addWidget(button("×", dismiss, tip=f"Dismiss {model['name']}"))
+        column.addLayout(row)
 
 
 class SuggestionChip(QFrame):

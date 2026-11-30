@@ -9,9 +9,10 @@ os.environ["QT_QPA_PLATFORM"] = "offscreen"
 from mutterquill import preferences
 
 try:
-    from PySide6.QtWidgets import QLabel
+    from PySide6.QtCore import Qt
+    from PySide6.QtWidgets import QLabel, QPushButton
 
-    from mutterquill.ui import theme
+    from mutterquill.ui import layouts, theme
 except ImportError:
     QLabel = None
 
@@ -128,6 +129,60 @@ class WindowTest(unittest.TestCase):
     def test_text_size_scales_every_font(self):
         self.assertIn("font-size: 28px", theme.style_sheet(text_scale=200))
         self.assertNotIn("font-size: 14px", theme.style_sheet(text_scale=200))
+
+    def three_popups(self):
+        for sentence in ("I cast fireball", "the owlbear attacks you", "I want to grapple", "grab your shield"):
+            self.window.hear(sentence)
+            self.now += 25
+
+    def test_every_layout_shows_the_cards_and_the_suggestion(self):
+        self.three_popups()
+        for kind in layouts.NAMES:
+            self.window.set_layout(kind)
+            self.application.processEvents()
+            shown = " ".join(
+                [item.text() for item in self.window.view.findChildren(QLabel)]
+                + [item.text() for item in self.window.view.findChildren(QPushButton)]
+            )
+            for name in ("Grappled", "Shield"):
+                self.assertIn(name, shown, kind)
+            if kind in (layouts.STACKED, layouts.GRID, layouts.COMPACT):
+                for name in ("Fireball", "Owlbear"):
+                    self.assertIn(name, shown, kind)
+            self.assertEqual(3, len(self.window.engine.open), kind)
+
+    def test_player_mode_hides_dm_data_in_every_layout(self):
+        self.window.hear("the owlbear attacks you")
+        self.window.switch_mode()
+        for kind in layouts.NAMES:
+            self.window.set_layout(kind)
+            if kind == layouts.TICKER:
+                self.window.view.toggle(("monster:owlbear",))
+            self.application.processEvents()
+            shown = " ".join(item.text() for item in self.window.scroll.widget().findChildren(QLabel))
+            self.assertIn("Owlbear", shown, kind)
+            for secret in ("ARMOR CLASS", "HIT POINTS", "Beak"):
+                self.assertNotIn(secret, shown, kind)
+
+    def test_small_layouts_stay_on_top_and_lead_back(self):
+        self.window.set_layout(layouts.GRID)
+        self.window.set_layout(layouts.COMPACT)
+        self.assertTrue(self.window.windowFlags() & Qt.WindowStaysOnTopHint)
+        self.assertFalse(self.window.header.isVisibleTo(self.window))
+        self.window.leave_small_layout()
+        self.assertEqual(layouts.GRID, self.window.appearance.layout)
+        self.assertFalse(self.window.windowFlags() & Qt.WindowStaysOnTopHint)
+
+    def test_ticker_opens_and_closes_a_card(self):
+        self.window.show()
+        self.application.processEvents()
+        self.window.set_layout(layouts.TICKER)
+        self.window.hear("I cast fireball")
+        self.assertEqual(layouts.TICKER_HEIGHT, self.window.height())
+        self.window.view.toggle(("spell:fireball",))
+        self.assertEqual(layouts.TICKER_OPEN_HEIGHT, self.window.height())
+        self.window.dismiss_ids(("spell:fireball",))
+        self.assertEqual((None, layouts.TICKER_HEIGHT), (self.window.view.opened, self.window.height()))
 
     def test_pack_text_cannot_bring_in_pictures_or_html(self):
         self.assertEqual("a  b c", self.presenter.safe_markdown('a ![x](/home/me/secret.png) <img src="y">b <b>c</b>'))

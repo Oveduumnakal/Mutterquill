@@ -11,6 +11,7 @@ from mutterquill import engine, views
 from mutterquill.matcher import CATEGORY_ORDER
 
 THEMES = ("dark", "light", "high_contrast", "colorblind")
+LAYOUTS = ("focus", "stacked", "grid", "compact", "ticker")
 FOCUS_RULES = (engine.TAKE_AFTER_DELAY, engine.TAKE_UNLESS_PINNED, engine.FLASH)
 _NUMBERS = {
     "sensitivity": (0.0, 1.0), "focus_delay": (0, 600), "cooldown": (0, 3600), "max_open": (1, 12),
@@ -26,6 +27,7 @@ class Appearance:
     theme: str = "dark"
     text_scale: int = 100
     on_top: bool = False
+    layout: str = "focus"
 
 
 def load(path):
@@ -55,6 +57,8 @@ def load(path):
     if isinstance(saved.get("text_scale"), int) and 80 <= saved["text_scale"] <= 160:
         appearance.text_scale = saved["text_scale"]
     appearance.on_top = saved.get("on_top") is True
+    if saved.get("layout") in LAYOUTS:
+        appearance.layout = saved["layout"]
     return settings, appearance
 
 

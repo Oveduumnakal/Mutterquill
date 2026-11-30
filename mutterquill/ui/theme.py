@@ -63,6 +63,7 @@ QPushButton#tab[flashing="true"] {{ border-color: {accent}; color: {accent}; }}
 QFrame#header {{ border-bottom: 1px solid {border}; }}
 QFrame#card {{ background: {card}; border: 1px solid {border}; border-radius: 12px; }}
 QFrame#card QWidget {{ background: transparent; }}
+QFrame#card[focused="true"] {{ border: 2px solid {accent}; }}
 QFrame#tray {{ background: {panel}; border: 1px solid {border}; border-radius: 12px; }}
 QFrame#tray QWidget {{ background: transparent; }}
 QFrame#suggestion {{ background: {card}; border: 1px solid {border}; border-radius: 10px; }}

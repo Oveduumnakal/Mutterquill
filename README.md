@@ -22,7 +22,8 @@ so the DM can stop looking things up mid-game.
 - Reference cards built from SRD 5.1, with player and DM views
 - Matching, confidence scoring, popups and the suggestion tray
 - Custom cards and shareable packs (no editor screen yet)
-- Main window: focus card with tabs, suggestion tray, search, history, DM and player modes
+- Main window with five layouts (focus + tabs, stacked, grid, compact overlay, bottom ticker), suggestion tray,
+  search, history, DM and player modes
 - Settings: four themes, text size, focus rules, card type filters and an ignore list, saved between runs
 - Speech-to-text with faster-whisper: untested on live audio, and not tried on Windows
 

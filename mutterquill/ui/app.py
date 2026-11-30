@@ -14,7 +14,7 @@ from PySide6.QtWidgets import QApplication
 from mutterquill import library, preferences, views
 from mutterquill.engine import CardEngine
 from mutterquill.matcher import Matcher
-from mutterquill.ui import theme
+from mutterquill.ui import layouts, theme
 from mutterquill.ui.audio import AudioController
 from mutterquill.ui.window import MainWindow
 
@@ -104,7 +104,8 @@ def main():
         window.appearance.on_top = True
         window.apply_appearance()
     screen = app.primaryScreen().availableGeometry()
-    window.resize(min(1200, screen.width() - 20), min(760, screen.height() - 50))
+    if window.appearance.layout not in layouts.SMALL:
+        window.resize(min(1200, screen.width() - 20), min(760, screen.height() - 50))
     window.show()
     if options.demo:
         lines = (ROOT / "tests" / "transcripts" / "session.tsv").read_text(encoding="utf-8").splitlines()
