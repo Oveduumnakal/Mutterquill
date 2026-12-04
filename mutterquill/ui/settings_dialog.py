@@ -40,6 +40,7 @@ class SettingsDialog(QDialog):
     """cards maps id to card, for naming the ignored ones. mute_command is shown for a desktop shortcut."""
 
     setup_requested = Signal()
+    update_requested = Signal()
 
     def __init__(self, settings, appearance, cards, mute_command="", parent=None):
         super().__init__(parent)
@@ -108,6 +109,10 @@ class SettingsDialog(QDialog):
             form.addRow("", label(f"To mute from any window, bind this command in {where}.", "muted"))
 
         form.addRow("Speech", button("Run setup again…", self._run_setup))
+        self.check_updates = QCheckBox("Check for updates when Mutterquill starts")
+        self.check_updates.setChecked(appearance.check_updates)
+        form.addRow("Updates", self.check_updates)
+        form.addRow("", button("Check now", self._check_now))
 
         buttons = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
         buttons.accepted.connect(self.accept)
@@ -119,6 +124,11 @@ class SettingsDialog(QDialog):
         self.reject()
         self.setup_requested.emit()
 
+    def _check_now(self):
+        """Keep the changes made so far, then check."""
+        self.accept()
+        self.update_requested.emit()
+
     def restore_selected(self):
         row = self.ignored.currentRow()
         if row >= 0:
@@ -129,6 +139,7 @@ class SettingsDialog(QDialog):
         self._appearance.theme = self.theme.currentData()
         self._appearance.text_scale = self.text_scale.value()
         self._appearance.on_top = self.on_top.isChecked()
+        self._appearance.check_updates = self.check_updates.isChecked()
         self._settings.focus_rule = self.focus_rule.currentData()
         self._settings.max_open = self.max_open.currentData()
         self._settings.tray_shown = self.tray_shown.currentData()

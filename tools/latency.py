@@ -12,12 +12,13 @@ import subprocess
 import sys
 import tempfile
 import time
+import wave
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from mutterquill.matcher import Matcher  # noqa: E402
-from mutterquill.speech import engine  # noqa: E402
+from mutterquill.speech import engine, setup_checks  # noqa: E402
 
 SENTENCES = [
     ("I cast fireball at the goblins", {"spell:fireball", "monster:goblin"}),
@@ -31,14 +32,23 @@ SENTENCES = [
 ]
 
 
-def synthesize(folder):
-    from faster_whisper.audio import decode_audio
+def read_wav(path):
+    """A mono 16-bit WAV file as float32 samples at the engine's rate."""
+    import numpy
 
+    with wave.open(str(path)) as sound:
+        audio = numpy.frombuffer(sound.readframes(sound.getnframes()), dtype=numpy.int16).astype(numpy.float32)
+        rate = sound.getframerate()
+    steps = numpy.arange(0, len(audio), rate / engine.SAMPLE_RATE)
+    return (numpy.interp(steps, numpy.arange(len(audio)), audio) / 32768).astype(numpy.float32)
+
+
+def synthesize(folder):
     clips = []
     for number, (sentence, expected) in enumerate(SENTENCES):
         path = pathlib.Path(folder) / f"{number}.wav"
         subprocess.run(["espeak-ng", "-v", "en-us", "-s", "150", "-w", str(path), sentence], check=True)
-        clips.append((decode_audio(str(path), sampling_rate=engine.SAMPLE_RATE), expected))
+        clips.append((read_wav(path), expected))
     return clips
 
 
@@ -52,13 +62,14 @@ def main():
         clips = synthesize(folder)
     hardware = engine.detect_hardware()
     audio = sum(len(clip) for clip, _ in clips) / engine.SAMPLE_RATE
-    print(f"{len(clips)} clips, {audio:.1f} s of audio, {hardware.device}, {hardware.threads} threads")
+    device = hardware.graphics or "processor"
+    print(f"{len(clips)} clips, {audio:.1f} s of audio, {device}, {hardware.threads} threads")
     print(f"{'model':10} {'load s':>7} {'mean s':>7} {'worst s':>8} {'cards':>7}")
     for name in options.models:
+        if options.download and not setup_checks.SpeechSetup(ROOT / "models").is_downloaded(name):
+            setup_checks.download_model(ROOT / "models", name)
         start = time.perf_counter()
-        speech = engine.FasterWhisperEngine(
-            ROOT / "models", dataclasses.replace(hardware, model=name), options.download
-        )
+        speech = engine.create(ROOT / "models", dataclasses.replace(hardware, model=name))
         loaded = time.perf_counter() - start
         times, found, total = [], 0, 0
         for clip, expected in clips:

@@ -6,7 +6,7 @@ Priority is personal cards first, then packs in the user's order, then the SRD.
 import json
 import pathlib
 
-from mutterquill import packs, views
+from mutterquill import files, packs, views
 from mutterquill.custom import from_markdown, to_engine_card, to_markdown
 from mutterquill.matcher import Matcher
 
@@ -55,14 +55,18 @@ def combine(srd_cards, layers, mode):
 
 
 def load_cards(folder):
-    """Personal cards saved as Markdown files."""
-    return [from_markdown(path.read_text(encoding="utf-8")) for path in sorted(pathlib.Path(folder).glob("*.md"))]
+    """Personal cards saved as Markdown files. A damaged file is skipped, so it cannot stop the app."""
+    found = []
+    for path in sorted(pathlib.Path(folder).glob("*.md")):
+        try:
+            found.append(from_markdown(path.read_text(encoding="utf-8")))
+        except (OSError, ValueError, TypeError, RecursionError):
+            continue
+    return found
 
 
 def save_card(folder, card):
-    folder = pathlib.Path(folder)
-    folder.mkdir(parents=True, exist_ok=True)
-    (folder / f"{card.uid}.md").write_text(to_markdown(card), encoding="utf-8")
+    files.write_text(pathlib.Path(folder) / f"{card.uid}.md", to_markdown(card))
 
 
 def load_pack_list(user_data):
@@ -92,7 +96,10 @@ def load_layers(user_data):
     for name in order:
         if name in listing["disabled"]:
             continue
-        pack = packs.load_installed(user_data / "packs", name)[0]
+        try:
+            pack = packs.load_installed(user_data / "packs", name)[0]
+        except (packs.PackError, OSError):
+            continue
         layers.append((name, list(pack.cards.values())))
         unlocked.update(
             entry if ":" in entry else f"magic_item:{name}/{entry}" for entry in pack.manifest.identified

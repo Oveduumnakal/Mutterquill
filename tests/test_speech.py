@@ -1,5 +1,6 @@
 """Chunking, queue order and the hand-off to the card engine, with made-up audio and a fake engine."""
 
+import pathlib
 import unittest
 
 try:
@@ -39,10 +40,42 @@ class SpeechTest(unittest.TestCase):
         audio = numpy.concatenate([self.silence(1), self.tone(0.05), self.silence(1)])
         self.assertEqual([], self.chunks(audio))
 
+    def speech(self, seconds):
+        """Syllables with the short gaps real speech has."""
+        syllable = numpy.concatenate([self.tone(0.25), self.silence(0.1)])
+        return numpy.tile(syllable, int(seconds / 0.35) + 1)[:int(seconds * self.engine.SAMPLE_RATE)]
+
     def test_long_speech_is_cut(self):
-        found = self.chunks(numpy.concatenate([self.tone(20), self.silence(1)]))
+        found = self.chunks(numpy.concatenate([self.speech(20), self.silence(1)]))
         self.assertEqual(3, len(found))
         self.assertLessEqual(max(len(chunk) for chunk in found), 8 * self.engine.SAMPLE_RATE)
+
+    def test_steady_sound_becomes_the_floor_and_speech_over_it_is_still_heard(self):
+        music = self.tone(30, level=0.05)
+        found = self.chunks(numpy.concatenate([self.silence(1), music]))
+        self.assertEqual(1, len(found))
+        self.assertLess(len(found[0]) / self.engine.SAMPLE_RATE, 5)
+        talk = numpy.concatenate([music[:16000 * 5], music[:16000 * 2] + self.speech(2), music[:16000 * 2]])
+        self.assertEqual(1, len(self.chunks(talk)))
+
+    def test_a_new_model_is_loaded_when_the_choice_changes(self):
+        loaded = []
+        wanted = ["tiny.en"]
+
+        class Fake:
+            def __init__(self, model):
+                loaded.append(model)
+                self.model = model
+
+            def transcribe(self, samples):
+                return [self.model]
+
+        switch = self.pipeline.ModelSwitch(Fake, lambda: wanted[0])
+        self.assertEqual(["tiny.en"], switch.transcribe(None))
+        wanted[0] = "base.en"
+        self.assertEqual(["base.en"], switch.transcribe(None))
+        switch.transcribe(None)
+        self.assertEqual(["tiny.en", "base.en"], loaded)
 
     def test_microphone_goes_first_and_stale_chunks_are_dropped(self):
         now = [0.0]
@@ -83,9 +116,38 @@ class SpeechTest(unittest.TestCase):
             find_loopback("speaker", [device("speaker", False)])
 
     def test_hardware_choice(self):
-        self.assertEqual("cuda", self.engine.choose_hardware(1, 8).device)
-        self.assertEqual(("base.en", "cpu"), (self.engine.choose_hardware(0, 8).model, "cpu"))
-        self.assertEqual("tiny.en", self.engine.choose_hardware(0, 4).model)
+        from mutterquill.speech.whispercpp import Graphics
+
+        choose = self.engine.choose_hardware
+        card, built_in = Graphics("Radeon RX 7600", False), Graphics("AMD Custom GPU 0405", True)
+        self.assertEqual(("small.en", "gpu", "Radeon RX 7600"), self._picked(choose([built_in, card], 8)))
+        self.assertEqual(("base.en", "gpu", "AMD Custom GPU 0405"), self._picked(choose([built_in], 8)))
+        self.assertEqual(("base.en", "cpu", ""), self._picked(choose([], 8)))
+        self.assertEqual(("tiny.en", "cpu", ""), self._picked(choose([], 4)))
+
+    @staticmethod
+    def _picked(hardware):
+        return hardware.model, hardware.device, hardware.graphics
+
+    def test_model_download_is_checked(self):
+        import hashlib
+        import io
+        import tempfile
+        from unittest import mock
+
+        from mutterquill.speech import setup_checks
+
+        body = b"model bytes"
+        listing = {"tiny.en": (len(body), hashlib.sha256(body).hexdigest())}
+        with tempfile.TemporaryDirectory() as folder, mock.patch.dict(setup_checks.MODELS, listing, clear=True):
+            folder = pathlib.Path(folder)
+            for wrong in (body[:-1], body + b"!", b"model bytez"):
+                with self.assertRaises(OSError):
+                    setup_checks.download_model(folder, "tiny.en", lambda url, data=wrong: io.BytesIO(data))
+                self.assertEqual([], list(folder.iterdir()))
+            setup_checks.download_model(folder, "tiny.en", lambda url: io.BytesIO(body))
+            self.assertEqual(body, (folder / "ggml-tiny.en.bin").read_bytes())
+            self.assertTrue(setup_checks.SpeechSetup(folder).is_downloaded("tiny.en"))
 
 
 if __name__ == "__main__":

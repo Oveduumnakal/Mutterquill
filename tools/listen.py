@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT))
 
 from mutterquill.engine import CardEngine  # noqa: E402
 from mutterquill.matcher import Matcher  # noqa: E402
-from mutterquill.speech import capture, engine, pipeline  # noqa: E402
+from mutterquill.speech import capture, engine, pipeline, setup_checks  # noqa: E402
 
 
 def main():
@@ -34,8 +34,11 @@ def main():
     hardware = engine.detect_hardware()
     if options.model:
         hardware = dataclasses.replace(hardware, model=options.model)
-    print(f"Loading {hardware.model} on {hardware.device}...")
-    speech = engine.FasterWhisperEngine(ROOT / "models", hardware, options.download)
+    if options.download and not setup_checks.SpeechSetup(ROOT / "models").is_downloaded(hardware.model):
+        print(f"Downloading {hardware.model}...")
+        setup_checks.download_model(ROOT / "models", hardware.model)
+    print(f"Loading {hardware.model} on {hardware.graphics or 'the processor'}...")
+    speech = engine.create(ROOT / "models", hardware)
 
     queue = pipeline.ChunkQueue()
     wanted = [(pipeline.MICROPHONE, options.no_mic), (pipeline.COMPUTER, options.no_computer)]

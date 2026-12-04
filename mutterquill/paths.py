@@ -17,7 +17,9 @@ def _home():
     if appimage:
         return pathlib.Path(appimage).resolve().parent
     if getattr(sys, "frozen", False):
-        return pathlib.Path(sys.executable).resolve().parent
+        folder = pathlib.Path(sys.executable).resolve().parent
+        # The Windows folder keeps the program apart from models and user data, so updates replace only the program.
+        return folder.parent if folder.name == "program" else folder
     return _resources()
 
 

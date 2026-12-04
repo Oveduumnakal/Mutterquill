@@ -81,6 +81,8 @@ class CardWidget(QFrame):
         tag.setProperty("badge", model["category"] if model["category"] in BADGE_KINDS else "other")
         column.addWidget(tag, alignment=Qt.AlignLeft)
         column.addWidget(label(model["name"], "title"))
+        if model.get("party"):
+            column.addWidget(label(model["party"], "heading"))
         if model["subtitle"]:
             column.addWidget(label(model["subtitle"], "muted"))
         if picture:
@@ -156,6 +158,8 @@ class CompactCard(QFrame):
         tag.setProperty("badge", model["category"] if model["category"] in BADGE_KINDS else "other")
         column.addWidget(tag, alignment=Qt.AlignLeft)
         column.addWidget(label(model["name"], "big"))
+        if model.get("party"):
+            column.addWidget(label(model["party"], "muted"))
         facts, text = compact_content(model)
         if facts:
             column.addWidget(_facts(facts, "factValue", 2))

@@ -31,4 +31,4 @@ jobs:
         shell: bash
         run: |
           python -X faulthandler -m unittest -v 2>&1 | tee test.log
-          if grep -E "skipped|shared QObject|pure virtual" test.log; then exit 1; fi
+          if grep -E "\.\.\. skipped|OK \(.*skipped=|shared QObject|pure virtual" test.log; then exit 1; fi

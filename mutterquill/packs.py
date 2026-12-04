@@ -54,7 +54,9 @@ class Manifest:
         text_fields = (self.id, self.version, self.name, self.author, self.type)
         if not all(isinstance(value, str) for value in text_fields) or not isinstance(self.identified, list):
             raise PackError("manifest values have the wrong type")
-        if not SAFE_ID.match(self.id) or self.id == "personal":
+        if not all(isinstance(value, str) for value in self.identified):
+            raise PackError("manifest 'identified' must hold text only")
+        if not SAFE_ID.match(self.id) or self.id in ("personal", "party"):
             raise PackError(f"pack id must be lowercase letters, digits and hyphens: {self.id!r}")
         if not _VERSION.match(self.version):
             raise PackError(f"version must look like 1 or 1.2.0: {self.version!r}")
@@ -97,7 +99,10 @@ def read_pack(path):
             if len(entries) > MAX_ENTRIES or sum(entry.file_size for entry in entries) > MAX_PACK_BYTES:
                 raise PackError("the pack is too large")
             return _read_entries(archive, entries)
-    except (zipfile.BadZipFile, UnicodeDecodeError, json.JSONDecodeError, CardError, TypeError) as error:
+    except (
+        zipfile.BadZipFile, zipfile.LargeZipFile, UnicodeDecodeError, json.JSONDecodeError, CardError, TypeError,
+        RuntimeError, EOFError,
+    ) as error:
         raise PackError(f"not a usable pack: {error}") from error
 
 
@@ -109,6 +114,8 @@ def _read_entries(archive, entries):
         card = _CARD_NAME.match(entry.filename)
         picture = _MEDIA_NAME.match(entry.filename)
         limit = MAX_MEDIA_BYTES if picture else MAX_CARD_BYTES
+        if entry.filename == "character.json":
+            raise PackError("this is a character file: import it from the Party screen")
         if not (card or picture or entry.filename == "manifest.json"):
             raise PackError(f"unexpected file in pack: {entry.filename!r}")
         if entry.file_size > limit:

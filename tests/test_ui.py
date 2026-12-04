@@ -13,9 +13,10 @@ from mutterquill import preferences
 try:
     from PySide6.QtCore import Qt
     from PySide6.QtTest import QTest
-    from PySide6.QtWidgets import QLabel, QPushButton
+    from PySide6.QtWidgets import QDialog, QLabel, QPushButton
 
     from mutterquill.ui import layouts, theme
+    from mutterquill.ui.updater import Updater
     from tests.qt_support import destroy_widgets
 except ImportError:
     QLabel = None
@@ -131,6 +132,82 @@ class WindowTest(unittest.TestCase):
             for front, back in pairs:
                 high, low = sorted((luminance(palette[front]), luminance(palette[back])), reverse=True)
                 self.assertGreaterEqual((high + 0.05) / (low + 0.05), 4.5, (name, front, back))
+
+    def test_the_window_fits_a_deck_screen_at_every_text_size(self):
+        self.window.show()
+        for scale in (80, 100, 110, 111, 130, 160):
+            self.window.appearance.text_scale = scale
+            self.window.apply_appearance()
+            self.application.processEvents()
+            self.assertLessEqual(self.window.minimumSizeHint().width(), 1280, scale)
+        self.window.appearance.text_scale = 100
+        self.window.apply_appearance()
+
+    def pretend_updater(self, **parts):
+        values = {"configured": lambda: True, "can_install": lambda home: True, "check": lambda: None,
+                  "download": lambda update, folder: "file", "install": lambda file, home: "Ready. Restart."}
+        values.update(parts)
+        updater = Updater(**values)
+        self.window.connect_updater(updater)
+        said = []
+        updater.status.connect(said.append)
+        return updater, said
+
+    def wait(self, updater):
+        for _ in range(300):
+            QTest.qWait(10)
+            if not updater.busy:
+                return
+
+    def test_an_update_is_offered_then_installed(self):
+        found = type("Found", (), {"version": "9.0"})()
+        updater, said = self.pretend_updater(check=lambda: found)
+        updater.look()
+        self.wait(updater)
+        self.assertEqual("Update to 9.0", self.window.update_button.text())
+        updater.fetch(found)
+        self.wait(updater)
+        self.assertEqual(("Ready. Restart.", True), (said[-1], self.window.update_button.isHidden()))
+        self.assertEqual("Checking for updates…", said[0])
+
+    def test_update_failures_are_shown_and_an_unset_up_copy_checks_nothing(self):
+        def fail():
+            raise OSError("no internet")
+
+        updater, said = self.pretend_updater(check=fail)
+        updater.look()
+        self.wait(updater)
+        self.assertEqual("no internet", said[-1])
+        updater, said = self.pretend_updater(configured=lambda: False, check=fail)
+        updater.look(quiet=True)
+        updater.look()
+        self.assertEqual(["Updates are not set up for this version yet."], said)
+
+    def test_the_startup_check_stays_quiet_when_offline_and_a_busy_updater_says_so(self):
+        def fail():
+            raise OSError("no internet")
+
+        updater, said = self.pretend_updater(check=fail)
+        updater.look(quiet=True)
+        self.wait(updater)
+        self.assertEqual([], said)
+        updater, said = self.pretend_updater(check=lambda: QTest.qWait(200))
+        updater.look()
+        updater.look()
+        self.assertEqual("An update is already being checked or downloaded.", said[-1])
+        self.wait(updater)
+        self.window._update = None
+        self.window._offer_update()
+
+    def test_check_now_keeps_the_changes_made_in_settings(self):
+        dialog = self.window.settings_dialog()
+        dialog.check_updates.setChecked(False)
+        dialog.theme.setCurrentIndex(dialog.theme.findData("light"))
+        self.window.updater = self.pretend_updater()[0]
+        dialog._check_now()
+        self.assertEqual(QDialog.Accepted, dialog.result())
+        self.window.apply_settings(dialog)
+        self.assertEqual(("light", False), (self.window.appearance.theme, self.window.appearance.check_updates))
 
     def test_text_size_scales_every_font(self):
         self.assertIn("font-size: 28px", theme.style_sheet(text_scale=200))

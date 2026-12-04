@@ -12,9 +12,9 @@ from PySide6.QtGui import QIcon
 from PySide6.QtNetwork import QLocalServer, QLocalSocket
 from PySide6.QtWidgets import QApplication
 
-from mutterquill import library, paths, preferences, views
+from mutterquill import paths, preferences, views
+from mutterquill.assemble import assemble
 from mutterquill.engine import CardEngine
-from mutterquill.matcher import Matcher
 from mutterquill.ui import layouts, theme
 from mutterquill.ui.audio import AudioController
 from mutterquill.ui.window import MainWindow
@@ -26,13 +26,14 @@ CONTROL_NAME = "mutterquill-control"
 def build_window(user_data, mode=None, audio=None, type_box=False, clock=None):
     """mode None keeps the saved mode."""
     data = json.loads(paths.CARDS.read_text(encoding="utf-8"))
-    layers, unlocked = library.load_layers(user_data)
     path = pathlib.Path(user_data) / "settings.json"
     settings, appearance = preferences.load(path)
     settings.mode = mode or settings.mode
-    settings.identified |= unlocked
-    cards = library.combine(data["cards"], layers, settings.mode)
-    table = CardEngine(cards, Matcher.from_data(data, cards), settings)
+    layers, cards, matcher, found = assemble(data, user_data, settings.mode)
+    settings.party = found.ids
+    own_identified = set(settings.identified)
+    settings.identified |= found.identified
+    table = CardEngine(cards, matcher, settings)
     extra = {"clock": clock} if clock else {}
     if getattr(sys, "frozen", False):
         mute_command = f'"{os.environ.get("APPIMAGE") or sys.executable}" --toggle-mute'
@@ -40,7 +41,8 @@ def build_window(user_data, mode=None, audio=None, type_box=False, clock=None):
         mute_command = f'"{sys.executable}" "{ROOT / "tools" / "toggle_mute.py"}"'
     return MainWindow(
         data, table, layers, audio, type_box, appearance=appearance, preferences_path=path,
-        mute_command=mute_command, from_packs=unlocked, user_data=pathlib.Path(user_data), **extra,
+        mute_command=mute_command, own_identified=own_identified, user_data=pathlib.Path(user_data),
+        holders=found.holders, **extra,
     )
 
 
@@ -101,10 +103,9 @@ def listen_for_commands(window, name=CONTROL_NAME):
 def check_bundle():
     """Load the parts a packaged build can easily leave out. Returns a description of what is wrong, or ""."""
     try:
-        import ctranslate2  # noqa: F401
-        from faster_whisper.vad import get_vad_model
+        from mutterquill.speech import whispercpp
 
-        get_vad_model()
+        whispercpp.library()
         found = importlib.util.find_spec("soundcard")
         header = "mediafoundation.py.h" if sys.platform == "win32" else "pulseaudio.py.h"
         if found is None or not (pathlib.Path(found.submodule_search_locations[0]) / header).is_file():
@@ -117,28 +118,40 @@ def check_bundle():
     return ""
 
 
-def check_speech():
-    """If a model is already next to the app, load it and run it once, proving the bundled engine works."""
+def check_speech(download=False):
+    """If a model is already next to the app, load it and run it once, proving the bundled engine works.
+
+    With download, fetch the smallest model first, proving a packaged copy can reach the download server.
+    Returns (problem, note); the note names the graphics device in use, or says the processor is used.
+    """
+    from mutterquill.speech import engine
     from mutterquill.speech.setup_checks import SIZES_MB, SpeechSetup
 
     setup = SpeechSetup(paths.MODELS)
+    hardware = engine.detect_hardware()
+    device = f"graphics: {hardware.graphics}" if hardware.graphics else "graphics: none, using the processor"
+    if download:
+        try:
+            setup.download("tiny.en")
+        except Exception as error:  # noqa: BLE001 - reported in the smoke test log
+            return f"model download failed: {type(error).__name__}: {error}", device
     for model in SIZES_MB:
         if setup.is_downloaded(model):
             try:
-                return "", f"{model} ran in {setup.benchmark(model):.2f} s"
+                return "", f"{device}\n{model} ran in {setup.benchmark(model):.2f} s"
             except Exception as error:  # noqa: BLE001 - reported in the smoke test log
-                return f"{type(error).__name__}: {error}", ""
-    return "", "no speech model present, engine not run"
+                return f"{type(error).__name__}: {error}", device
+    return "", f"{device}\nno speech model present, engine not run"
 
 
-def smoke_test(app, window):
+def smoke_test(app, window, download=False):
     """Used on a fresh build: show a card, load the bundled speech parts, write the result and exit."""
     window.preferences_path = None
     window.hear("I cast fireball")
     problem = check_bundle() or ("" if window.engine.open else "no card appeared")
     note = ""
     if not problem:
-        problem, note = check_speech()
+        problem, note = check_speech(download)
     (paths.HOME / "smoke-test.log").write_text(f"{problem or 'ok'}\n{note}\n", encoding="utf-8")
     app.exit(1 if problem else 0)
 
@@ -152,6 +165,7 @@ def main():
     parser.add_argument("--on-top", action="store_true", help="keep the window above other windows")
     parser.add_argument("--toggle-mute", action="store_true", help="mute or unmute the running copy, then exit")
     parser.add_argument("--smoke-test", action="store_true", help="open the window, close it and exit (for builds)")
+    parser.add_argument("--smoke-download", action="store_true", help="with --smoke-test, also download a model")
     options = parser.parse_args()
 
     app = application(sys.argv)
@@ -169,9 +183,12 @@ def main():
         window.resize(min(1200, screen.width() - 20), min(760, screen.height() - 50))
     window.show()
     if options.smoke_test:
-        QTimer.singleShot(0, lambda: smoke_test(app, window))
-    elif not window.appearance.setup_done:
-        QTimer.singleShot(0, window.run_setup)
+        QTimer.singleShot(0, lambda: smoke_test(app, window, options.smoke_download))
+    else:
+        if not window.appearance.setup_done:
+            QTimer.singleShot(0, window.run_setup)
+        elif window.appearance.check_updates:
+            QTimer.singleShot(1500, lambda: window.updater.look(quiet=True))
     if options.demo:
         lines = (ROOT / "tests" / "transcripts" / "session.tsv").read_text(encoding="utf-8").splitlines()
         said = [line.partition("\t")[2] for line in lines if line and not line.startswith("#")]
