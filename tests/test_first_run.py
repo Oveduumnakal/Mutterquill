@@ -35,7 +35,7 @@ class FakeSetup:
         self.downloaded, self.monitors = set(), []
 
     def hardware(self):
-        return Hardware("base.en", "cpu", "int8", 4)
+        return Hardware("base.en", "cpu", 4)
 
     def is_downloaded(self, model):
         return model in self.downloaded

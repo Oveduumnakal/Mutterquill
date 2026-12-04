@@ -14,7 +14,7 @@ from packaging.requirements import Requirement
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SAVED = ROOT / "packaging" / "licenses"
-NOT_BUNDLED = {"av", "pyinstaller"}
+NOT_BUNDLED = {"pyinstaller"}
 LICENSE_FILE = re.compile(r"(?i)(licen[sc]e|copying|notice)[^/\\]*$")
 INTRODUCTION = """THIRD PARTY NOTICES
 
@@ -25,10 +25,10 @@ each under its own license.
 Qt and PySide6 are used under the GNU GPL version 3, which they offer alongside the LGPL. Qt source code is
 available from https://download.qt.io/official_releases/ and PySide source from https://code.qt.io/.
 
-PyAV and FFmpeg are NOT included in these builds.
+The Whisper speech models are not included. They are downloaded by the user (MIT license, OpenAI; converted to
+whisper.cpp's format by the ggml authors).
 
-The Whisper speech models are not included. They are downloaded by the user (MIT license, OpenAI; converted by
-SYSTRAN).
+The graphics driver and its Vulkan loader are not included; the computer's own are used.
 
 The build tools also copy system libraries (for example the C and C++ runtimes, OpenSSL and ICU) into the build.
 Those keep their own licenses and are not reproduced here.
@@ -102,8 +102,7 @@ def build():
             raise SystemExit(f"no license text for {name}: add packaging/licenses/{name}.txt")
         parts.append(section(title, "\n\n".join(f"--- {file} ---\n{text}" for file, text in texts)))
     parts.append(section("Python (PSF license)", python_license()))
-    parts.append(section("Silero voice activity model, bundled with faster-whisper (MIT)",
-                         (SAVED / "silero-vad.txt").read_text(encoding="utf-8")))
+    parts.append(section("whisper.cpp and ggml (MIT)", (SAVED / "whisper.cpp.txt").read_text(encoding="utf-8")))
     for font in ("spectral", "inter"):
         text = (ROOT / "assets" / "fonts" / f"OFL-{font}.txt").read_text(encoding="utf-8")
         parts.append(section(f"{font.title()} font (SIL Open Font License)", text))

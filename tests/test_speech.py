@@ -1,5 +1,6 @@
 """Chunking, queue order and the hand-off to the card engine, with made-up audio and a fake engine."""
 
+import pathlib
 import unittest
 
 try:
@@ -115,9 +116,38 @@ class SpeechTest(unittest.TestCase):
             find_loopback("speaker", [device("speaker", False)])
 
     def test_hardware_choice(self):
-        self.assertEqual("cuda", self.engine.choose_hardware(1, 8).device)
-        self.assertEqual(("base.en", "cpu"), (self.engine.choose_hardware(0, 8).model, "cpu"))
-        self.assertEqual("tiny.en", self.engine.choose_hardware(0, 4).model)
+        from mutterquill.speech.whispercpp import Graphics
+
+        choose = self.engine.choose_hardware
+        card, built_in = Graphics("Radeon RX 7600", False), Graphics("AMD Custom GPU 0405", True)
+        self.assertEqual(("small.en", "gpu", "Radeon RX 7600"), self._picked(choose([built_in, card], 8)))
+        self.assertEqual(("base.en", "gpu", "AMD Custom GPU 0405"), self._picked(choose([built_in], 8)))
+        self.assertEqual(("base.en", "cpu", ""), self._picked(choose([], 8)))
+        self.assertEqual(("tiny.en", "cpu", ""), self._picked(choose([], 4)))
+
+    @staticmethod
+    def _picked(hardware):
+        return hardware.model, hardware.device, hardware.graphics
+
+    def test_model_download_is_checked(self):
+        import hashlib
+        import io
+        import tempfile
+        from unittest import mock
+
+        from mutterquill.speech import setup_checks
+
+        body = b"model bytes"
+        listing = {"tiny.en": (len(body), hashlib.sha256(body).hexdigest())}
+        with tempfile.TemporaryDirectory() as folder, mock.patch.dict(setup_checks.MODELS, listing, clear=True):
+            folder = pathlib.Path(folder)
+            for wrong in (body[:-1], body + b"!", b"model bytez"):
+                with self.assertRaises(OSError):
+                    setup_checks.download_model(folder, "tiny.en", lambda url, data=wrong: io.BytesIO(data))
+                self.assertEqual([], list(folder.iterdir()))
+            setup_checks.download_model(folder, "tiny.en", lambda url: io.BytesIO(body))
+            self.assertEqual(body, (folder / "ggml-tiny.en.bin").read_bytes())
+            self.assertTrue(setup_checks.SpeechSetup(folder).is_downloaded("tiny.en"))
 
 
 if __name__ == "__main__":

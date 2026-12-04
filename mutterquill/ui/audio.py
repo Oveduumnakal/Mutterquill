@@ -60,15 +60,18 @@ class AudioController(QObject):
 
     def _work(self, queue):
         try:
-            from mutterquill.speech import engine
+            from mutterquill.speech import engine, setup_checks
 
             hardware = engine.detect_hardware()
 
             def load(model):
-                self.status.emit("Loading the speech model…")
                 chosen = dataclasses.replace(hardware, model=model) if model else hardware
-                made = engine.FasterWhisperEngine(self._models_dir, chosen, download=self._download)
-                self.status.emit("Listening.")
+                if self._download and not setup_checks.SpeechSetup(self._models_dir).is_downloaded(chosen.model):
+                    self.status.emit(f"Downloading the {chosen.model} speech model…")
+                    setup_checks.download_model(self._models_dir, chosen.model)
+                self.status.emit("Loading the speech model…")
+                made = engine.create(self._models_dir, chosen)
+                self.status.emit("Listening on the graphics chip." if chosen.device == "gpu" else "Listening.")
                 return made
 
             speech = pipeline.ModelSwitch(load, lambda: self.model)

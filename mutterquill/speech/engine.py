@@ -1,6 +1,6 @@
-"""The speech engine interface and its faster-whisper implementation.
+"""The speech engine interface, and the choice of model and device for this computer.
 
-Another engine (sherpa-onnx, whisper.cpp) only has to provide transcribe().
+The engine is whisper.cpp (mutterquill/speech/whispercpp.py). Another engine only has to provide transcribe().
 """
 
 import os
@@ -27,61 +27,35 @@ class SpeechEngine(Protocol):
 
 @dataclass(frozen=True)
 class Hardware:
-    """The model and device to use on this machine."""
+    """The model and device to use on this machine. graphics names the graphics device, or "" for the processor."""
 
     model: str
     device: str
-    compute_type: str
     threads: int
+    graphics: str = ""
 
 
-def choose_hardware(cuda_devices, logical_cpus):
-    """CUDA on an NVIDIA GPU, otherwise the CPU. Model names are drafts until measured on real speech."""
+def choose_hardware(graphics, logical_cpus):
+    """A separate graphics card runs small.en; graphics built into the processor run base.en, as does a processor
+    with 8 or more threads. Smaller processors get tiny.en. Measured on a Steam Deck; drafts elsewhere.
+
+    graphics is a list of whispercpp.Graphics.
+    """
     threads = max(1, logical_cpus // 2)
-    if cuda_devices:
-        return Hardware("small.en", "cuda", "float16", threads)
-    return Hardware("base.en" if logical_cpus >= 8 else "tiny.en", "cpu", "int8", threads)
+    if graphics:
+        best = next((device for device in graphics if not device.integrated), graphics[0])
+        return Hardware("base.en" if best.integrated else "small.en", "gpu", threads, best.name)
+    return Hardware("base.en" if logical_cpus >= 8 else "tiny.en", "cpu", threads)
 
 
 def detect_hardware():
-    import ctranslate2
+    from mutterquill.speech import whispercpp
 
-    return choose_hardware(ctranslate2.get_cuda_device_count(), os.cpu_count() or 2)
+    return choose_hardware(whispercpp.graphics(), os.cpu_count() or 2)
 
 
-class FasterWhisperEngine:
-    """faster-whisper running locally.
+def create(models_dir, hardware):
+    """The engine for this hardware. Raises FileNotFoundError when the model is not downloaded."""
+    from mutterquill.speech import whispercpp
 
-    The network is used only when download is true (the first-run model download); otherwise the model must
-    already be in models_dir.
-    """
-
-    def __init__(self, models_dir, hardware=None, download=False):
-        os.environ.setdefault("HF_HUB_DISABLE_TELEMETRY", "1")
-        from faster_whisper import WhisperModel
-
-        self.hardware = hardware or detect_hardware()
-        self._model = WhisperModel(
-            self.hardware.model,
-            device=self.hardware.device,
-            compute_type=self.hardware.compute_type,
-            cpu_threads=self.hardware.threads,
-            download_root=str(models_dir),
-            local_files_only=not download,
-        )
-
-    def time_once(self, samples):
-        """Run the model over audio without skipping silence, for a speed check. The result is discarded."""
-        segments, _ = self._model.transcribe(samples, language="en", beam_size=1, condition_on_previous_text=False)
-        list(segments)
-
-    def transcribe(self, samples):
-        segments, _ = self._model.transcribe(
-            samples,
-            language="en",
-            beam_size=1,
-            word_timestamps=True,
-            condition_on_previous_text=False,
-            vad_filter=True,
-        )
-        return [Word(word.word.strip(), word.probability) for segment in segments for word in segment.words or []]
+    return whispercpp.WhisperCppEngine(models_dir, hardware.model, hardware.threads, hardware.device == "gpu")

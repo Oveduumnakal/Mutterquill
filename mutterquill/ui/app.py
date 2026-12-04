@@ -103,10 +103,9 @@ def listen_for_commands(window, name=CONTROL_NAME):
 def check_bundle():
     """Load the parts a packaged build can easily leave out. Returns a description of what is wrong, or ""."""
     try:
-        import ctranslate2  # noqa: F401
-        from faster_whisper.vad import get_vad_model
+        from mutterquill.speech import whispercpp
 
-        get_vad_model()
+        whispercpp.library()
         found = importlib.util.find_spec("soundcard")
         header = "mediafoundation.py.h" if sys.platform == "win32" else "pulseaudio.py.h"
         if found is None or not (pathlib.Path(found.submodule_search_locations[0]) / header).is_file():
@@ -119,88 +118,30 @@ def check_bundle():
     return ""
 
 
-def _transcribe_noise(model):
-    """The same call the app makes on real speech, including silence detection and word timing."""
-    import dataclasses
-
-    import numpy
-
-    from mutterquill.speech import engine
-
-    speech = engine.FasterWhisperEngine(paths.MODELS, dataclasses.replace(engine.detect_hardware(), model=model))
-    rng = numpy.random.default_rng(1)
-    speech.transcribe(rng.normal(0, 0.1, engine.SAMPLE_RATE * 3).astype(numpy.float32))
-
-
 def check_speech(download=False):
     """If a model is already next to the app, load it and run it once, proving the bundled engine works.
 
     With download, fetch the smallest model first, proving a packaged copy can reach the download server.
+    Returns (problem, note); the note names the graphics device in use, or says the processor is used.
     """
+    from mutterquill.speech import engine
     from mutterquill.speech.setup_checks import SIZES_MB, SpeechSetup
 
     setup = SpeechSetup(paths.MODELS)
+    hardware = engine.detect_hardware()
+    device = f"graphics: {hardware.graphics}" if hardware.graphics else "graphics: none, using the processor"
     if download:
         try:
             setup.download("tiny.en")
         except Exception as error:  # noqa: BLE001 - reported in the smoke test log
-            return f"model download failed: {type(error).__name__}: {error}", ""
+            return f"model download failed: {type(error).__name__}: {error}", device
     for model in SIZES_MB:
         if setup.is_downloaded(model):
             try:
-                _transcribe_noise(model)
-                return "", f"{model} ran in {setup.benchmark(model):.2f} s"
+                return "", f"{device}\n{model} ran in {setup.benchmark(model):.2f} s"
             except Exception as error:  # noqa: BLE001 - reported in the smoke test log
-                return f"{type(error).__name__}: {error}", ""
-    return "", "no speech model present, engine not run"
-
-
-def spike_whispercpp():
-    """Packaging test only (spike branch): run the bundled whisper.cpp over a folder of clips, GPU then CPU.
-
-    MUTTERQUILL_SPIKE_CLIPS names the folder, MUTTERQUILL_SPIKE_OUT the results prefix, MUTTERQUILL_SPIKE_MODELS the
-    models (default base.en). Writes one JSON file per model and device in the replay scorer's format.
-    """
-    import glob
-    import json
-    import time
-    import wave
-
-    import numpy
-
-    from mutterquill.speech import whispercpp
-
-    folder = os.environ["MUTTERQUILL_SPIKE_CLIPS"]
-    clips = {}
-    for path in sorted(glob.glob(f"{folder}/*.wav")):
-        with wave.open(path) as sound:
-            raw = numpy.frombuffer(sound.readframes(sound.getnframes()), dtype=numpy.int16)
-            rate = sound.getframerate()
-        audio = raw.astype(numpy.float32) / 32768
-        if rate != whispercpp.SAMPLE_RATE:
-            steps = numpy.arange(0, len(audio), rate / whispercpp.SAMPLE_RATE)
-            audio = numpy.interp(steps, numpy.arange(len(audio)), audio).astype(numpy.float32)
-        clips[pathlib.Path(path).stem] = audio
-    notes = [f"graphics: {whispercpp.graphics() or 'none'}"]
-    for model in os.environ.get("MUTTERQUILL_SPIKE_MODELS", "base.en").split():
-        for use_gpu in (1, 0):
-            start = time.perf_counter()
-            speech = whispercpp.WhisperCppEngine(paths.MODELS, model, 4, use_gpu)
-            loaded = time.perf_counter() - start
-            speech.transcribe(next(iter(clips.values())))
-            out, seconds = {}, 0.0
-            for name, audio in clips.items():
-                start = time.perf_counter()
-                words = speech.transcribe(audio)
-                seconds += time.perf_counter() - start
-                out[name] = [[word.text, word.probability] for word in words]
-            speech.close()
-            device = "gpu" if use_gpu else "cpu"
-            label = f"packaged {device}-{model}"
-            with open(f"{os.environ['MUTTERQUILL_SPIKE_OUT']}-{device}-{model}.json", "w", encoding="utf-8") as handle:
-                json.dump({"name": label, "seconds_per_clip": seconds / len(clips), "clips": out}, handle)
-            notes.append(f"{label}: load {loaded:.2f} s, {seconds / len(clips):.3f} s/clip")
-    return "; ".join(notes)
+                return f"{type(error).__name__}: {error}", device
+    return "", f"{device}\nno speech model present, engine not run"
 
 
 def smoke_test(app, window, download=False):
@@ -211,11 +152,6 @@ def smoke_test(app, window, download=False):
     note = ""
     if not problem:
         problem, note = check_speech(download)
-    if not problem and os.environ.get("MUTTERQUILL_SPIKE_CLIPS"):
-        try:
-            note += "\n" + spike_whispercpp()
-        except Exception as error:  # noqa: BLE001 - reported in the smoke test log
-            problem = f"whisper.cpp: {type(error).__name__}: {error}"
     (paths.HOME / "smoke-test.log").write_text(f"{problem or 'ok'}\n{note}\n", encoding="utf-8")
     app.exit(1 if problem else 0)
 

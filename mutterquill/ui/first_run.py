@@ -120,7 +120,7 @@ class _ModelPage(QWidget):
             "needed."))
         try:
             hardware = setup.hardware()
-            found = f"Found: {'NVIDIA graphics' if hardware.device == 'cuda' else 'processor only'}."
+            found = f"Found: {hardware.graphics or 'processor only'}."
             suggested, available = hardware.model, True
         except Exception as error:  # noqa: BLE001 - speech libraries missing
             found, suggested, available = f"Speech libraries are not available: {error}", "base.en", False

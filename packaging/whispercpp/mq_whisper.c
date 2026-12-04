@@ -36,18 +36,29 @@ MQ_API int mq_gpu_count(void) {
     return found;
 }
 
-MQ_API const char * mq_gpu_name(int wanted) {
+static ggml_backend_dev_t graphics_device(int wanted) {
     int found = 0;
     for (size_t i = 0; i < ggml_backend_dev_count(); i++) {
         ggml_backend_dev_t device = ggml_backend_dev_get(i);
         enum ggml_backend_dev_type type = ggml_backend_dev_type(device);
         if (type == GGML_BACKEND_DEVICE_TYPE_GPU || type == GGML_BACKEND_DEVICE_TYPE_IGPU) {
             if (found++ == wanted) {
-                return ggml_backend_dev_description(device);
+                return device;
             }
         }
     }
-    return "";
+    return NULL;
+}
+
+MQ_API const char * mq_gpu_name(int wanted) {
+    ggml_backend_dev_t device = graphics_device(wanted);
+    return device ? ggml_backend_dev_description(device) : "";
+}
+
+/* 1 when the graphics device is built into the processor (shares its memory), 0 for a separate card. */
+MQ_API int mq_gpu_integrated(int wanted) {
+    ggml_backend_dev_t device = graphics_device(wanted);
+    return device && ggml_backend_dev_type(device) == GGML_BACKEND_DEVICE_TYPE_IGPU;
 }
 
 MQ_API struct whisper_context * mq_open(const char * model_path, int use_gpu) {

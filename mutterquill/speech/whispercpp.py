@@ -8,16 +8,20 @@ import ctypes
 import os
 import pathlib
 import sys
+from dataclasses import dataclass
 
 from mutterquill import paths
-from mutterquill.speech.engine import SAMPLE_RATE, Word
+from mutterquill.speech.engine import Word
 
 _LIBRARIES = ("mq_whisper.dll", "whisper.dll") if sys.platform == "win32" else ("libmq_whisper.so", "libwhisper.so")
 
 
 def library_folder():
-    """The bundled libraries, or MUTTERQUILL_WHISPERCPP when testing from source."""
-    return pathlib.Path(os.environ.get("MUTTERQUILL_WHISPERCPP") or paths.RESOURCES / "whispercpp")
+    """MUTTERQUILL_WHISPERCPP if set, else the bundled folder, else build/whispercpp-libs in the source folder."""
+    if os.environ.get("MUTTERQUILL_WHISPERCPP"):
+        return pathlib.Path(os.environ["MUTTERQUILL_WHISPERCPP"])
+    bundled = paths.RESOURCES / "whispercpp"
+    return bundled if bundled.is_dir() else paths.RESOURCES / "build" / "whispercpp-libs"
 
 
 def model_path(models_dir, model):
@@ -37,6 +41,8 @@ class _Library:
         layer.mq_gpu_count.restype = ctypes.c_int
         layer.mq_gpu_name.argtypes = [ctypes.c_int]
         layer.mq_gpu_name.restype = ctypes.c_char_p
+        layer.mq_gpu_integrated.argtypes = [ctypes.c_int]
+        layer.mq_gpu_integrated.restype = ctypes.c_int
         layer.mq_open.argtypes = [ctypes.c_char_p, ctypes.c_int]
         layer.mq_open.restype = ctypes.c_void_p
         layer.mq_run.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_float), ctypes.c_int, ctypes.c_int]
@@ -62,10 +68,21 @@ def library():
     return _loaded
 
 
+@dataclass(frozen=True)
+class Graphics:
+    """A graphics device whisper.cpp can use. integrated means built into the processor."""
+
+    name: str
+    integrated: bool
+
+
 def graphics():
-    """Names of the graphics devices whisper.cpp can use. Empty means the processor only."""
+    """The graphics devices whisper.cpp can use. Empty means the processor only."""
     found = library().layer
-    return [found.mq_gpu_name(i).decode("utf-8", "replace") for i in range(found.mq_gpu_count())]
+    return [
+        Graphics(found.mq_gpu_name(i).decode("utf-8", "replace"), bool(found.mq_gpu_integrated(i)))
+        for i in range(found.mq_gpu_count())
+    ]
 
 
 def words_from_tokens(tokens, end_of_text):
@@ -120,5 +137,3 @@ class WhisperCppEngine:
     def __del__(self):
         self.close()
 
-
-__all__ = ["SAMPLE_RATE", "WhisperCppEngine", "graphics", "library_folder", "model_path", "words_from_tokens"]

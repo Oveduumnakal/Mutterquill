@@ -1,4 +1,4 @@
-"""Load the built whisper.cpp libraries from Python and transcribe whisper.cpp's sample clip (spike check).
+"""Load the built speech engine libraries from Python and transcribe whisper.cpp's sample clip (build check).
 
 Usage: python packaging/whispercpp/check.py <library folder> <models folder> <jfk.wav> [--want-gpu]
 Fails unless the words come out right; with --want-gpu, also unless a graphics device was found.
@@ -20,7 +20,7 @@ from mutterquill.speech import whispercpp  # noqa: E402
 with wave.open(sys.argv[3]) as sound:
     audio = numpy.frombuffer(sound.readframes(sound.getnframes()), dtype=numpy.int16).astype(numpy.float32) / 32768
 found = whispercpp.graphics()
-print("graphics:", found or "none, using the processor")
+print("graphics:", ", ".join(device.name for device in found) or "none, using the processor")
 for use_gpu in (1, 0):
     speech = whispercpp.WhisperCppEngine(sys.argv[2], "tiny.en", 4, use_gpu)
     speech.transcribe(audio)

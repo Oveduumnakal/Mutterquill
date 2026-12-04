@@ -12,7 +12,7 @@ permissions:
 jobs:
   windows:
     runs-on: windows-latest
-    timeout-minutes: 30
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-python@v7.1.0
@@ -20,6 +20,29 @@ jobs:
           python-version: "3.13"
           cache: pip
       - run: python -m pip install -r requirements.txt -r packaging/requirements-build.txt
+      - run: Get-Content packaging/whispercpp/versions.env | Select-String "^\w+=" | Add-Content $env:GITHUB_ENV
+        shell: pwsh
+      - name: Speech engine from an earlier build
+        id: engine
+        uses: actions/cache@v4
+        with:
+          path: build/whispercpp-libs
+          key: whispercpp-windows-${{ hashFiles('packaging/whispercpp/**') }}
+      - name: Vulkan SDK
+        if: steps.engine.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          $file = "vulkansdk-windows-X64-$env:VULKAN_SDK_VERSION.exe"
+          Invoke-WebRequest "https://sdk.lunarg.com/sdk/download/$env:VULKAN_SDK_VERSION/windows/$file" -OutFile $file
+          if ((Get-FileHash $file SHA256).Hash -ne $env:VULKAN_SDK_WINDOWS_SHA256) { throw "Vulkan SDK checksum" }
+          $setup = Start-Process ".\$file" -PassThru -Wait -NoNewWindow -ArgumentList `
+            "--root", "C:\VulkanSDK", "--accept-licenses", "--default-answer", "--confirm-command", "install"
+          if ($setup.ExitCode -ne 0) { throw "Vulkan SDK install failed with $($setup.ExitCode)" }
+          "VULKAN_SDK=C:\VulkanSDK" >> $env:GITHUB_ENV
+      - name: Build the speech engine
+        if: steps.engine.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: packaging/whispercpp/build.ps1
       - run: pyinstaller --noconfirm packaging/mutterquill.spec
       - name: Arrange the portable folder (program, launcher, licenses)
         shell: pwsh
@@ -27,6 +50,7 @@ jobs:
           New-Item -ItemType Directory -Force portable\program | Out-Null
           Copy-Item -Recurse dist\Mutterquill\* portable\program
           Copy-Item "packaging\Start Mutterquill.cmd", LICENSE, build\THIRD_PARTY_NOTICES.txt portable
+          if (Test-Path portable\program\_internal\vulkan-1.dll) { throw "the Vulkan loader was bundled" }
       - name: Start the built app
         shell: pwsh
         env:
@@ -36,6 +60,10 @@ jobs:
           if (-not $app.WaitForExit(300000)) { $app.Kill(); throw "the app did not exit" }
           Get-Content portable\smoke-test.log
           if ($app.ExitCode -ne 0) { throw "smoke test failed with $($app.ExitCode)" }
+          $clip = "https://raw.githubusercontent.com/ggml-org/whisper.cpp/$env:WHISPER_COMMIT/samples/jfk.wav"
+          Invoke-WebRequest $clip -OutFile jfk.wav
+          python packaging/whispercpp/check.py portable\program\_internal\whispercpp portable\models jfk.wav
+          if ($LASTEXITCODE -ne 0) { throw "the bundled engine heard the sample clip wrong" }
           Remove-Item portable\smoke-test.log
           Remove-Item -Recurse -ErrorAction SilentlyContinue portable\userdata, portable\models
       - uses: actions/upload-artifact@v7.0.2
@@ -47,13 +75,30 @@ jobs:
 
   appimage:
     runs-on: ubuntu-22.04
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-python@v7.1.0
         with:
           python-version: "3.13"
           cache: pip
+      - run: grep -E '^\w+=' packaging/whispercpp/versions.env >> "$GITHUB_ENV"
+      - name: Speech engine from an earlier build
+        id: engine
+        uses: actions/cache@v4
+        with:
+          path: build/whispercpp-libs
+          key: whispercpp-linux-${{ hashFiles('packaging/whispercpp/**') }}
+      - name: Build the speech engine
+        if: steps.engine.outputs.cache-hit != 'true'
+        run: |
+          file="vulkansdk-linux-x86_64-$VULKAN_SDK_VERSION.tar.xz"
+          curl -sSfL -o "$file" "https://sdk.lunarg.com/sdk/download/$VULKAN_SDK_VERSION/linux/$file"
+          echo "$VULKAN_SDK_LINUX_SHA256  $file" | sha256sum -c -
+          mkdir vulkan && tar xf "$file" -C vulkan
+          export VULKAN_SDK="$PWD/vulkan/$VULKAN_SDK_VERSION/x86_64"
+          export PATH="$VULKAN_SDK/bin:$PATH" CMAKE_LIBRARY_PATH="$VULKAN_SDK/lib/VulkanLoader/lib"
+          packaging/whispercpp/build.sh
       - name: Qt system libraries
         run: >
           sudo apt-get update && sudo apt-get install -y libegl1 libgl1 libxkbcommon0 libxkbcommon-x11-0 libfontconfig1
@@ -73,7 +118,9 @@ jobs:
         run: |
           timeout 300 dist/Mutterquill-x86_64.AppImage --appimage-extract-and-run --smoke-test --smoke-download || status=$?
           cat dist/smoke-test.log || true
-          exit ${status:-0}
+          [ "${status:-0}" = 0 ]
+          curl -sSfL -o jfk.wav "https://raw.githubusercontent.com/ggml-org/whisper.cpp/$WHISPER_COMMIT/samples/jfk.wav"
+          python packaging/whispercpp/check.py build/whispercpp-libs dist/models jfk.wav
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: Mutterquill-appimage

@@ -28,7 +28,8 @@ so the DM can stop looking things up mid-game.
   search, history, DM and player modes
 - Settings: four themes, text size, focus rules, card type filters and an ignore list, saved between runs
 - First-run setup: speech model download with a speed check, and microphone and computer audio tests
-- Speech-to-text with faster-whisper: untested on live audio
+- Speech-to-text with whisper.cpp, on the graphics chip through Vulkan (AMD, Intel, NVIDIA, Steam Deck) or the
+  processor: tested on recorded table audio on a Steam Deck, not yet live or on a Windows graphics card
 - The tests run on Linux and Windows for every change. The app itself has not been tried by hand on Windows.
 
 ## Try it from source
@@ -50,8 +51,16 @@ python3 tools/replay.py            # plays a typed session; add --player for the
 python3 -m unittest -q
 ```
 
-For speech, first-run setup downloads a speech model into `models/`. Then use the Mic and Discord audio buttons,
-which are off until you click them. Setup can be run again from Settings.
+For speech, build the speech engine once (about 10 minutes; needs cmake, a C++ compiler and the
+[Vulkan SDK](https://vulkan.lunarg.com/sdk/home)):
+
+```bash
+packaging/whispercpp/build.sh                       # Linux; on Windows: packaging\whispercpp\build.ps1
+```
+
+It goes into `build/whispercpp-libs/`, where the app finds it. First-run setup then downloads a speech model into
+`models/`. Use the Mic and Discord audio buttons, which are off until you click them. Setup can be run again from
+Settings.
 
 ## Builds
 
