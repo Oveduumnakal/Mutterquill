@@ -155,6 +155,54 @@ def check_speech(download=False):
     return "", "no speech model present, engine not run"
 
 
+def spike_whispercpp():
+    """Packaging test only (spike branch): run the bundled whisper.cpp over a folder of clips, GPU then CPU.
+
+    MUTTERQUILL_SPIKE_CLIPS names the folder, MUTTERQUILL_SPIKE_OUT the results prefix, MUTTERQUILL_SPIKE_MODELS the
+    models (default base.en). Writes one JSON file per model and device in the replay scorer's format.
+    """
+    import glob
+    import json
+    import time
+    import wave
+
+    import numpy
+
+    from mutterquill.speech import whispercpp
+
+    folder = os.environ["MUTTERQUILL_SPIKE_CLIPS"]
+    clips = {}
+    for path in sorted(glob.glob(f"{folder}/*.wav")):
+        with wave.open(path) as sound:
+            raw = numpy.frombuffer(sound.readframes(sound.getnframes()), dtype=numpy.int16)
+            rate = sound.getframerate()
+        audio = raw.astype(numpy.float32) / 32768
+        if rate != whispercpp.SAMPLE_RATE:
+            steps = numpy.arange(0, len(audio), rate / whispercpp.SAMPLE_RATE)
+            audio = numpy.interp(steps, numpy.arange(len(audio)), audio).astype(numpy.float32)
+        clips[pathlib.Path(path).stem] = audio
+    notes = [f"graphics: {whispercpp.graphics() or 'none'}"]
+    for model in os.environ.get("MUTTERQUILL_SPIKE_MODELS", "base.en").split():
+        for use_gpu in (1, 0):
+            start = time.perf_counter()
+            speech = whispercpp.WhisperCppEngine(paths.MODELS, model, 4, use_gpu)
+            loaded = time.perf_counter() - start
+            speech.transcribe(next(iter(clips.values())))
+            out, seconds = {}, 0.0
+            for name, audio in clips.items():
+                start = time.perf_counter()
+                words = speech.transcribe(audio)
+                seconds += time.perf_counter() - start
+                out[name] = [[word.text, word.probability] for word in words]
+            speech.close()
+            device = "gpu" if use_gpu else "cpu"
+            label = f"packaged {device}-{model}"
+            with open(f"{os.environ['MUTTERQUILL_SPIKE_OUT']}-{device}-{model}.json", "w", encoding="utf-8") as handle:
+                json.dump({"name": label, "seconds_per_clip": seconds / len(clips), "clips": out}, handle)
+            notes.append(f"{label}: load {loaded:.2f} s, {seconds / len(clips):.3f} s/clip")
+    return "; ".join(notes)
+
+
 def smoke_test(app, window, download=False):
     """Used on a fresh build: show a card, load the bundled speech parts, write the result and exit."""
     window.preferences_path = None
@@ -163,6 +211,11 @@ def smoke_test(app, window, download=False):
     note = ""
     if not problem:
         problem, note = check_speech(download)
+    if not problem and os.environ.get("MUTTERQUILL_SPIKE_CLIPS"):
+        try:
+            note += "\n" + spike_whispercpp()
+        except Exception as error:  # noqa: BLE001 - reported in the smoke test log
+            problem = f"whisper.cpp: {type(error).__name__}: {error}"
     (paths.HOME / "smoke-test.log").write_text(f"{problem or 'ok'}\n{note}\n", encoding="utf-8")
     app.exit(1 if problem else 0)
 
