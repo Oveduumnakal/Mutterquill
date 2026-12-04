@@ -57,7 +57,7 @@ jobs:
           "{0:N1} MB in all" -f ((Get-ChildItem build/whispercpp-libs | Measure-Object Length -Sum).Sum / 1MB)
       - name: Run from Python with no graphics driver (processor fallback)
         run: python packaging/whispercpp/check.py build/whispercpp-libs models whisper.cpp/samples/jfk.wav
-      - name: Run from Python on software Vulkan (Mesa lavapipe)
+      - name: Run from Python on software Vulkan (Mesa lavapipe; ggml skips CPU devices unless told to use one)
         continue-on-error: true
         shell: pwsh
         env:
@@ -69,6 +69,7 @@ jobs:
             Select-Object -First 1
           $env:VK_DRIVER_FILES = $icd.FullName
           $env:VK_ICD_FILENAMES = $icd.FullName
+          $env:GGML_VK_VISIBLE_DEVICES = "0"
           python packaging/whispercpp/check.py build/whispercpp-libs models whisper.cpp/samples/jfk.wav --want-gpu
           if ($LASTEXITCODE -ne 0) { throw "software Vulkan run failed" }
       - name: Build the app with whisper.cpp inside
@@ -126,7 +127,9 @@ jobs:
           mkdir -p models && curl -sSfL -o models/ggml-tiny.en.bin "$MODEL_URL"
       - name: Build the libraries
         run: |
-          . vulkan/*/setup-env.sh
+          export VULKAN_SDK=$(echo "$PWD"/vulkan/*/x86_64)
+          export PATH="$VULKAN_SDK/bin:$PATH"
+          glslc --version | head -1
           packaging/whispercpp/build.sh whisper.cpp build/whispercpp-libs
       - name: Run from Python with no graphics driver (processor fallback)
         run: python packaging/whispercpp/check.py build/whispercpp-libs models whisper.cpp/samples/jfk.wav
