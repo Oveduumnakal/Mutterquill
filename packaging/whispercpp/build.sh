@@ -5,6 +5,7 @@
 # The CPU part is built for every x86-64 processor level and picked at run time; Vulkan loads only if present.
 set -eu
 source=$(readlink -f "$1")
+mkdir -p "$2"
 out=$(readlink -f "$2")
 here=$(dirname "$(readlink -f "$0")")
 build="$out.build"
