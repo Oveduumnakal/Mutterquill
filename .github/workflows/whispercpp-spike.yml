@@ -70,6 +70,10 @@ jobs:
           $env:VK_DRIVER_FILES = $icd.FullName
           $env:VK_ICD_FILENAMES = $icd.FullName
           $env:GGML_VK_VISIBLE_DEVICES = "0"
+          $env:MUTTERQUILL_WHISPERCPP_LOG = "1"
+          "driver file: $($icd.FullName)"
+          Get-ChildItem -Recurse mesa -Filter "lvp_icd*.json" | ForEach-Object FullName
+          & C:\VulkanSDK\Bin\vulkaninfo.exe --summary 2>&1 | Select-Object -First 40
           python packaging/whispercpp/check.py build/whispercpp-libs models whisper.cpp/samples/jfk.wav --want-gpu
           if ($LASTEXITCODE -ne 0) { throw "software Vulkan run failed" }
       - name: Build the app with whisper.cpp inside
@@ -129,7 +133,7 @@ jobs:
         run: |
           export VULKAN_SDK=$(echo "$PWD"/vulkan/*/x86_64)
           export PATH="$VULKAN_SDK/bin:$PATH"
-          glslc --version | head -1
+          glslc --version
           packaging/whispercpp/build.sh whisper.cpp build/whispercpp-libs
       - name: Run from Python with no graphics driver (processor fallback)
         run: python packaging/whispercpp/check.py build/whispercpp-libs models whisper.cpp/samples/jfk.wav
