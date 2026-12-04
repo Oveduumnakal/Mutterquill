@@ -57,6 +57,8 @@ jobs:
           "{0:N1} MB in all" -f ((Get-ChildItem build/whispercpp-libs | Measure-Object Length -Sum).Sum / 1MB)
       - name: Run from Python with no graphics driver (processor fallback)
         run: python packaging/whispercpp/check.py build/whispercpp-libs models whisper.cpp/samples/jfk.wav
+      # Diagnostic only: on GitHub's Windows machines the Vulkan loader finds no drivers at all, so this cannot pass
+      # there. A real graphics card is the test that counts.
       - name: Run from Python on software Vulkan (Mesa lavapipe; ggml skips CPU devices unless told to use one)
         continue-on-error: true
         shell: pwsh
@@ -134,6 +136,7 @@ jobs:
         run: |
           export VULKAN_SDK=$(echo "$PWD"/vulkan/*/x86_64)
           export PATH="$VULKAN_SDK/bin:$PATH"
+          export CMAKE_LIBRARY_PATH="$VULKAN_SDK/lib/VulkanLoader/lib"
           glslc --version
           packaging/whispercpp/build.sh whisper.cpp build/whispercpp-libs
       - name: Run from Python with no graphics driver (processor fallback)
