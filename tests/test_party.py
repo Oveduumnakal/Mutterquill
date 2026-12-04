@@ -14,6 +14,7 @@ try:
     from PySide6.QtWidgets import QLabel
 
     from mutterquill.ui import app as ui
+    from mutterquill.ui import party_dialog
     from mutterquill.ui.party_dialog import CharacterDialog
     from tests.qt_support import destroy_widgets
 except ImportError:
@@ -43,9 +44,11 @@ class Folder(unittest.TestCase):
 class PartyTest(Folder):
     def test_names_resolve_to_cards_of_the_right_kind_and_unknown_spells_get_stubs(self):
         found = party.resolve([kara()], CARDS)
-        self.assertEqual({"spell:shield", "magic_item:bag-of-holding", "spell:party/silvery-barbs"}, found.ids)
+        self.assertEqual({"spell:shield"}, found.ids)
         self.assertEqual(["Silvery Barbs"], [card["name"] for card in found.stubs])
         self.assertEqual(["Kara"], found.holders["spell:shield"])
+        self.assertEqual(["Kara"], found.holders["magic_item:bag-of-holding"])
+        self.assertEqual(["Kara"], found.holders["spell:party/silvery-barbs"])
         self.assertEqual(set(), found.identified)
         self.assertEqual({"magic_item:bag-of-holding"}, party.resolve([kara(mine=True)], CARDS).identified)
 
@@ -59,6 +62,11 @@ class PartyTest(Folder):
         self.assertEqual(kara(), party.import_file(self.root / "k.zip"))
         with self.assertRaisesRegex(packs.PackError, "Party screen"):
             packs.read_pack(self.root / "k.zip")
+
+    def test_an_encrypted_or_odd_zip_is_refused_with_a_message(self):
+        (self.root / "odd.zip").write_bytes(b"PK\x03\x04 not really")
+        with self.assertRaises(party.CharacterError):
+            party.import_file(self.root / "odd.zip")
 
     def test_bad_files_and_values_are_refused(self):
         with zipfile.ZipFile(self.root / "bad.zip", "w") as archive:
@@ -94,6 +102,39 @@ class PartyWindowTest(Folder):
         self.window.hear("grab your shield")
         self.assertEqual(1, len(self.window.engine.open))
         self.assertIn("Kara has this prepared", self.shown())
+
+    def test_party_gear_and_unknown_feats_need_a_cue(self):
+        self.window.party_dialog().keep(kara(equipment=["Torch"], features=["Lucky Charm"]))
+        self.window.hear("grab a torch, you got lucky charm")
+        self.assertEqual([], self.window.engine.open)
+        self.window.hear("I use my lucky charm")
+        self.assertEqual(("feature:party/lucky-charm",), self.window.engine.focus.cards)
+
+    def test_importing_a_character_with_a_saved_name_asks_first(self):
+        dialog = self.window.party_dialog()
+        dialog.keep(kara(mine=True, level=5))
+        party.export_file(kara(level=7), self.root / "k.zip")
+        self.assertFalse(dialog.import_path(self.root / "k.zip", ask=lambda *_: None))
+        self.assertEqual([kara(mine=True, level=5)], party.load_all(self.root))
+        self.assertTrue(dialog.import_path(self.root / "k.zip", ask=lambda *_: party_dialog.KEEP_BOTH))
+        self.assertEqual({"kara", "kara-2"}, {c.uid for c in party.load_all(self.root)})
+        self.assertTrue(dialog.import_path(self.root / "k.zip", ask=lambda *_: party_dialog.REPLACE))
+        self.assertIn(kara(mine=True, level=7), party.load_all(self.root))
+
+    def test_exporting_to_a_folder_that_cannot_be_written_says_so(self):
+        dialog = self.window.party_dialog()
+        self.assertFalse(dialog.export_path(kara(), self.root / "missing" / "k.zip"))
+        self.assertIn("Could not save", dialog.status.text())
+
+    def test_an_item_marked_by_hand_stays_identified_when_my_character_drops_it(self):
+        self.window.engine.settings.mode = views.PLAYER
+        self.window.identify("magic_item:bag-of-holding")
+        dialog = self.window.party_dialog()
+        dialog.keep(kara(mine=True))
+        dialog.remove_character("kara")
+        self.assertIn("magic_item:bag-of-holding", self.window.engine.settings.identified)
+        again = ui.build_window(self.root)
+        self.assertIn("magic_item:bag-of-holding", again.engine.settings.identified)
 
     def test_a_stub_card_pops_up_and_can_be_duplicated(self):
         self.window.party_dialog().keep(kara())

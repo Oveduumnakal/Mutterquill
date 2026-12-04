@@ -39,27 +39,34 @@ class Updater(QObject):
             if not quiet:
                 self.status.emit(reason)
             return
-        self.status.emit("Checking for updates…")
-        self._run(self._check, self._checked)
+        if self.busy:
+            if not quiet:
+                self.status.emit("An update is already being checked or downloaded.")
+            return
+        if not quiet:
+            self.status.emit("Checking for updates…")
+        self._run(self._check, self._checked, quiet)
 
     def fetch(self, update):
+        if self.busy:
+            self.status.emit("An update is already being checked or downloaded.")
+            return
         self.status.emit(f"Downloading version {update.version}…")
         self._run(
             lambda: self._install(self._download(update, paths.HOME / "update-download"), paths.HOME),
             self._fetched)
 
-    def _run(self, task, then):
-        if self.busy:
-            return
+    def _run(self, task, then, quiet=False):
         self.busy = True
         self._job = _Job()
-        self._job.done.connect(lambda result, error: self._finished(then, result, error))
+        self._job.done.connect(lambda result, error: self._finished(then, result, error, quiet))
         self._job.start(task)
 
-    def _finished(self, then, result, error):
+    def _finished(self, then, result, error, quiet=False):
         self.busy = False
         if error:
-            self.status.emit(error)
+            if not quiet:
+                self.status.emit(error)
         else:
             then(result)
 

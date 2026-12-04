@@ -70,14 +70,15 @@ def load(path):
     return settings, appearance
 
 
-def save(path, settings, appearance, from_packs=()):
-    """from_packs are item ids unlocked by installed packs. The packs remember those, so they are not saved here."""
+def save(path, settings, appearance, granted=()):
+    """granted are item ids unlocked by packs or the user's own characters. Those remember them, so they are not
+    saved here; only items marked identified by hand are."""
     data = dataclasses.asdict(appearance)
     for name in (*_NUMBERS, "mode", "focus_rule"):
         data[name] = getattr(settings, name)
     for name in _SETS:
         data[name] = sorted(getattr(settings, name))
-    data["identified"] = sorted(settings.identified - set(from_packs))
+    data["identified"] = sorted(settings.identified - set(granted))
     path = pathlib.Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     staging = path.with_name(path.name + ".new")

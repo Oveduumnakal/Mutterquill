@@ -48,6 +48,30 @@ class ChunkQueue:
             self._ready.notify_all()
 
 
+class ModelSwitch:
+    """A speech engine that loads its model on first use, and again when the wanted model changes.
+
+    load(model) returns an engine; wanted() returns the model to use now.
+    """
+
+    def __init__(self, load, wanted):
+        self._load = load
+        self._wanted = wanted
+        self._engine = None
+        self._model = None
+
+    def ensure(self):
+        model = self._wanted()
+        if self._engine is None or model != self._model:
+            self._engine = None
+            self._engine = self._load(model)
+            self._model = model
+
+    def transcribe(self, samples):
+        self.ensure()
+        return self._engine.transcribe(samples)
+
+
 def transcribe_next(queue, engine, on_words, wait=True):
     """Transcribe one queued chunk and pass (source, words) on. Returns False when there is nothing left."""
     item = queue.get(wait)

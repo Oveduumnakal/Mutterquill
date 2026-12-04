@@ -39,7 +39,7 @@ class MainWindow(QMainWindow):
     """data is cards.json; layers are the personal cards and packs; audio is an AudioController or None."""
 
     def __init__(self, data, engine, layers=(), audio=None, type_box=False, clock=time.monotonic,
-                 appearance=None, preferences_path=None, mute_command="", from_packs=(), user_data=None,
+                 appearance=None, preferences_path=None, mute_command="", own_identified=None, user_data=None,
                  holders=None):
         super().__init__()
         self.data = data
@@ -50,7 +50,7 @@ class MainWindow(QMainWindow):
         self.appearance = appearance or preferences.Appearance()
         self.preferences_path = preferences_path
         self.mute_command = mute_command
-        self.from_packs = set(from_packs)
+        self.own_identified = set(engine.settings.identified if own_identified is None else own_identified)
         self.user_data = user_data
         self.holders = holders or {}
         self.updater = Updater(parent=self)
@@ -153,8 +153,10 @@ class MainWindow(QMainWindow):
         self.update_button.show()
 
     def _offer_update(self):
+        if not self._update:
+            return
         question = f"Download and install version {self._update.version}? It takes effect after a restart."
-        if self._update and QMessageBox.question(self, "Update", question) == QMessageBox.Yes:
+        if QMessageBox.question(self, "Update", question) == QMessageBox.Yes:
             self.updater.fetch(self._update)
 
     def _arrange_header(self, text_scale):
@@ -372,7 +374,8 @@ class MainWindow(QMainWindow):
 
     def save(self):
         if self.preferences_path:
-            preferences.save(self.preferences_path, self.engine.settings, self.appearance, self.from_packs)
+            granted = self.engine.settings.identified - self.own_identified
+            preferences.save(self.preferences_path, self.engine.settings, self.appearance, granted)
 
     def next_tab(self):
         self.engine.next_tab(self.clock())
@@ -496,6 +499,7 @@ class MainWindow(QMainWindow):
         made = next((key for key in self.engine.cards if key.endswith(f":{layer}/{card.uid}")), None)
         if made:
             if mode == views.PLAYER and card.type == "item":
+                self.own_identified.add(made)
                 self.engine.settings.identified.add(made)
             self.open_ids((made,))
         return made
@@ -555,12 +559,10 @@ class MainWindow(QMainWindow):
     def reload_cards(self):
         """Read the custom cards, packs and characters again and rebuild the matcher."""
         settings = self.engine.settings
-        settings.identified -= self.from_packs
         self.layers, cards, matcher, found = assemble(self.data, self.user_data, settings.mode)
-        self.from_packs = set(found.identified)
         self.holders = found.holders
         settings.party = found.ids
-        settings.identified |= found.identified
+        settings.identified = self.own_identified | found.identified
         self.engine.reload(cards, matcher, self.clock())
         self.reasons = {}
         self._pictures = {}
@@ -574,6 +576,8 @@ class MainWindow(QMainWindow):
         return "Mark identified", lambda: self.identify(card["id"])
 
     def identify(self, identifier):
+        """Marked by hand, so it is saved and stays when packs or characters change."""
+        self.own_identified.add(identifier)
         self.engine.settings.identified.add(identifier)
         self.save()
         self.refresh()

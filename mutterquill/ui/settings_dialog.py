@@ -125,7 +125,8 @@ class SettingsDialog(QDialog):
         self.setup_requested.emit()
 
     def _check_now(self):
-        self.reject()
+        """Keep the changes made so far, then check."""
+        self.accept()
         self.update_requested.emit()
 
     def restore_selected(self):

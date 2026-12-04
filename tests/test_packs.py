@@ -6,7 +6,7 @@ import tempfile
 import unittest
 import zipfile
 
-from mutterquill import library, packs, views
+from mutterquill import library, packs, sharing, views
 from mutterquill.custom import CardError, CustomCard, duplicate, from_markdown, to_markdown
 from mutterquill.engine import CardEngine, Settings
 from mutterquill.matcher import Matcher
@@ -130,6 +130,12 @@ class PackFileTest(unittest.TestCase):
             with self.assertRaises(PackError, msg=name):
                 packs.read_pack(self.root / "bad.zip")
 
+    def test_unlock_lists_must_hold_text(self):
+        with zipfile.ZipFile(self.root / "bad.zip", "w") as archive:
+            archive.writestr("manifest.json", '{"id": "x", "version": "1", "name": "X", "identified": [7]}')
+        with self.assertRaises(PackError):
+            packs.read_pack(self.root / "bad.zip")
+
     def test_pack_id_cannot_leave_the_packs_folder(self):
         with self.assertRaises(PackError):
             Manifest("../up", "1", "X")
@@ -180,6 +186,20 @@ class PackFileTest(unittest.TestCase):
         packs.install(self.root, campaign("2", a=card("baron")))
         with self.assertRaises(PackError):
             packs.update(self.root, campaign("1.9", a=card("baron")))
+
+    def test_a_damaged_pack_or_card_file_is_skipped_instead_of_stopping_the_app(self):
+        library.save_card(self.root / "cards", house_rule())
+        (self.root / "cards" / "broken.md").write_text("---\nuid: \"brok", encoding="utf-8")
+        for name in ("alpha", "beta"):
+            packs.install(self.root / "packs", Pack(Manifest(name, "1", name), {"x": card("x")}))
+        (self.root / "packs" / "alpha" / "current.zip").write_bytes(b"cut off")
+        layers = library.load_layers(self.root)[0]
+        self.assertEqual(["personal", "beta"], [name for name, _ in layers])
+        self.assertEqual([house_rule().uid], [made.uid for made in layers[0][1]])
+        rows = sharing.installed(self.root)
+        self.assertEqual(["alpha (damaged: remove it)", "beta"], [row["name"] for row in rows])
+        sharing.remove(self.root, "alpha")
+        self.assertEqual(["beta"], [row["id"] for row in sharing.installed(self.root)])
 
     def test_layers_follow_order_and_skip_disabled_packs(self):
         library.save_card(self.root / "cards", house_rule())

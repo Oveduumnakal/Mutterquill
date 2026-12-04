@@ -31,6 +31,7 @@ def build_window(user_data, mode=None, audio=None, type_box=False, clock=None):
     settings.mode = mode or settings.mode
     layers, cards, matcher, found = assemble(data, user_data, settings.mode)
     settings.party = found.ids
+    own_identified = set(settings.identified)
     settings.identified |= found.identified
     table = CardEngine(cards, matcher, settings)
     extra = {"clock": clock} if clock else {}
@@ -40,7 +41,7 @@ def build_window(user_data, mode=None, audio=None, type_box=False, clock=None):
         mute_command = f'"{sys.executable}" "{ROOT / "tools" / "toggle_mute.py"}"'
     return MainWindow(
         data, table, layers, audio, type_box, appearance=appearance, preferences_path=path,
-        mute_command=mute_command, from_packs=found.identified, user_data=pathlib.Path(user_data),
+        mute_command=mute_command, own_identified=own_identified, user_data=pathlib.Path(user_data),
         holders=found.holders, **extra,
     )
 

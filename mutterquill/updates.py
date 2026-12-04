@@ -109,7 +109,9 @@ def check(read=_read, current=__version__, public_key=None, system=None):
         data = json.loads(manifest)
         if version_key(data["version"]) <= version_key(current):
             return None
-        entry = data["files"][system or system_name()]
+        entry = data["files"].get(system or system_name())
+        if entry is None:
+            return None
         return Update(data["version"], entry["name"], assets[entry["name"]], entry["sha256"], int(entry["size"]))
     except UpdateError:
         raise

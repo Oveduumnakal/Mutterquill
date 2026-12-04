@@ -13,7 +13,7 @@ from mutterquill import preferences
 try:
     from PySide6.QtCore import Qt
     from PySide6.QtTest import QTest
-    from PySide6.QtWidgets import QLabel, QPushButton
+    from PySide6.QtWidgets import QDialog, QLabel, QPushButton
 
     from mutterquill.ui import layouts, theme
     from mutterquill.ui.updater import Updater
@@ -182,6 +182,32 @@ class WindowTest(unittest.TestCase):
         updater.look(quiet=True)
         updater.look()
         self.assertEqual(["Updates are not set up for this version yet."], said)
+
+    def test_the_startup_check_stays_quiet_when_offline_and_a_busy_updater_says_so(self):
+        def fail():
+            raise OSError("no internet")
+
+        updater, said = self.pretend_updater(check=fail)
+        updater.look(quiet=True)
+        self.wait(updater)
+        self.assertEqual([], said)
+        updater, said = self.pretend_updater(check=lambda: QTest.qWait(200))
+        updater.look()
+        updater.look()
+        self.assertEqual("An update is already being checked or downloaded.", said[-1])
+        self.wait(updater)
+        self.window._update = None
+        self.window._offer_update()
+
+    def test_check_now_keeps_the_changes_made_in_settings(self):
+        dialog = self.window.settings_dialog()
+        dialog.check_updates.setChecked(False)
+        dialog.theme.setCurrentIndex(dialog.theme.findData("light"))
+        self.window.updater = self.pretend_updater()[0]
+        dialog._check_now()
+        self.assertEqual(QDialog.Accepted, dialog.result())
+        self.window.apply_settings(dialog)
+        self.assertEqual(("light", False), (self.window.appearance.theme, self.window.appearance.check_updates))
 
     def test_text_size_scales_every_font(self):
         self.assertIn("font-size: 28px", theme.style_sheet(text_scale=200))

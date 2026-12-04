@@ -1,4 +1,10 @@
-"""Cut a continuous audio stream into chunks of speech, using loudness against a moving noise floor."""
+"""Cut a continuous audio stream into chunks of speech, using loudness against a moving noise floor.
+
+The floor is the quietest frame of the last few seconds, so steady sound such as music or a fan becomes the floor
+instead of one endless chunk, while the short gaps between words keep it low during speech.
+"""
+
+from collections import deque
 
 import numpy
 
@@ -11,6 +17,7 @@ END_SILENCE_FRAMES = 20
 MINIMUM_SPEECH_FRAMES = 8
 MAXIMUM_FRAMES = 266
 LEAD_IN_FRAMES = 7
+FLOOR_FRAMES = 100
 
 
 class Chunker:
@@ -21,7 +28,7 @@ class Chunker:
 
     def __init__(self):
         self.level = 0.0
-        self._floor = MINIMUM_LEVEL / ABOVE_FLOOR
+        self._recent = deque(maxlen=FLOOR_FRAMES)
         self._rest = numpy.zeros(0, dtype=numpy.float32)
         self._lead = []
         self._chunk = []
@@ -41,10 +48,10 @@ class Chunker:
 
     def _frame(self, frame):
         self.level = float(numpy.sqrt(numpy.mean(frame * frame)))
-        loud = self.level > max(MINIMUM_LEVEL, self._floor * ABOVE_FLOOR)
+        self._recent.append(self.level)
+        loud = self.level > max(MINIMUM_LEVEL, min(self._recent) * ABOVE_FLOOR)
         if not self._chunk:
             if not loud:
-                self._floor = 0.95 * self._floor + 0.05 * self.level
                 self._lead = (self._lead + [frame])[-LEAD_IN_FRAMES:]
                 return None
             self._chunk, self._lead = self._lead, []

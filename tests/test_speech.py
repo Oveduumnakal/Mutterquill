@@ -39,10 +39,42 @@ class SpeechTest(unittest.TestCase):
         audio = numpy.concatenate([self.silence(1), self.tone(0.05), self.silence(1)])
         self.assertEqual([], self.chunks(audio))
 
+    def speech(self, seconds):
+        """Syllables with the short gaps real speech has."""
+        syllable = numpy.concatenate([self.tone(0.25), self.silence(0.1)])
+        return numpy.tile(syllable, int(seconds / 0.35) + 1)[:int(seconds * self.engine.SAMPLE_RATE)]
+
     def test_long_speech_is_cut(self):
-        found = self.chunks(numpy.concatenate([self.tone(20), self.silence(1)]))
+        found = self.chunks(numpy.concatenate([self.speech(20), self.silence(1)]))
         self.assertEqual(3, len(found))
         self.assertLessEqual(max(len(chunk) for chunk in found), 8 * self.engine.SAMPLE_RATE)
+
+    def test_steady_sound_becomes_the_floor_and_speech_over_it_is_still_heard(self):
+        music = self.tone(30, level=0.05)
+        found = self.chunks(numpy.concatenate([self.silence(1), music]))
+        self.assertEqual(1, len(found))
+        self.assertLess(len(found[0]) / self.engine.SAMPLE_RATE, 5)
+        talk = numpy.concatenate([music[:16000 * 5], music[:16000 * 2] + self.speech(2), music[:16000 * 2]])
+        self.assertEqual(1, len(self.chunks(talk)))
+
+    def test_a_new_model_is_loaded_when_the_choice_changes(self):
+        loaded = []
+        wanted = ["tiny.en"]
+
+        class Fake:
+            def __init__(self, model):
+                loaded.append(model)
+                self.model = model
+
+            def transcribe(self, samples):
+                return [self.model]
+
+        switch = self.pipeline.ModelSwitch(Fake, lambda: wanted[0])
+        self.assertEqual(["tiny.en"], switch.transcribe(None))
+        wanted[0] = "base.en"
+        self.assertEqual(["base.en"], switch.transcribe(None))
+        switch.transcribe(None)
+        self.assertEqual(["tiny.en", "base.en"], loaded)
 
     def test_microphone_goes_first_and_stale_chunks_are_dropped(self):
         now = [0.0]

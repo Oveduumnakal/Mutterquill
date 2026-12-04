@@ -62,12 +62,17 @@ class AudioController(QObject):
         try:
             from mutterquill.speech import engine
 
-            self.status.emit("Loading the speech model…")
             hardware = engine.detect_hardware()
-            if self.model:
-                hardware = dataclasses.replace(hardware, model=self.model)
-            speech = engine.FasterWhisperEngine(self._models_dir, hardware, download=self._download)
-            self.status.emit("Listening.")
+
+            def load(model):
+                self.status.emit("Loading the speech model…")
+                chosen = dataclasses.replace(hardware, model=model) if model else hardware
+                made = engine.FasterWhisperEngine(self._models_dir, chosen, download=self._download)
+                self.status.emit("Listening.")
+                return made
+
+            speech = pipeline.ModelSwitch(load, lambda: self.model)
+            speech.ensure()
             while pipeline.transcribe_next(queue, speech, lambda _, words: self.heard.emit(words)):
                 pass
         except Exception as error:  # noqa: BLE001 - shown to the user, whatever the libraries raise

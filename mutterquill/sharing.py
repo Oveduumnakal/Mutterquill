@@ -7,6 +7,11 @@ import shutil
 from mutterquill import library, packs
 from mutterquill.packs import Manifest, Pack
 
+_DAMAGED = {
+    "author": "", "version": "?", "type": "", "cards": 0, "has_dm_only": False, "has_licensed": False,
+    "has_images": False,
+}
+
 
 def _root(user_data):
     return pathlib.Path(user_data) / "packs"
@@ -19,8 +24,11 @@ def installed(user_data):
     order = [name for name in listing["order"] if name in found] + sorted(found - set(listing["order"]))
     rows = []
     for name in order:
-        pack = packs.load_installed(_root(user_data), name)[0]
-        rows.append(dict(pack.summary(), id=name, enabled=name not in listing["disabled"]))
+        try:
+            summary = packs.load_installed(_root(user_data), name)[0].summary()
+        except (packs.PackError, OSError):
+            summary = dict(_DAMAGED, name=f"{name} (damaged: remove it)")
+        rows.append(dict(summary, id=name, enabled=name not in listing["disabled"]))
     return rows
 
 

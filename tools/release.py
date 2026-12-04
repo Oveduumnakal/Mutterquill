@@ -2,7 +2,7 @@
 
     python3 tools/release.py keygen --private ~/mutterquill-release.key
     python3 tools/release.py sign --private ~/mutterquill-release.key --version 0.2.0 \\
-        --windows Mutterquill-windows.zip --linux Mutterquill-x86_64.AppImage --out release/
+        --windows Mutterquill-windows-program.zip --linux Mutterquill-x86_64.AppImage --out release/
 """
 
 import argparse
@@ -10,13 +10,16 @@ import hashlib
 import json
 import os
 import pathlib
+import re
 import sys
+import zipfile
 
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 KEY_MODULE = ROOT / "mutterquill" / "update_key.py"
+_VERSION = re.compile(r"\d+(\.\d+){0,3}")
 
 
 def keygen(private_path, key_module=KEY_MODULE):
@@ -41,6 +44,13 @@ def keygen(private_path, key_module=KEY_MODULE):
 
 def sign(private_path, version, files, out):
     """files maps "windows"/"linux" to a built file. Writes update.json and update.json.sig."""
+    if not _VERSION.fullmatch(version):
+        raise SystemExit(f"version must look like 1.2.0 (no leading v): {version!r}")
+    if "windows" in files:
+        with zipfile.ZipFile(files["windows"]) as bundle:
+            if "Mutterquill.exe" not in bundle.namelist():
+                raise SystemExit("the Windows zip must hold the contents of the program folder, "
+                                 "with Mutterquill.exe at its top level")
     key = serialization.load_pem_private_key(pathlib.Path(private_path).expanduser().read_bytes(), password=None)
     entries = {}
     for system, path in files.items():

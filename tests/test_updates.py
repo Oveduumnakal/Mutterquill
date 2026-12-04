@@ -83,6 +83,18 @@ class SignedReleaseTest(Folder):
         for current in ("2.0.0", "3.0"):
             self.assertIsNone(self.check(current))
 
+    def test_a_release_without_a_file_for_this_system_is_not_an_error(self):
+        self.assertIsNone(updates.check(self.read, "1.0.0", self.public, "windows"))
+
+    def test_signing_refuses_a_bad_version_or_the_wrong_windows_zip(self):
+        whole = self.root / "whole.zip"
+        with zipfile.ZipFile(whole, "w") as archive:
+            archive.writestr("program/Mutterquill.exe", b"x")
+        for version, files in (("v2.0.0", {"linux": self.program}), ("2.0.0", {"windows": whole})):
+            with self.assertRaises(SystemExit, msg=version):
+                self.release["sign"](self.private, version, files, self.root / "bad")
+        self.assertFalse((self.root / "bad").exists())
+
     def test_a_changed_manifest_or_another_key_is_refused(self):
         other = self.release["keygen"](self.root / "other.key", self.root / "key.py")
         with self.assertRaisesRegex(updates.UpdateError, "not signed"):

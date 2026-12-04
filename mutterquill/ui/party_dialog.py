@@ -1,5 +1,7 @@
 """The party screen: add characters by hand, and share them as files."""
 
+import dataclasses
+
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QCheckBox, QDialog, QDialogButtonBox, QFileDialog, QFormLayout, QHBoxLayout, QLineEdit, QListWidget,
@@ -9,6 +11,9 @@ from PySide6.QtWidgets import (
 from mutterquill import editing, party
 from mutterquill.ui.settings_dialog import combo
 from mutterquill.ui.widgets import button, label
+
+REPLACE = "replace"
+KEEP_BOTH = "keep_both"
 
 
 def _lines(box):
@@ -140,15 +145,37 @@ class PartyDialog(QDialog):
         self.refresh()
         self._changed()
 
-    def import_path(self, path):
+    def import_path(self, path, ask=None):
+        """ask(existing, incoming) settles a clash with a saved character: REPLACE, KEEP_BOTH or None to cancel."""
         try:
             character = party.import_file(path)
         except (OSError, party.CharacterError) as error:
             self.status.setText(str(error))
             return False
+        saved = {c.uid: c for c in party.load_all(self._user_data)}
+        existing = saved.get(character.uid)
+        if existing:
+            choice = (ask or self.ask_clash)(existing, character)
+            if choice == REPLACE:
+                character = dataclasses.replace(character, mine=existing.mine)
+            elif choice == KEEP_BOTH:
+                character = dataclasses.replace(character, uid=editing.new_uid(character.name, set(saved)))
+            else:
+                self.status.setText("Import cancelled.")
+                return False
         self.keep(character)
         self.status.setText(f"{character.name} was imported.")
         return True
+
+    def ask_clash(self, existing, incoming):
+        box = QMessageBox(self)
+        box.setWindowTitle("Import")
+        box.setText(f"You already have {existing.name}. Replace it with the imported {incoming.name}?")
+        replace = box.addButton("Replace", QMessageBox.DestructiveRole)
+        both = box.addButton("Keep both", QMessageBox.AcceptRole)
+        box.addButton(QMessageBox.Cancel)
+        box.exec()
+        return {replace: REPLACE, both: KEEP_BOTH}.get(box.clickedButton())
 
     def _edit_selected(self):
         if self.selected():
@@ -177,5 +204,13 @@ class PartyDialog(QDialog):
         path, _ = QFileDialog.getSaveFileName(
             self, "Export a character", f"{character.uid}-character.zip", "Character files (*.zip)")
         if path:
+            self.export_path(character, path)
+
+    def export_path(self, character, path):
+        try:
             party.export_file(character, path)
-            self.status.setText(f"{character.name} was saved to {path}.")
+        except OSError as error:
+            self.status.setText(f"Could not save {character.name}: {error}")
+            return False
+        self.status.setText(f"{character.name} was saved to {path}.")
+        return True

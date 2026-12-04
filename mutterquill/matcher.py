@@ -83,12 +83,14 @@ class Matcher:
         self._categories = {}
         self._terms = {}
         self._fuzzy = {}
+        self._fuzzy_lengths = set()
         self._longest = 1
         for card in cards:
             if card.get("trigger", True):
                 self._add_card(card)
         for key, term in self._terms.items():
             if term.fuzzy and tolerance(key):
+                self._fuzzy_lengths.update(range(len(key) - 2, len(key) + 3))
                 for shortened in deletions(key, tolerance(key)):
                     self._fuzzy.setdefault(shortened, []).append(key)
 
@@ -114,7 +116,7 @@ class Matcher:
             if not tokens:
                 continue
             joined = "".join(tokens)
-            flags = (joined in self._common_words, joined in self._cue_only_words)
+            flags = (joined in self._common_words or card.get("common", False), joined in self._cue_only_words)
             self._add_term(tokens, card["id"], flags, fuzzy=True)
             for form in word_forms(tokens, verbs):
                 self._add_term(form, card["id"], flags, fuzzy=False)
@@ -161,7 +163,7 @@ class Matcher:
             return
         if len(heard) < FUZZY_MINIMUM or window[0] in STOPWORDS or window[-1] in STOPWORDS:
             return
-        if heard in self._ordinary_words:
+        if heard in self._ordinary_words or len(heard) not in self._fuzzy_lengths:
             return
         near = {key for shortened in deletions(heard, tolerance(heard + "xx")) for key in self._fuzzy.get(shortened, ())}
         for key in near:

@@ -9,6 +9,7 @@ import pathlib
 import re
 import zipfile
 
+from mutterquill import files
 from mutterquill.custom import SAFE_ID
 from mutterquill.matcher import SRD_RANK
 from mutterquill.text import tokenize
@@ -17,6 +18,7 @@ MAX_FILE_BYTES = 256 * 1024
 MAX_ENTRIES_PER_LIST = 500
 _KINDS = {"spells": ("spell",), "features": ("feature",), "equipment": ("magic_item", "equipment")}
 _STUB_CATEGORY = {"spells": "spell", "features": "feature"}
+_FAVORED = ("spells", "features")
 _STUB_TEXT = "Not in the SRD, so there is no rules text. Use “Duplicate and edit” to add your own."
 
 
@@ -70,10 +72,8 @@ def load_all(user_data):
 
 
 def save(user_data, character):
-    folder = _folder(user_data)
-    folder.mkdir(parents=True, exist_ok=True)
     text = json.dumps(dataclasses.asdict(character), indent=2, ensure_ascii=False)
-    (folder / f"{character.uid}.json").write_text(text, encoding="utf-8")
+    files.write_text(_folder(user_data) / f"{character.uid}.json", text)
 
 
 def remove(user_data, uid):
@@ -100,7 +100,10 @@ def import_file(path):
                 raise CharacterError("the character file is too large")
             data = json.loads(archive.read("character.json").decode("utf-8"))
         return dataclasses.replace(Character(**data), mine=False)
-    except (zipfile.BadZipFile, UnicodeDecodeError, json.JSONDecodeError, TypeError) as error:
+    except (
+        zipfile.BadZipFile, zipfile.LargeZipFile, UnicodeDecodeError, json.JSONDecodeError, TypeError, RuntimeError,
+        EOFError,
+    ) as error:
         raise CharacterError(f"not a usable character file: {error}") from error
 
 
@@ -138,7 +141,8 @@ def resolve(characters, cards):
                     if kind not in _STUB_CATEGORY:
                         continue
                     ids = {_stub(stubs, _STUB_CATEGORY[kind], name)}
-                found.ids |= ids
+                if kind in _FAVORED:
+                    found.ids |= ids - set(stubs)
                 for identifier in ids:
                     holders = found.holders.setdefault(identifier, [])
                     if character.name not in holders:
@@ -155,6 +159,6 @@ def _stub(stubs, category, name):
     stubs.setdefault(identifier, {
         "id": identifier, "name": name, "category": category, "aliases": [], "trigger": True, "facts": [],
         "body": [{"heading": "", "text": _STUB_TEXT, "visibility": "player"}], "see_also": [], "rank": SRD_RANK,
-        "stub": True,
+        "stub": True, "common": True,
     })
     return identifier
